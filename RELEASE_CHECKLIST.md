@@ -12,7 +12,8 @@ Before approving the final commit, verify:
 - [x] Agent browser review covered 45 pages × two widths × two themes, plus keyboard search, disclosures, table scrolling and figure enlargement. Zero detected axe violations; incomplete measurements and human follow-up are documented in the record.
 - [x] Internal links, 35 exact notebook downloads, portable ZIP/exports and 107 public HTTP links passed. HTTP success is separate from actual Colab execution.
 - [x] Recorded actual Colab runs of lessons 0.2, 2.1, 4.5 and the fertility complete solution, including the setup restart prompt. Other Colab UI paths remain untested individually.
-- [ ] Review and merge the focused PR, then verify the main-branch deployment and live downloads for that commit.
+- [x] [Phase 5 PR #10](https://github.com/ningzhanglab/Python-for-Beginners/pull/10) merged into `main` at [f9b5cf6](https://github.com/ningzhanglab/Python-for-Beginners/commit/f9b5cf627941eb6e10ca1e9dd5ab968e237b1266).
+- [ ] Confirm the Pages deployment for that commit and compare live downloads with the build artifacts. Record the workflow run, files checked and any differences.
 
 ## Human learner review — not yet run
 
