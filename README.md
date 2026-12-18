@@ -2,9 +2,19 @@
 
 A free, self-paced course for students and researchers who have never programmed. Start in your browser, then learn to load, clean, summarize and visualize data, interpret regressions, and organize analysis another person can rerun.
 
-**Status: full curriculum available; first-release review in progress.** There are 31 lessons in Parts 0–5, two guided projects with separate starters and complete solutions, and five reference pages. Phase 1 was reviewed and merged in [PR #4](https://github.com/ningzhanglab/Python-for-Beginners/pull/4); Phases 2–3 were authorized directly on main ([Issue #5](https://github.com/ningzhanglab/Python-for-Beginners/issues/5), [Issue #6](https://github.com/ningzhanglab/Python-for-Beginners/issues/6)). Phase 4 was merged in [PR #8](https://github.com/ningzhanglab/Python-for-Beginners/pull/8). Phase 5 checks usability, accessibility and release readiness ([Issue #9](https://github.com/ningzhanglab/Python-for-Beginners/issues/9)); see the [first-release checklist](RELEASE_CHECKLIST.md) for remaining human review.
+**Status: full curriculum available; first-release review in progress.** There are 31 lessons in Parts 0–5, two guided projects with separate starters and complete solutions, and five reference pages. See the [first-release checklist](RELEASE_CHECKLIST.md) for review progress.
 
 ## Start learning
+
+**Your first 30 minutes** — [Open lesson 0.2 in Colab](https://colab.research.google.com/github/ningzhanglab/Python-for-Beginners/blob/main/lessons/00-start/02-first-notebook.ipynb) and sign in with a Google account. No installation is required.
+
+1. Choose **File → Save a copy in Drive** so you can keep your edits.
+2. In your copy, click the first code cell and press **Shift + Enter**. The difference between the two fictional life expectancies, `73.5 - 68.0`, should appear below the cell as `5.5` years.
+3. Change `73.5` to `74.5`. Predict the new difference, then run the cell again to check. Restore the original value and rerun the cell before continuing.
+
+If the link fails, [download the notebook](https://ningzhanglab.github.io/Python-for-Beginners/downloads/00-start/02-first-notebook.ipynb), open [Colab](https://colab.research.google.com/), and choose **File → Upload notebook**.
+
+## Course map
 
 - [0.2 Your first notebook, in the browser](lessons/00-start/02-first-notebook.ipynb) — calculations, variables, functions, errors and a prepared chart.
 - [Part 1: Python basics](lessons/01-basics/01-values-variables.ipynb) — values, collections, decisions, functions, errors and libraries.
@@ -14,17 +24,22 @@ A free, self-paced course for students and researchers who have never programmed
 - [Part 5: Reproducible workflow](lessons/05-workflow/01-local-installation.ipynb) — optional local setup, portable analysis, public inputs and checking AI suggestions.
 - [Guided projects](projects/index.qmd) — fertility/income and internet use/urbanization on documented World Bank snapshots.
 - [Reference](reference/index.qmd) — Stata/R bridges, pandas, glossary and common errors.
-- [Course map](lessons/index.qmd) — the planned sequence, Parts 0–6 and reference pages.
+- [Course map](lessons/index.qmd) — the full sequence, Parts 0–6 and reference pages.
 
-Each lesson has an **Open in Colab** link and a notebook download on its generated webpage. Colab requires a Google account to run and save work; local installation and paid software are not required. If a Colab GitHub link cannot open, download the notebook and use **File → Upload notebook** instead.
-
-**Website:** [Start the course](https://ningzhanglab.github.io/Python-for-Beginners/). The main-branch build and Pages deployment succeeded after PR #8 was merged; the homepage, new lessons, projects and downloads returned HTTP 200 when checked on 2026-11-11. PR builds do not deploy.
+**Website:** [Start the course](https://ningzhanglab.github.io/Python-for-Beginners/). [PR #10](https://github.com/ningzhanglab/Python-for-Beginners/pull/10) merged the Phase 5 accessibility and notebook link improvements. PR builds do not deploy.
 
 ## What holds the course together
 
-The running question is **“Do people live longer in richer countries?”** A small historical country panel appears throughout the planned course. Short introductions use made-up numbers for fictional countries; real data and simulated data are clearly distinguished. We teach errors as part of learning and distinguish association from causation.
+The running question is **“Do people live longer in richer countries?”** A small historical country panel appears throughout the course. Short introductions use made-up numbers for fictional countries; real data and simulated data are clearly distinguished. We teach errors as part of learning and distinguish association from causation.
 
-The planned path covers Python basics; pandas data cleaning, grouping, merging and reshaping; charts; OLS and fixed effects; reproducible workflows; and guided projects. The first-hour path stays in the browser. See the course map for availability.
+The course covers Python basics; pandas data cleaning, grouping, merging and reshaping; charts; OLS and fixed effects; reproducible workflows; and guided projects. The first-hour path stays in the browser.
+
+<details>
+<summary>Course development history</summary>
+
+Phase 1 was reviewed and merged in [PR #4](https://github.com/ningzhanglab/Python-for-Beginners/pull/4); Phases 2–3 were authorized directly on main ([Issue #5](https://github.com/ningzhanglab/Python-for-Beginners/issues/5), [Issue #6](https://github.com/ningzhanglab/Python-for-Beginners/issues/6)). Phase 4 was merged in [PR #8](https://github.com/ningzhanglab/Python-for-Beginners/pull/8). [Issue #9](https://github.com/ningzhanglab/Python-for-Beginners/issues/9) tracks Phase 5 and the remaining release review.
+
+</details>
 
 ## Build and preview locally
 
