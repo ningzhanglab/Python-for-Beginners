@@ -4,7 +4,7 @@ title: Guided projects
 
 ## Part 6 · Put the workflow together
 
-Two projects take a new public-data question from inputs to a figure, a regression table and interpretation notes. Complete Parts 0–5 first. Plan for 60–90 minutes per project, split across sessions as needed. The second gives less step-by-step guidance.
+Two projects take a new public-data question from inputs to a figure, a regression table and interpretation notes. For independent work, finish Parts 0–5 first. To read a finished example, open a solution now. The starter gives you inputs and hints, so running it alone leaves the analysis unfinished. Plan for 60–90 minutes per project, split across sessions as needed. The second gives less step-by-step guidance.
 
 ### 6.1 Fertility and income
 

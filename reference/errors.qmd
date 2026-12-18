@@ -2,6 +2,8 @@
 title: Common errors and fixes
 ---
 
+**No error, but a surprising result?** Compare the actual year values with the chart title. Two samples can have the same size. [See the worked example](../index.qmd#read).
+
 Read the final exception name/message first, then find the line in your own code that triggered it. Restart and run from the top when state is uncertain. Use [lesson 1.5](../lessons/01-basics/05-reading-errors.ipynb) for a slow worked walkthrough. The examples below deliberately trigger named errors and catch only those expected exceptions so the page can finish executing.
 
 

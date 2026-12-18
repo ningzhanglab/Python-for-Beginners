@@ -2,6 +2,8 @@
 title: Glossary
 ---
 
+**First notebook?** An input is a value or file you supply. Running a cell executes its instructions. The output is what they produce. Editing the input leaves the old output visible until you rerun the cell. [See an example](../index.qmd#read).
+
 Use the links for a worked example. Definitions describe how terms are used in this course; they are not a replacement for a provider's codebook or a statistical methods text.
 
 
