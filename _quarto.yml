@@ -17,7 +17,7 @@ project:
     - data/*.csv
 
 website:
-  title: "Python for Beginners"
+  title: "Reading Python for Research"
   description: "A free, self-paced Python course for economics and social sciences. Start in your browser."
   site-url: https://ningzhanglab.github.io/Python-for-Beginners/
   repo-url: https://github.com/ningzhanglab/Python-for-Beginners
@@ -30,13 +30,12 @@ website:
   navbar:
     background: light
     left:
-      - text: Start here
-        href: lessons/00-start/02-first-notebook.ipynb
-      - text: Lessons
+      - text: Getting Started
+        href: index.qmd#read
+      - text: Go Deeper
         href: lessons/index.qmd
-      - projects/index.qmd
-      - reference/index.qmd
-      - about.qmd
+      - text: Resources
+        href: reference/index.qmd
   sidebar:
     style: docked
     collapse-level: 2

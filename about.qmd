@@ -5,9 +5,9 @@ sidebar: false
 
 ## Who it is for
 
-Python for Beginners: Economics & Social Sciences is a free, self-paced course by Ning Zhang for students and researchers in economics, sociology, political science, public policy and related fields. You can start with no programming experience.
+Reading Python for Research (Python for Beginners: Economics & Social Sciences) is a free, self-paced course by Ning Zhang for students and researchers in economics, sociology, political science, public policy and related fields. You can start with no programming experience.
 
-The first lessons run in Google Colab, a service that runs Python notebooks in your browser. Local installation is an optional later path. The statistics sequence ends with ordinary least squares (OLS) and fixed effects. OLS fits a linear relationship; fixed effects account for group-specific differences that stay constant over time. Neither method by itself establishes causation.
+[Read a data example](index.qmd#read) without an account. The first hands-on lessons run in Google Colab, a service that runs Python notebooks in your browser. Local installation is an optional later path. The statistics sequence ends with ordinary least squares (OLS) and fixed effects. OLS fits a linear relationship; fixed effects account for group-specific differences that stay constant over time. Neither method by itself establishes causation.
 
 ## Status and scope
 

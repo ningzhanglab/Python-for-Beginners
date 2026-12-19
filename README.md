@@ -1,30 +1,34 @@
-# Python for Beginners: Economics & Social Sciences
+# Reading Python for Research
 
-A free, self-paced course for students and researchers who have never programmed. Start in your browser, then learn to load, clean, summarize and visualize data, interpret regressions, and organize analysis another person can rerun.
+Read a research chart and check which observations Python used, even if you have never written code.
 
-**Status: full curriculum available; first-release review in progress.** There are 31 lessons in Parts 0–5, two guided projects with separate starters and complete solutions, and five reference pages. Phase 1 was reviewed and merged in [PR #4](https://github.com/ningzhanglab/Python-for-Beginners/pull/4); Phases 2–3 were authorized directly on main ([Issue #5](https://github.com/ningzhanglab/Python-for-Beginners/issues/5), [Issue #6](https://github.com/ningzhanglab/Python-for-Beginners/issues/6)). Phase 4 was merged in [PR #8](https://github.com/ningzhanglab/Python-for-Beginners/pull/8). Phase 5 checks usability, accessibility and release readiness ([Issue #9](https://github.com/ningzhanglab/Python-for-Beginners/issues/9)); see the [first-release checklist](RELEASE_CHECKLIST.md) for remaining human review.
+**[Read a data example](#getting-started)** · No installation or sign-in needed. To run and save in Colab, sign in with Google. You can also [open the notebook source](lessons/00-start/02-first-notebook.ipynb) and download the raw file.
 
-## Start learning
+One dot represents one country. In this historical sample of 142 equally weighted countries, higher GDP per person tended to go with longer life expectancy. A country comparison cannot establish causation.
 
-- [0.2 Your first notebook, in the browser](lessons/00-start/02-first-notebook.ipynb) — calculations, variables, functions, errors and a prepared chart.
-- [Part 1: Python basics](lessons/01-basics/01-values-variables.ipynb) — values, collections, decisions, functions, errors and libraries.
-- [2.1 Loading data and looking at it](lessons/02-data/01-loading-data.ipynb) — inspect the same country panel in CSV, Excel and Stata formats.
-- [Part 3: Visualization](lessons/03-viz/01-first-plots.ipynb) — labelled charts, group comparisons and PNG/PDF exports.
-- [Part 4: Statistics and regression](lessons/04-regression/01-descriptive-statistics.ipynb) — descriptive tables, OLS, robust/clustered uncertainty, fixed effects and table exports.
-- [Part 5: Reproducible workflow](lessons/05-workflow/01-local-installation.ipynb) — optional local setup, portable analysis, public inputs and checking AI suggestions.
-- [Guided projects](projects/index.qmd) — fertility/income and internet use/urbanization on documented World Bank snapshots.
-- [Reference](reference/index.qmd) — Stata/R bridges, pandas, glossary and common errors.
-- [Course map](lessons/index.qmd) — the planned sequence, Parts 0–6 and reference pages.
+![Life expectancy generally rises with GDP per person in 2007, with variation at similar incomes.](lessons/income-life.svg)
 
-Each lesson has an **Open in Colab** link and a notebook download on its generated webpage. Colab requires a Google account to run and save work; local installation and paid software are not required. If a Colab GitHub link cannot open, download the notebook and use **File → Upload notebook** instead.
+[Gapminder via Jennifer Bryan](data/README.md) · Inflation-adjusted US dollars on a log scale and life expectancy at birth in years.
 
-**Website:** [Start the course](https://ningzhanglab.github.io/Python-for-Beginners/). The main-branch build and Pages deployment succeeded after PR #8 was merged; the homepage, new lessons, projects and downloads returned HTTP 200 when checked on 2026-11-11. PR builds do not deploy.
+## Getting Started
 
-## What holds the course together
+Can a chart have the right number of dots but the wrong year? Yes. Both 2002 and 2007 have 142 countries. Look inside the brackets in `year_2007 = countries[countries["year"] == 2007]`. The condition selects the rows. The name only labels the result. The notebook loads the table first.
 
-The running question is **“Do people live longer in richer countries?”** A small historical country panel appears throughout the planned course. Short introductions use made-up numbers for fictional countries; real data and simulated data are clearly distinguished. We teach errors as part of learning and distinguish association from causation.
+For example, Afghanistan contributes 43.828 years of life expectancy in 2007 and 42.129 in 2002. If an AI suggests changing the condition to `== 2002`, reject that change for a 2007 chart. Check the plotted year, title, caption and exported filenames together. [Follow the analysis in lesson 0.2](lessons/00-start/02-first-notebook.ipynb).
 
-The planned path covers Python basics; pandas data cleaning, grouping, merging and reshaping; charts; OLS and fixed effects; reproducible workflows; and guided projects. The first-hour path stays in the browser. See the course map for availability.
+## Go Deeper
+
+[Follow all 31 lessons](lessons/index.qmd) or [try two guided projects](projects/index.qmd). Each lesson includes worked examples, optional exercises and solutions.
+
+## Resources
+
+[Commands, glossary and troubleshooting](reference/index.qmd) · [Course website](https://ningzhanglab.github.io/Python-for-Beginners/) · [Figure and notes](lessons/03-viz/04-saving-figures.ipynb)
+
+## Course maintenance
+
+**Status: full curriculum available; first-release review in progress.** There are 31 lessons in Parts 0–5, two guided projects with separate starters and complete solutions, and five reference pages. Phase 1 was reviewed and merged in [PR #4](https://github.com/ningzhanglab/Python-for-Beginners/pull/4); Phases 2–3 were authorized directly on main ([Issue #5](https://github.com/ningzhanglab/Python-for-Beginners/issues/5), [Issue #6](https://github.com/ningzhanglab/Python-for-Beginners/issues/6)). Phase 4 was merged in [PR #8](https://github.com/ningzhanglab/Python-for-Beginners/pull/8). [Phase 5](https://github.com/ningzhanglab/Python-for-Beginners/pull/10) addressed usability, accessibility and release readiness ([Issue #9](https://github.com/ningzhanglab/Python-for-Beginners/issues/9)); see the [first-release checklist](RELEASE_CHECKLIST.md) for remaining human review.
+
+Regenerate the introductory chart with `python scripts/reading_chart.py` after changing the teaching extract. The source data and full research exports remain documented separately.
 
 ## Build and preview locally
 

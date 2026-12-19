@@ -1,6 +1,14 @@
 ---
-title: Reference
+title: Resources
 ---
+
+**Where are you stuck?**
+
+- [My chart still shows the old year](../index.qmd#read) · [I need to run a cell](../lessons/00-start/02-first-notebook.ipynb)
+- [I need data and downloads](../lessons/02-data/01-loading-data.ipynb) · [I need a PDF and source notes](../lessons/03-viz/04-saving-figures.ipynb)
+- [I want to work locally](../lessons/05-workflow/01-local-installation.ipynb) · [About this course](../about.qmd)
+
+## Look up a term or command
 
 Find a reminder, then return to the worked lesson when you need its reasoning. The Python examples on these pages execute during the website build. Stata and R expressions are reading bridges; those programs are not required or tested here.
 

@@ -51,3 +51,43 @@ main .cell-output-display img.figure-img { max-width: 100%; height: auto; }
   h1 { font-size: 2rem; }
   .lesson-tools .btn { width: 100%; }
 }
+
+/* Research Tools 1.0.0. Keep the figure viewer and Quarto controls independent. */
+body {
+  --paper: #fff; --ink: #192c2a; --muted: #465c58; --rule: #d5dedb;
+  --course-accent: #21645a; --ring: #1756a9; --inverse: #fff;
+  background: #fafaf7; color: var(--ink);
+}
+body.quarto-dark {
+  background: #12201f; --paper: #1b2b29; --ink: #f1f6f4; --muted: #bdd0ca;
+  --rule: #405451; --course-accent: #8adbc6; --inverse: #12201f; --ring: #f4c96b;
+}
+main.content {
+  min-width: 0; max-width: 100%; font: 1.125rem/1.65 "Source Sans 3",system-ui,sans-serif;
+  overflow-wrap: anywhere;
+}
+main.content :is(p,ol,ul) { max-width: 72ch; }
+main.content h1 { font-size: 2.5rem; }
+main.content h2 { font-size: 1.75rem; margin-top: 3rem; }
+main.content :is(code,pre) { font: 1rem/1.55 "JetBrains Mono",monospace; }
+main.content pre { overflow-x: auto; }
+main.content .btn, main.content summary { min-height: 44px; }
+main.content .btn-primary { background: var(--course-accent); border-color: var(--course-accent); color: var(--inverse); padding: .75rem 1.5rem; border-radius: .5rem; }
+body main.content a:not(.btn):not(.anchorjs-link) { color: var(--course-accent); text-decoration: underline; text-underline-offset: .18em; }
+body :is(a,button,summary,input,[tabindex]):focus-visible { outline: 3px solid var(--ring) !important; outline-offset: 3px; }
+.reading-grid { display: grid; gap: 2rem; max-width: 1184px; margin: 1.5rem auto; grid-template-columns: minmax(0,1fr); }
+.reading-grid > * { min-width: 0; }
+.reading-grid .intro { align-self: center; }
+.reading-grid .paper { background: var(--paper); border: 1px solid var(--rule); border-radius: .5rem; padding: 1rem; }
+.reading-grid img { display: block; width: 100%; height: auto; }
+.reading-grid .paper p:last-child { margin-bottom: 0; }
+.intro p:last-child,.paper:has(img) p:last-child { font-size: 1rem; color: var(--muted); }
+@media (min-width: 1024px) {
+  .reading-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  main.content:has(.reading-grid) { width: min(1184px,100%); margin-inline: auto; }
+}
+@media (max-width: 767px) {
+  main.content h1 { font-size: 1.875rem; }
+  .navbar-brand { white-space: normal; font-size: 1rem; }
+  .reading-grid { gap: 1rem; }
+}

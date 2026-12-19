@@ -92,3 +92,6 @@ assert joined["_merge"].eq("both").all()
 assert abs(simple.params["log_gdp_pc"] - 7.202801571) < 1e-6
 assert abs(adjusted.params["log_gdp_pc"] - 4.630775270) < 1e-6
 ```
+
+
+[See a filter in context](../index.qmd#read) · [Work through selection](../lessons/02-data/02-selecting.ipynb)
