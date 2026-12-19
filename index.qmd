@@ -83,6 +83,22 @@ This drops the sample boundary, changes countries to individuals and claims caus
 
 **Keep:** “In this 2007 sample, countries with higher GDP per person tended to have longer life expectancy.”
 
+### Read an assistant’s analysis in seven steps
+
+Imagine you asked for one dot per country in 2007. These are pieces of the worked example. Read them in order. You can leave the editor closed.
+
+| Look for | Meaning and a useful question |
+|---|---|
+| [The request](lessons/05-workflow/04-checking-ai.ipynb) | Ask the assistant to explain its inputs and output. Did it describe the file or actually read it? |
+| [Names and values](lessons/01-basics/01-values-variables.ipynb) | In `year = 2007`, one equals sign stores a number. In `"year"`, quotes mark text. |
+| [Loading](lessons/02-data/01-loading-data.ipynb) | `countries = pd.read_csv(data_file)` reads a table. Check where the name `data_file` points. |
+| [Selection](lessons/02-data/02-selecting.ipynb) | `==` compares values. Read the condition before trusting the name of a table. |
+| [Summary](lessons/02-data/05-group-summaries.ipynb) | `year_2007["life_exp"].mean()` averages available values with equal weight. One mean cannot tell you how two variables move together. |
+| [Plot](lessons/03-viz/01-first-plots.ipynb) | In `ax.scatter(x, y)`, the first input goes across and the second goes up. Here they are GDP per person and life expectancy. |
+| [Review](lessons/03-viz/04-saving-figures.ipynb) | Match the year and axes to the exported figure and caption. A plausible title can hide a different selection. |
+
+**If you get lost**, ask: “Explain this one line in plain English. What table goes in, what comes out and which assumption should I check?” Use public examples. Compare the reply with the rows above.
+
 ### Try it yourself · optional
 
 A notebook combines explanations with cells, blocks of instructions you can run. Running asks the computer to carry out those instructions. In [lesson 0.2](lessons/00-start/02-first-notebook.ipynb), save a copy in Drive before editing. Press **Shift + Enter** on `73.5 - 68.0`. These fictional numbers give **5.5 years**. Change only 73.5 to 74.0 and rerun to see **6.0**.
@@ -92,6 +108,8 @@ A notebook combines explanations with cells, blocks of instructions you can run.
 ### You can stop here
 
 You can check the year behind a figure and defend a sentence about it. To place a figure in a LaTeX paper, first find the example figure in a copy of the Paper template. Keep its original caption if you use the template image. To use the chart from this course, [take the figure and notes together](lessons/03-viz/04-saving-figures.ipynb).
+
+[Put your PDF into a LaTeX paper](https://github.com/ningzhanglab/LaTeX-for-Beginners/blob/main/docs/insert-a-figure.md). No export yet? Follow the template example there first.
 
 ## Go Deeper
 
