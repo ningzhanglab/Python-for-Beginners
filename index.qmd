@@ -10,7 +10,7 @@ page-layout: full
 
 :::: {.reading-grid}
 ::: {.intro}
-**Ning Zhang Lab · Social science**
+**Ning Zhang Lab · Research Tools**
 
 Can this code answer the question you asked? Read one line and see which countries enter the chart.
 
@@ -87,15 +87,19 @@ This drops the sample boundary, changes countries to individuals and claims caus
 
 Imagine you asked for one dot per country in 2007. These are pieces of the worked example. Read them in order. You can leave the editor closed.
 
-| Look for | Meaning and a useful question |
-|---|---|
-| [The request](lessons/05-workflow/04-checking-ai.ipynb) | Ask the assistant to explain its inputs and output. Did it describe the file or actually read it? |
-| [Names and values](lessons/01-basics/01-values-variables.ipynb) | In `year = 2007`, one equals sign stores a number. In `"year"`, quotes mark text. |
-| [Loading](lessons/02-data/01-loading-data.ipynb) | `countries = pd.read_csv(data_file)` reads a table. Check where the name `data_file` points. |
-| [Selection](lessons/02-data/02-selecting.ipynb) | `==` compares values. Read the condition before trusting the name of a table. |
-| [Summary](lessons/02-data/05-group-summaries.ipynb) | `year_2007["life_exp"].mean()` averages available values with equal weight. One mean cannot tell you how two variables move together. |
-| [Plot](lessons/03-viz/01-first-plots.ipynb) | In `ax.scatter(x, y)`, the first input goes across and the second goes up. Here they are GDP per person and life expectancy. |
-| [Review](lessons/03-viz/04-saving-figures.ipynb) | Match the year and axes to the exported figure and caption. A plausible title can hide a different selection. |
+1. **[The request](lessons/05-workflow/04-checking-ai.ipynb)** — Ask the assistant to explain its inputs and output. Did it describe the file or actually read it?
+
+2. **[Names and values](lessons/01-basics/01-values-variables.ipynb)** — In `year = 2007`, one equals sign stores a number. In `"year"`, quotes mark text.
+
+3. **[Loading](lessons/02-data/01-loading-data.ipynb)** — `countries = pd.read_csv(data_file)` reads a table. Check where the name `data_file` points.
+
+4. **[Selection](lessons/02-data/02-selecting.ipynb)** — `==` compares values. Read the condition before trusting the name of a table.
+
+5. **[Summary](lessons/02-data/05-group-summaries.ipynb)** — `year_2007["life_exp"].mean()` averages available values with equal weight. One mean cannot tell you how two variables move together.
+
+6. **[Plot](lessons/03-viz/01-first-plots.ipynb)** — In `ax.scatter(x, y)`, the first input goes across and the second goes up. Here they are GDP per person and life expectancy.
+
+7. **[Review](lessons/03-viz/04-saving-figures.ipynb)** — Match the year and axes to the exported figure and caption. A plausible title can hide a different selection.
 
 **If you get lost**, ask: “Explain this one line in plain English. What table goes in, what comes out and which assumption should I check?” Use public examples. Compare the reply with the rows above.
 

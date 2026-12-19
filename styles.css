@@ -90,4 +90,5 @@ body :is(a,button,summary,input,[tabindex]):focus-visible { outline: 3px solid v
   main.content h1 { font-size: 1.875rem; }
   .navbar-brand { white-space: normal; font-size: 1rem; }
   .reading-grid { gap: 1rem; }
+  main.content :is(li, td, p) > code { white-space: normal; overflow-wrap: anywhere; }
 }
