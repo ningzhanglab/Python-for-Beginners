@@ -16,13 +16,15 @@ Can a chart have the right number of dots but the wrong year? Yes. Both 2002 and
 
 For example, Afghanistan contributes 43.828 years of life expectancy in 2007 and 42.129 in 2002. If an AI suggests changing the condition to `== 2002`, reject that change for a 2007 chart. Check the plotted year, title, caption and exported filenames together. [Follow the analysis in lesson 0.2](lessons/00-start/02-first-notebook.ipynb).
 
+[Read the chart and filter online](https://ningzhanglab.github.io/Python-for-Beginners/#read). You can follow the example without running a notebook.
+
 ## Go Deeper
 
-[Follow all 31 lessons](lessons/index.qmd) or [try two guided projects](projects/index.qmd). Each lesson includes worked examples, optional exercises and solutions.
+[Follow all 31 lessons](https://ningzhanglab.github.io/Python-for-Beginners/lessons/index.html) or [try two guided projects](https://ningzhanglab.github.io/Python-for-Beginners/projects/index.html). Each lesson includes worked examples, optional exercises and solutions.
 
 ## Resources
 
-[Commands, glossary and troubleshooting](reference/index.qmd) · [Course website](https://ningzhanglab.github.io/Python-for-Beginners/) · [Figure and notes](lessons/03-viz/04-saving-figures.ipynb)
+[Commands, glossary and troubleshooting](https://ningzhanglab.github.io/Python-for-Beginners/reference/index.html) · [Course website](https://ningzhanglab.github.io/Python-for-Beginners/) · [Figure and notes](https://ningzhanglab.github.io/Python-for-Beginners/lessons/03-viz/04-saving-figures.html)
 
 ## Course maintenance
 
