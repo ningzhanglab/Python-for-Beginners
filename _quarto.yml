@@ -11,6 +11,7 @@ project:
     - projects/**/*.ipynb
     - reference/*.qmd
     - "!downloads/"
+  post-render: python scripts/install_reader.py
   pre-render: python scripts/prepare_site.py
   resources:
     - downloads/
