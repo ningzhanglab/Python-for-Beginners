@@ -10,6 +10,8 @@ New entries belong under Unreleased until the owner requests a release. Link the
 
 ### Added
 
+- [Read Python lessons in the Econ101 layout](https://github.com/ningzhanglab/Python-for-Beginners/pull/14) with a collapsible outline, local navigation, focus mode and print controls on the standalone course site.
+
 - [Read an analysis in seven steps](https://github.com/ningzhanglab/Python-for-Beginners/pull/13) and take the exported chart and notes to the LaTeX figure lesson.
 
 - [Read a data example](https://github.com/ningzhanglab/Python-for-Beginners/pull/12) before signing in, check an AI year edit, find the full course by research task and carry a figure into a paper.
