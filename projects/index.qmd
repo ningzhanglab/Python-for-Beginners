@@ -1,8 +1,25 @@
 ---
-title: Guided projects
+title: "Examples"
 ---
 
-## Part 6 · Put the workflow together
+## Finished examples {#finished-examples}
+
+Each row says what you get, what to change and where the data come from. Fictional examples say so.
+
+| Example | You get | Change this first | Data |
+|:--|:--|:--|:--|
+| [Filter a sample](../index.qmd#read) | The countries behind a chart | The year in the filter | Historical Gapminder extract, CC0 |
+| [Recode a missing-value code](../topics/missing-values.qmd) | A mean with its denominator | One wage value | Made-up, in the page |
+| [Catch duplicate keys](../topics/duplicate-keys.qmd) | A merge that stops on repeats | The repeated rate | Made-up, in the page |
+| [Export a chart as PDF and PNG](../lessons/03-viz/04-saving-figures.ipynb) | Figure files and source notes | The labelled country or year | Historical Gapminder extract |
+| [Export a regression table](../lessons/04-regression/06-regression-tables.ipynb) | CSV and HTML tables | The predictors | Historical Gapminder extract |
+| [Run a portable project](../lessons/05-workflow/02-folders-paths-scripts.ipynb) | A script, results and a ZIP | The analysis year | Frozen public snapshot |
+
+Every notebook can be opened in Colab or downloaded from its page. The first project below is the full worked product.
+
+[]{#part-6-put-the-workflow-together}
+
+## Guided projects {#projects}
 
 Two projects take a new public-data question from inputs to a figure, a regression table and interpretation notes. For independent work, finish Parts 0–5 first. To read a finished example, open a solution now. The starter gives you inputs and hints, so running it alone leaves the analysis unfinished. Plan for 60–90 minutes per project, split across sessions as needed. The second gives less step-by-step guidance.
 

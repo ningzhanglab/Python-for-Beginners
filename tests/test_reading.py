@@ -33,5 +33,9 @@ class ReadingExample(unittest.TestCase):
         self.assertEqual(len(ElementTree.fromstring(svg).findall('{*}circle')), 142)
         for file in ('README.md', 'index.qmd'):
             text = (ROOT / file).read_text(encoding='utf-8')
-            for item in (asset, 'Read a data example', 'Getting Started', 'Go Deeper', 'Resources'):
+            for item in (asset, 'Read a data example', 'Start learning', 'Browse topics', 'Cheat sheet'):
                 self.assertIn(item, text)
+        page = (ROOT / 'index.qmd').read_text(encoding='utf-8')
+        # The old entry anchor and every section of the previous home page remain.
+        for heading in ('## Getting Started {#read}', '## Go Deeper {#go-deeper}', '## Resources {#resources}'):
+            self.assertIn(heading, page)

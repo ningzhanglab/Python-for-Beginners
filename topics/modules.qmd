@@ -1,0 +1,54 @@
+---
+title: "Reuse your own code from a file · Modules"
+---
+
+**You want** to write a function once and use it from several notebooks or scripts.
+
+## Quick answer {#quick-answer}
+
+Save the function in a file such as `course_tools.py`, then `import course_tools`. A file of Python code that you import is a **module**.
+
+## Write the file {#write-module}
+
+Normally you type this file in an editor. This cell writes it for you so the example runs anywhere.
+
+```{python}
+from pathlib import Path
+Path("scratch").mkdir(exist_ok=True)
+Path("scratch/course_tools.py").write_text(
+    "def percent_change(start, end):\n"
+    "    return 100 * (end - start) / start\n",
+    encoding="utf-8",
+)
+```
+
+## Import it {#import-module}
+
+Python looks for modules beside your script and in a list of folders. Add the folder, then import. *These are made-up numbers.*
+
+```{python}
+import sys
+sys.path.insert(0, "scratch")
+import course_tools
+print(course_tools.percent_change(80, 100))
+```
+
+## If a change does not appear {#reload}
+
+A running session keeps the first version it imported. After editing the file, restart the runtime and run from the top.
+
+## If you see ModuleNotFoundError {#module-not-found}
+
+Check the file name, the folder that contains it and the spelling in `import`. Do not install a package with the same name; your own file is not on a package index.
+
+## Try it {#try-it}
+
+Why should a module avoid running your whole analysis when it is imported?
+
+<details><summary>Reference answer and reason</summary>
+
+Importing executes the file. Put reusable functions at the top level and put the run step under `if __name__ == "__main__":` so it runs only when the file is executed directly.
+
+</details>
+
+**Before this page:** [1.6 Importing libraries](../lessons/01-basics/06-importing-libraries.ipynb) · **Next:** [Folders, paths and scripts](../lessons/05-workflow/02-folders-paths-scripts.ipynb)

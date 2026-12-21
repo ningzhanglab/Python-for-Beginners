@@ -1,0 +1,46 @@
+---
+title: "Repeat until a condition changes · while loops"
+---
+
+**You want** to repeat a step when you do not know in advance how many times.
+
+## Quick answer {#quick-answer}
+
+`while condition:` repeats its indented block while the condition is true. Something inside the block must eventually make it false. When you already have a list, use `for`.
+
+## Count the years {#count-years}
+
+How many years does a made-up balance of 100 need to reach 150 at 10% a year?
+
+```{python}
+balance = 100.0
+years = 0
+while balance < 150:
+    balance = balance * 1.10
+    years = years + 1
+print(years, round(balance, 2))
+```
+
+## Protect against an endless loop {#limit}
+
+If the growth rate were zero, the condition would never change. A limit makes the failure visible. To stop a running cell in Colab, press its stop button.
+
+```{python}
+balance, years, rate = 100.0, 0, 0.0
+while balance < 150 and years < 100:
+    balance = balance * (1 + rate)
+    years += 1
+print("Reached the target:", balance >= 150, "after", years, "years")
+```
+
+## Try it {#try-it}
+
+Change the rate to `0.20` in the first example. Predict the number of years, then run.
+
+<details><summary>Reference answer and reason</summary>
+
+3 years: 120, 144, 172.8. After two years the balance is still below 150.
+
+</details>
+
+**Before this page:** [1.3 Decisions and repetition](../lessons/01-basics/03-decisions-repetition.ipynb) · **Next:** [Handle an error without hiding it](exceptions.qmd)

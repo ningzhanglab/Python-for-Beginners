@@ -81,3 +81,10 @@ Reference `.qmd` pages contain executable Python blocks, including outcome asser
 Git commits and PRs record routine changes. Update [CHANGELOG.md](CHANGELOG.md) for significant learner-facing changes, under Unreleased with a PR link (or a tracking issue for an explicitly authorized direct-to-main phase). Use a [record](records/README.md) only when a substantial decision or investigation deserves preserving its reasoning. Do not create one for each lesson or work session.
 
 Phase 1 was reviewed and merged; the owner authorized Phases 2–3 directly on main. Phase 4 follows the topic-branch/PR workflow and supplies the full curriculum draft: 31 lessons, two guided projects and five reference pages. Full beginner read-through, accessibility polish and first-release sign-off remain Phase 5 work. Course licensing is still undecided; repository visibility and Pages configuration are owner actions. Do not claim a live-site or release check before it happened.
+
+## Adding or renaming a page
+
+1. Add the source (topic pages go in `topics/`) and list it in `_quarto.yml` navigation and `topics/index.qmd` picks it up from the catalog.
+2. Add its entry to `econ101.catalog.json` with a stable ID, summary, aliases and literal commands or errors. Add a search expectation to `tests/test_catalog_search.py` if learners will look for it.
+3. Run `python scripts/build.py`, then regenerate the reader snapshot with the Econ101 site checkout at its committed `main`: `python <econ101.net>/lesson/build.py python _site scripts/textbook.js`, and build again.
+4. Keep published paths and section anchors. When you rename a heading, add `[]{#old-anchor}` above it.

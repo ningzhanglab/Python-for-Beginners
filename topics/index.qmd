@@ -1,0 +1,58 @@
+---
+title: "Topics"
+toc: false
+---
+
+```{=html}
+<form id="python-search" role="search" onsubmit="return false" hidden>
+  <label for="python-search-input">Search by task, word or error message</label>
+  <input id="python-search-input" type="search" autocomplete="off" spellcheck="false" placeholder="for example: KeyError, .loc, merge added rows">
+  <p id="python-search-status" role="status" aria-live="polite"></p>
+  <ol id="python-search-results"></ol>
+</form>
+```
+
+Your search stays in this browser; nothing you type is sent anywhere. All topics are listed below.
+
+```{python}
+#| echo: false
+#| output: asis
+import html
+import json
+
+catalog = json.load(open("econ101.catalog.json", encoding="utf-8"))["items"]
+groups = [("Language", "language"), ("Data", "data"), ("Plots", "plots"), ("Statistics", "statistics"),
+          ("Project and workflow", "project"), ("Errors", "errors"), ("Reference", "reference"), ("Start", "start")]
+
+
+def link(item):
+    path, _, anchor = item["path"].partition("#")
+    return "../" + path + ("#" + anchor if anchor else "")
+
+
+def entry(item, searchable):
+    data = ""
+    if searchable:
+        data = (f' data-literals="{html.escape(json.dumps(item["literals"]))}"'
+                f' data-names="{html.escape(json.dumps([item["title"], *item["aliases"]]))}"'
+                f' data-text="{html.escape(" ".join([*item["topics"], item["summary"]]))}"'
+                f' data-kind="{item["kind"]}"')
+    return (f'<li{data}><a href="{html.escape(link(item))}">{html.escape(item["title"])}</a>'
+            f'<span class="topic-summary">{html.escape(item["summary"]) if item["kind"] != "error" else ""}</span></li>')
+
+
+print("```{=html}")
+seen = set()
+for heading, key in groups:
+    rows = []
+    for item in catalog:
+        if item["topics"][0] == key:
+            rows.append(entry(item, item["id"] not in seen))
+            seen.add(item["id"])
+    print(f'<section class="topic-group level2" id="{key}"><h2>{heading}</h2><ul>{"".join(rows)}</ul></section>')
+letters = sorted(catalog, key=lambda item: item["title"].lstrip("0123456789. ").lower())
+print('<section class="level2" id="a-z"><h2>A–Z</h2><ul>'
+      + "".join(f'<li><a href="{html.escape(link(i))}">{html.escape(i["title"].lstrip("0123456789. "))}</a></li>' for i in letters)
+      + "</ul></section>")
+print("```")
+```

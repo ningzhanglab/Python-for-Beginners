@@ -37,8 +37,8 @@ def main():
     # authoritative notebooks remain output-free, even after a failed render.
     with tempfile.TemporaryDirectory(prefix="python-course-build-") as temporary:
         workspace = Path(temporary)
-        for name in ["_quarto.yml", "_quarto-review.yml", "styles.css", "index.qmd", "about.qmd", "requirements.txt",
-                     "lessons", "projects", "reference", "data", "scripts", "examples"]:
+        for name in ["_quarto.yml", "_quarto-review.yml", "styles.css", "index.qmd", "about.qmd", "requirements.txt", "econ101.catalog.json",
+                     "lessons", "projects", "reference", "topics", "data", "scripts", "examples"]:
             source = ROOT / name
             destination = workspace / name
             if source.is_dir():

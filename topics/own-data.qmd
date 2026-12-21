@@ -1,0 +1,71 @@
+---
+title: "Try it on a table you have not seen"
+---
+
+Use this after the Beginner lessons. You will write a small file, read it, make one result table and one chart, and state the sample. *The numbers are made up.*
+
+## The task {#task}
+
+Six fictional households report monthly rent and whether they live in a city. One rent is not reported and is coded `-1`. **Report the mean rent for city and non-city households, with the number of households behind each mean.**
+
+Run this cell to create the file. In Colab it appears in the Files panel.
+
+```{python}
+from pathlib import Path
+Path("scratch").mkdir(exist_ok=True)
+Path("scratch/rent.csv").write_text(
+    "household,city,rent\n1,yes,900\n2,yes,1100\n3,yes,-1\n4,no,600\n5,no,700\n6,no,650\n",
+    encoding="utf-8",
+)
+```
+
+Now write your own cells before opening the reference. Read the file, look at it, handle `-1`, group by `city`, and count.
+
+<details><summary>Hint 1: reading</summary>
+
+`pd.read_csv("scratch/rent.csv")`. Print the table and its `shape` before calculating.
+
+</details>
+
+<details><summary>Hint 2: the code</summary>
+
+Make a new column with `mask`, as in [missing-value codes](missing-values.qmd), then `groupby("city")["rent_clean"].agg(["size", "count", "mean"])`.
+
+</details>
+
+## Reference result {#reference-result}
+
+<details><summary>Show the reference code and reason</summary>
+
+```{python}
+import pandas as pd
+households = pd.read_csv("scratch/rent.csv")
+households["rent_clean"] = households["rent"].mask(households["rent"] == -1)
+table = households.groupby("city")["rent_clean"].agg(["size", "count", "mean"])
+table
+```
+
+City households: 3 in the table, 2 reported, mean 1000. Others: 3, 3, mean 650. `size` counts rows and `count` counts reported values. Without the recode the city mean would be 666.33, an answer that looks reasonable and is wrong.
+
+```{python}
+#| fig-alt: "Bar chart of mean reported rent: about 1000 for city households and 650 for others, in made-up units."
+ax = table["mean"].plot.bar(rot=0)
+ax.set_xlabel("Lives in a city")
+ax.set_ylabel("Mean reported monthly rent (made-up units)")
+```
+
+</details>
+
+## Use your own file {#your-file}
+
+In Colab, open the **Files** panel, choose **Upload**, then use the file name, for example `pd.read_csv("my_file.csv")`. Uploaded files disappear when the runtime is reset. On your computer, put the file in a `data` folder beside the notebook and use `pd.read_csv("data/my_file.csv")`. Do not upload private or restricted data to an online service without permission.
+
+If you see `FileNotFoundError`, print `Path.cwd()` and compare it with where the file is. See [paths and scripts](../lessons/05-workflow/02-folders-paths-scripts.ipynb).
+
+**Next:** [2.6 Combining datasets safely](../lessons/02-data/06-combining.ipynb)
+
+```{python}
+#| include: false
+assert table.loc["yes", "mean"] == 1000 and table.loc["no", "mean"] == 650
+assert round(households["rent"][households["city"] == "yes"].mean(), 2) == 666.33
+```

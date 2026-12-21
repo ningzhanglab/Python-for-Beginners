@@ -10,12 +10,14 @@ project:
     - projects/index.qmd
     - projects/**/*.ipynb
     - reference/*.qmd
+    - topics/*.qmd
     - "!downloads/"
   post-render: python scripts/install_reader.py
   pre-render: python scripts/prepare_site.py
   resources:
     - downloads/
     - data/*.csv
+    - econ101.catalog.json
 
 website:
   title: "Reading Python for Research"
@@ -31,12 +33,14 @@ website:
   navbar:
     background: light
     left:
-      - text: Getting Started
-        href: index.qmd#read
-      - text: Go Deeper
+      - text: Learn
         href: lessons/index.qmd
-      - text: Resources
+      - text: Topics
+        href: topics/index.qmd
+      - text: Reference
         href: reference/index.qmd
+      - text: Examples
+        href: projects/index.qmd
   sidebar:
     style: docked
     collapse-level: 2
@@ -96,9 +100,23 @@ website:
             contents:
               - projects/02-internet-urban/01-starter.ipynb
               - projects/02-internet-urban/02-solution.ipynb
+      - section: "Topics"
+        contents:
+          - topics/index.qmd
+          - topics/missing-values.qmd
+          - topics/duplicate-keys.qmd
+          - topics/own-data.qmd
+          - topics/arguments-scope.qmd
+          - topics/comprehensions-strings.qmd
+          - topics/loops-while.qmd
+          - topics/exceptions.qmd
+          - topics/modules.qmd
+          - topics/data-checks.qmd
       - section: "Reference"
         contents:
           - reference/index.qmd
+          - reference/cheat-sheet.qmd
+          - reference/python-basics.qmd
           - reference/stata-python.qmd
           - reference/r-python.qmd
           - reference/pandas.qmd

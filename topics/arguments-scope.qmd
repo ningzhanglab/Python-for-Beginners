@@ -1,0 +1,74 @@
+---
+title: "Why does my function not see that variable? · Arguments and scope"
+---
+
+**You want** a function whose result depends only on what you pass to it.
+
+## Quick answer {#quick-answer}
+
+A name created inside a function exists only inside it. Pass inputs as **arguments** and send results back with `return`.
+
+## A local name {#local-name}
+
+`rate` is created inside `add_rate`, so it does not exist outside. *These are made-up numbers.*
+
+```{python}
+def add_rate(amount):
+    rate = 0.10
+    return amount * (1 + rate)
+
+print(round(add_rate(100), 2))
+try:
+    print(rate)
+except NameError as error:
+    print(f"NameError: {error}")
+```
+
+## Default and keyword arguments {#default-arguments}
+
+A **default** is used when the caller leaves an argument out. Naming an argument in the call makes its meaning visible.
+
+```{python}
+def add_rate(amount, rate=0.10):
+    return amount * (1 + rate)
+
+print(round(add_rate(100), 2))
+print(round(add_rate(100, rate=0.25), 2))
+```
+
+## A common surprise {#mutable-default}
+
+A list used as a default is created once and reused by later calls.
+
+```{python}
+def remember(value, seen=[]):
+    seen.append(value)
+    return seen
+
+print(remember(1))
+print(remember(2))
+```
+
+Use `None` as the default and create the list inside the function.
+
+```{python}
+def remember(value, seen=None):
+    if seen is None:
+        seen = []
+    seen.append(value)
+    return seen
+
+print(remember(1), remember(2))
+```
+
+## Try it {#try-it}
+
+Write `to_thousands(amount, digits=1)` that divides by 1000 and rounds. What does `to_thousands(12345)` return?
+
+<details><summary>Reference answer and reason</summary>
+
+`return round(amount / 1000, digits)` gives `12.3`: the call did not pass `digits`, so the default `1` applies.
+
+</details>
+
+**Before this page:** [1.4 Functions](../lessons/01-basics/04-functions.ipynb) · **Next:** [Reuse your own code from a file](modules.qmd)

@@ -12,11 +12,13 @@ page-layout: full
 ::: {.intro}
 **Ning Zhang Lab · Research Tools**
 
-Can this code answer the question you asked? Read one line and see which countries enter the chart.
+Open a notebook, follow a few lines of code and check which observations reach your result.
 
-**Do people live longer in richer countries?** Each dot represents one country. As you look from left to right, where do the dots tend to sit?
+[Start learning](lessons/index.qmd){.btn .btn-primary}
 
-[Read a data example](#read){.btn .btn-primary}
+[Quick start](lessons/00-start/02-first-notebook.ipynb) · [Browse topics](topics/index.qmd) · [Cheat sheet](reference/cheat-sheet.qmd)
+
+**Do people live longer in richer countries?** Each dot represents one country. As you look from left to right, where do the dots tend to sit? [Read a data example](#read)
 
 Read here without an account. Only running and saving in Google Colab requires Google sign-in. You can also [download the notebook](downloads/00-start/02-first-notebook.ipynb).
 :::
@@ -115,12 +117,36 @@ You can check the year behind a figure and defend a sentence about it. To place 
 
 [Put your PDF into a LaTeX paper](https://github.com/ningzhanglab/LaTeX-for-Beginners/blob/main/docs/insert-a-figure.md). No export yet? Follow the template example there first.
 
-## Go Deeper
+## Common questions {#questions}
 
-[Follow all 31 lessons and two projects](lessons/index.qmd) or jump to [selecting rows](lessons/02-data/02-selecting.ipynb) and [checking AI suggestions](lessons/05-workflow/04-checking-ai.ipynb). You can look at the explanations without completing the exercises.
+- [Why did the average become negative?](topics/missing-values.qmd)
+- [Why did my merge add rows?](topics/duplicate-keys.qmd)
+- [KeyError: a column is not found](reference/errors.qmd#key-error)
+- [FileNotFoundError: a file is not found](reference/errors.qmd#file-not-found)
+- [Coming from Stata: keep if](reference/stata-python.qmd)
 
-## Resources
+## Finished examples {#examples}
 
-[Find a command, term or fix](reference/index.qmd) · [Guided projects](projects/index.qmd) · [About the course](about.qmd)
+A chart exported as PDF, a regression table, a portable project and two real-data projects, each with its data source and what to change: [Examples](projects/index.qmd).
+
+## Is Python for me? {#is-this-for-me}
+
+**One use:** turn a data file into a table or figure that someone else can rerun.
+
+**What AI can help with:** explaining a line, drafting a filter or chart, reading an error.
+
+**What you must still check:** which observations are in the sample, units, file paths, variable definitions and the result itself.
+
+**What you can skip:** installing anything (start in the browser), statistics until you need it, and every exercise.
+
+**Words used here:** a *script* is a file of Python commands; a *notebook* mixes text with *cells* of code; the *kernel* is the running Python that remembers your values; *output* is what a cell shows. A notebook can run online (Colab, needs a Google account to run) or on your computer ([local setup](lessons/05-workflow/01-local-installation.ipynb)).
+
+## Go Deeper {#go-deeper}
+
+[Learn: four levels, 31 lessons and two projects](lessons/index.qmd). Jump to [selecting rows](lessons/02-data/02-selecting.ipynb) or [checking AI suggestions](lessons/05-workflow/04-checking-ai.ipynb). Exercises are optional.
+
+## Resources {#resources}
+
+[Reference: find a command, term or fix](reference/index.qmd) · [About the course](about.qmd)
 
 To report a problem, share the lesson title and a small anonymous example in [GitHub Issues](https://github.com/ningzhanglab/Python-for-Beginners/issues). Leave out private data.

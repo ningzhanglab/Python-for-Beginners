@@ -1,0 +1,99 @@
+---
+title: "Why did the average become negative? · Missing-value codes"
+---
+
+**You want** the average wage of the people who reported one.
+
+## Quick answer {#quick-answer}
+
+`-99` is a code for "no wage reported", but pandas treats it as an ordinary number. Leave those rows out of this calculation, and say how many people are left.
+
+*These are made-up numbers for three fictional people. They are not from any survey used elsewhere on this site.*
+
+## Do this {#do-this}
+
+This first calculation treats every value as a real wage.
+
+```{python}
+import pandas as pd
+people = pd.DataFrame({"id": [1, 2, 3], "wage": [18, -99, 24]})
+print(people["wage"].mean())
+```
+
+**You should see** `-19.0`. The code ran without an error, and the answer is still wrong: (18 − 99 + 24) / 3 = −19.
+
+Now leave the code `-99` out of the calculation and count who is left.
+
+```{python}
+valid = people.loc[people["wage"] != -99, "wage"]
+print(valid.count(), valid.mean())
+```
+
+**You should see** `2 21.0`: two of three people reach the result. `.loc` selects rows that meet a condition, and `!=` means "is not equal to". The table `people` itself has not changed.
+
+## Change one thing {#change-one-thing}
+
+In your own notebook, replace `24` with `30` and run both cells again. Before you run them, write down the new count and mean.
+
+<details><summary>Reference result and reason</summary>
+
+The count stays 2 and the mean becomes 24, because (18 + 30) / 2 = 24. Changing a reported value changes the mean, not who is included.
+
+</details>
+
+## If it does not work {#if-not}
+
+| You see | Check first |
+| --- | --- |
+| `NameError: name 'people' is not defined` | Run the cell that creates `people`, then this one |
+| `KeyError: 'Wage'` | Column names are case-sensitive: print `people.columns` |
+| The old result after editing | Editing does not rerun a cell; run it and the cells below it |
+
+## Understand why {#understand-why}
+
+Three things can look "empty" and are different to pandas.
+
+| In the table | What pandas sees | Does `isna()` find it? |
+| --- | --- | --- |
+| `-99` | An ordinary number | No |
+| `""`, an empty piece of text | Text with no characters | No |
+| `NaN` or `pd.NA` | A missing value | Yes |
+
+A blank field read with `read_csv` normally becomes `NaN`. Here the special code is invisible to `isna()`.
+
+```{python}
+print(people["wage"].isna().sum())
+```
+
+### Keep everyone in the table {#mark-as-missing}
+
+To keep every person and still calculate correctly, write a cleaned column that marks the code as missing. `mask` replaces the values where the condition is true.
+
+```{python}
+people["wage_clean"] = people["wage"].mask(people["wage"] == -99)
+print(len(people), people["wage_clean"].count(), people["wage_clean"].mean())
+```
+
+All 3 people stay, 2 have a reported wage and the mean is 21. The original `wage` column still records why one value is missing.
+
+Do not remove every negative number by habit. A negative value can be real, such as a fall in income. Use the codebook to decide which codes mean "missing", and report how many observations each code removed.
+
+## Ask an assistant, then check {#ask-and-check}
+
+> My pandas table has columns `id` and `wage`. The codebook says `-99` means "not reported". Add a column `wage_clean` that treats `-99` as missing. Do not delete rows, do not change `wage` and do not fill in values. Show the code, then the number of rows, the number of reported wages and the mean.
+
+A plausible wrong answer is `people["wage"].fillna(0).mean()`. It runs, but `fillna` only fills values that pandas already treats as missing, so `-99` stays.
+
+```{python}
+print(people["wage"].fillna(0).mean())
+```
+
+**Check:** 3 rows, 2 reported wages, mean 21.
+
+**Next:** [Why did my merge add rows?](duplicate-keys.qmd) · Longer lesson with cleaning steps: [2.4 Missing values and data types](../lessons/02-data/04-missing-types.ipynb)
+
+```{python}
+#| include: false
+assert people["wage"].mean() == -19 and valid.count() == 2 and valid.mean() == 21
+assert people["wage"].isna().sum() == 0 and people["wage_clean"].mean() == 21
+```

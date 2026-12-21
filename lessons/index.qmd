@@ -1,106 +1,54 @@
 ---
-title: Go Deeper
+title: "Learn"
 ---
 
-[Return to the chart and filter](../index.qmd#read) · [Find help](../reference/index.qmd)
+Four levels in one order. A level tells you where material sits, not who may read it: open any page you need. [Look up one topic instead](../topics/index.qmd).
 
-**31 lessons, two projects.** Start with [0.1](00-start/01-what-python-is-for.ipynb) for context or [0.2](00-start/02-first-notebook.ipynb) to run a cell. Allow 20–40 minutes per lesson and longer for a project. Reading alone is welcome.
+[]{#find-a-task}
 
-## Find a task
+## Quick Start {#quick}
 
-- [Open Excel or Stata data](02-data/01-loading-data.ipynb) · [Keep one year](02-data/02-selecting.ipynb) · [Handle missing values](02-data/04-missing-types.ipynb)
-- [Merge two tables](02-data/06-combining.ipynb) · [Export a figure for a paper](03-viz/04-saving-figures.ipynb)
-- [Fit a first regression](04-regression/02-correlation-ols.ipynb) · [Compare changes within countries](04-regression/05-fixed-effects.ipynb)
-- [Check AI-generated code](05-workflow/04-checking-ai.ipynb) · [Take on a project](../projects/index.qmd)
+**Start:** you have never run code. **Finish:** you changed an input, reran it, saved a copy and opened it again.
 
-Our running question is **Do people live longer in richer countries?** We return to the same historical country panel as your skills grow. Short introductions use made-up numbers for fictional countries. The missing-data lesson also uses a clearly labelled simulated survey; it contains no actual people.
+1. [Which countries are in this chart?](../index.qmd#read) (reading only)
+2. [0.2 Your first notebook, in the browser](00-start/02-first-notebook.ipynb)
 
-Work through the core lessons in order. Each notebook can run independently from a fresh Colab session, so it prepares any files it needs and does not depend on variables from the preceding notebook. If you want practice, try the exercises before opening solutions, then restart and run from the top to check your work.
+## Beginner {#beginner}
 
-## Part 0 · Start here
+**Start:** you can run a cell. **Finish:** you read a new table, report a result table and a chart, and say who is in the sample.
 
-Start with no prior experience. Take away a calculation you can change and rerun.
+- Start: [0.1 What Python is for](00-start/01-what-python-is-for.ipynb) · [0.3 How to get unstuck](00-start/03-how-to-learn.ipynb) (optional)
+- Python: [1.1 Values](01-basics/01-values-variables.ipynb) · [1.2 Lists and dictionaries](01-basics/02-lists-dictionaries.ipynb) · [1.3 Decisions and repetition](01-basics/03-decisions-repetition.ipynb) · [1.4 Functions](01-basics/04-functions.ipynb) · [1.5 Error messages](01-basics/05-reading-errors.ipynb) · [1.6 Libraries](01-basics/06-importing-libraries.ipynb)
+- First table: [2.1 Loading data](02-data/01-loading-data.ipynb) · [2.2 Selecting](02-data/02-selecting.ipynb) · [2.3 New variables](02-data/03-transforming.ipynb) · [2.4 Missing values](02-data/04-missing-types.ipynb) · [2.5 Group summaries](02-data/05-group-summaries.ipynb)
+- First figure: [3.1 First plots](03-viz/01-first-plots.ipynb) · [3.4 Saving figures](03-viz/04-saving-figures.ipynb)
+- **Check yourself:** [a table you have not seen](../topics/own-data.qmd)
 
-- [0.1 What Python is for in social science](00-start/01-what-python-is-for.ipynb)
-- [0.2 Your first notebook, in the browser](00-start/02-first-notebook.ipynb)
-- [0.3 How to use this course and get unstuck](00-start/03-how-to-learn.ipynb)
+## Intermediate {#intermediate}
 
-Run code in your browser, understand the course's scope and practise getting unstuck. No local installation is needed.
+**Start:** you can make a table and a chart. **Finish:** you join and reshape safely, rerun from files and check code an assistant suggests.
 
-## Part 1 · Python basics
+- Join, reshape, dates: [2.6 Combining](02-data/06-combining.ipynb) · [2.7 Wide and long](02-data/07-reshaping.ipynb) · [2.8 Dates](02-data/08-dates-time-series.ipynb)
+- Figures: [3.2 Readable charts](03-viz/02-readable-charts.ipynb) · [3.3 Small multiples](03-viz/03-groups-small-multiples.ipynb)
+- First statistics: [4.1 Descriptive statistics](04-regression/01-descriptive-statistics.ipynb) · [4.2 Correlation and OLS](04-regression/02-correlation-ols.ipynb)
+- Workflow: [5.1 Local installation](05-workflow/01-local-installation.ipynb) (optional) · [5.2 Paths and scripts](05-workflow/02-folders-paths-scripts.ipynb) · [5.4 Checking AI assistance](05-workflow/04-checking-ai.ipynb)
 
-After running a cell, learn to name values and turn repeated steps into a function.
+## Advanced: research track {#advanced-research}
 
-- [1.1 Values and variables](01-basics/01-values-variables.ipynb)
-- [1.2 Lists and dictionaries](01-basics/02-lists-dictionaries.ipynb)
-- [1.3 Making decisions and repeating things](01-basics/03-decisions-repetition.ipynb)
-- [1.4 Functions: using them and writing your own](01-basics/04-functions.ipynb)
-- [1.5 Reading error messages](01-basics/05-reading-errors.ipynb)
-- [1.6 Importing libraries](01-basics/06-importing-libraries.ipynb)
+**Start:** simple OLS. **Finish:** a reproducible analysis that states its inference assumptions.
 
-Move from individual values to collections, decisions, repetition, functions and library imports. Apply each idea to social-science measurements before loading a complete table.
+- [4.3 Multiple regression](04-regression/03-multiple-regression.ipynb) · [4.4 Robust and clustered errors](04-regression/04-robust-clustered.ipynb) · [4.5 Fixed effects](04-regression/05-fixed-effects.ipynb) · [4.6 Regression tables](04-regression/06-regression-tables.ipynb)
+- [5.3 Public data by code](05-workflow/03-public-data.ipynb)
+- Projects: [fertility and income](../projects/01-fertility-income/01-starter.ipynb) · [internet and urbanization](../projects/02-internet-urban/01-starter.ipynb)
 
-## Part 2 · Working with data
+## Advanced: programming track {#advanced-programming}
 
-With variables and imports in hand, turn a raw file into a checked analysis table.
+**Start:** the Python lessons above. **Finish:** you organise, test and reuse your own code.
 
-- [2.1 Loading data and looking at it](02-data/01-loading-data.ipynb)
-- [2.2 Selecting rows and columns](02-data/02-selecting.ipynb)
-- [2.3 Creating and transforming variables](02-data/03-transforming.ipynb)
-- [2.4 Missing values and data types](02-data/04-missing-types.ipynb)
-- [2.5 Group summaries: the pivot table lesson](02-data/05-group-summaries.ipynb)
-- [2.6 Combining datasets safely](02-data/06-combining.ipynb)
-- [2.7 Wide and long data; panel structure](02-data/07-reshaping.ipynb)
-- [2.8 Dates and time series basics](02-data/08-dates-time-series.ipynb)
+- [Arguments and scope](../topics/arguments-scope.qmd) · [Comprehensions and f-strings](../topics/comprehensions-strings.qmd) · [while loops](../topics/loops-while.qmd)
+- [try and except](../topics/exceptions.qmd) · [Your own modules](../topics/modules.qmd) · [Data checks](../topics/data-checks.qmd) · [Duplicate keys](../topics/duplicate-keys.qmd)
 
-Inspect CSV, Excel and Stata files; select observations; create variables; handle missing values and types; summarize groups; validate joins; reshape a panel; and check dates and time spacing.
+[]{#part-0-start-here}[]{#part-1-python-basics}[]{#part-2-working-with-data}[]{#part-3-visualization}[]{#part-4-statistics-and-regression}[]{#part-5-a-workflow-others-can-rerun}[]{#part-6-guided-projects}[]{#reference}
 
-## Part 3 · Visualization
+## All lessons by part {#all-lessons}
 
-Start with a filtered table. Make a labelled figure and save its source note.
-
-- [3.1 First plots from a DataFrame](03-viz/01-first-plots.ipynb)
-- [3.2 Making a chart readable: labels, scales and colour](03-viz/02-readable-charts.ipynb)
-- [3.3 Comparing groups and small multiples](03-viz/03-groups-small-multiples.ipynb)
-- [3.4 Saving figures for a paper or slides](03-viz/04-saving-figures.ipynb)
-
-Build the income–life expectancy scatter in small steps, then compare patterns across decades. A small multiple repeats the same chart for different groups.
-
-## Part 4 · Statistics and regression
-
-Bring a scatter plot and basic statistical intuition. Build a regression table and explain its limits.
-
-- [4.1 Descriptive statistics and a Table 1](04-regression/01-descriptive-statistics.ipynb)
-- [4.2 Correlation and simple OLS](04-regression/02-correlation-ols.ipynb)
-- [4.3 Multiple regression, categories and interactions](04-regression/03-multiple-regression.ipynb)
-- [4.4 Robust and clustered standard errors](04-regression/04-robust-clustered.ipynb)
-- [4.5 Fixed effects and panel models](04-regression/05-fixed-effects.ipynb)
-- [4.6 Regression tables you can put in a paper](04-regression/06-regression-tables.ipynb)
-
-Learn what a model estimates and what it cannot establish. Ordinary least squares (OLS) fits a linear relationship; fixed effects account for group differences that stay constant over time. Instrumental variables and difference-in-differences are beyond the core path.
-
-## Part 5 · A workflow others can rerun
-
-Bring an analysis you understand. Rebuild it from its inputs and review suggested edits.
-
-- [5.1 Optional local Python installation](05-workflow/01-local-installation.ipynb)
-- [5.2 Folders, paths, notebooks and scripts](05-workflow/02-folders-paths-scripts.ipynb)
-- [5.3 Getting public data by code](05-workflow/03-public-data.ipynb)
-- [5.4 Checking AI coding assistance](05-workflow/04-checking-ai.ipynb)
-
-Turn the running example into a project another person can rerun from raw data to results. Local installation stays optional.
-
-## Part 6 · Guided projects
-
-After Parts 0–5, make a figure, a table and a defensible interpretation from a new data source.
-
-[Two guided projects](../projects/index.qmd) provide separate incomplete starters and complete solutions, with less guidance in the second project:
-
-- [6.1 Fertility and income in 2019](../projects/01-fertility-income/01-starter.ipynb)
-- [6.2 Internet use and urbanization in 2019](../projects/02-internet-urban/01-starter.ipynb)
-
-Each uses a small, documented World Bank snapshot and produces a labelled figure and regression table. Complete the tasks before comparing with the solution; running a starter alone does not fill its TODO cells.
-
-## Reference
-
-[Stata and R bridges, pandas quick reference, a glossary and common errors](../reference/index.qmd) support the full path.
+The numbered parts keep their original order: Part 0 Start, Part 1 Python, Part 2 Data, Part 3 Visualization, Part 4 Statistics, Part 5 Workflow, Part 6 [Guided projects](../projects/index.qmd). The outline button on every page lists them.
