@@ -8,7 +8,7 @@ New entries belong under Unreleased until the owner requests a release. Link the
 
 ## Unreleased
 
-- Redesigned the course site around Learn, Topics, Reference and Examples; added nine topic pages, a printable cheat sheet, a syntax reference, linkable error entries, local topic search that reads commands and error messages, and a page catalog. Existing page addresses, section anchors and notebook downloads are unchanged. Lessons gained save-and-reopen, own-data, position-versus-label and duplicate-key steps; printed time estimates and strict prerequisites were removed. PR_LINK
+- Redesigned the course site around Learn, Topics, Reference and Examples; added nine topic pages, a printable cheat sheet, a syntax reference, linkable error entries, local topic search that reads commands and error messages, and a page catalog. Existing page addresses, section anchors and notebook downloads are unchanged. Lessons gained save-and-reopen, own-data, position-versus-label and duplicate-key steps; printed time estimates and strict prerequisites were removed. ([PR #15](https://github.com/ningzhanglab/Python-for-Beginners/pull/15))
 
 ### Added
 
