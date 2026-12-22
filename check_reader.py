@@ -50,8 +50,9 @@ with sync_playwright() as pw:
         elif key=='python':
             p.goto(base+'lessons/02-data/04-missing-types.html')
             assert p.locator('.codebar button').count()
-            if p.locator('#page-notes').count():
-                p.wait_for_selector('[data-widget=missing]')
+            activity=p.locator('[data-widget=missing]')
+            activity.locator('input[type=checkbox]').check()
+            assert '2 of 3 values used · mean 21' in activity.inner_text()
         elif key=='latex':
             p.goto(base+'learn/troubleshooting/')
             p.locator("label:has([name=example][value='2'])").click()
