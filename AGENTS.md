@@ -1,5 +1,16 @@
 # Agent instructions
 
+## Owner rule for every AI agent — preserve the approved template
+
+**Fit content to the template. Only the project owner can authorize a change to the template, page design, structure or behavior.** This applies to every page, preview, standalone build and integrated build, including changes made indirectly through generators, importers, configuration, scripts or prompts. Pass this rule to any agent you delegate to.
+
+- **What you can change.** Write, shorten, split or reorder teaching content within the existing content slots. Choose, repeat and combine components from the approved Econ101 library as the lesson needs. Use their documented options and limits in `SPEC.md`. Preserve existing teaching interactions, including simulations and charts, inside the lesson body.
+- **What stays fixed.** Keep the approved page skeleton, element hierarchy, order and roles. Preserve the header, navigation, sidebar, progress bar, article and notes regions, section links, controls, Previous/Next and footer behavior. Do not add a new region, wrapper, menu, link row, widget or page layout. Keep typography, spacing, colors, icons, logo, favicon and responsive behavior unchanged. Do not introduce CSS, inline styles, script overrides or local template forks to work around these limits.
+- **Content and structure are separate.** A request to change a directory, label, lesson order or destination authorizes only the requested content or data edits. For example, a plain group heading must stay plain text. Do not turn it into a link, button or accordion. Using approved tags and classes in a new arrangement can still violate the template.
+- **Permission must be explicit and specific.** A request to improve usability, fix a problem, update content, merge or publish does not authorize a redesign. Neither a repeated issue nor a passing build grants permission. If the content still cannot fit, describe the limitation and the exact change needed. Leave that part unchanged until the owner explicitly approves it. Continue independent content work. Implement only the approved change in the central `ningzhanglab/econ101.net` template or renderer. Course repositories consume the official release.
+- **Check the rendered result.** For page changes, compare affected pages with the approved template on desktop and mobile. Check structure, appearance and click behavior, including the mobile menu. Revert any unapproved design changes you introduced. Never weaken a check to accept a deviation. Report the checks run, anything unverified and the scope of any owner-approved exception.
+
+
 These instructions apply to AI agents maintaining **Python for Beginners: Economics & Social Sciences**, a free, self-paced course for people who have never programmed. Explicitly read this file at the start of work. `CLAUDE.md` and `.github/copilot-instructions.md` only point here; put rules in this file, not in those pointers, so they cannot drift apart.
 
 ## Course and website requirements
@@ -62,15 +73,8 @@ When you add a `CHANGELOG.md` entry, put it under `## Unreleased` and link the P
 - Add language-specific tooling, linting, CI, or dependency policies only when appropriate for this project.
 - At completion, report: files changed, why, tests/checks with actual outcomes, remaining limitations, and the commit/PR link if one exists. Never claim a file or PR was saved unless the operation succeeded.
 
-## Published design: template only (required)
+## Course publishing
 
-These rules come from the owner and apply to every page this repository publishes.
+Use `econ101.catalog.json` for course paths, levels and page order. The shared renderer resolves sidebar placement. Keep the existing group structure unless the owner explicitly authorizes a change.
 
-1. **Use only the Econ101 template.** Do not publish a page design or layout that the template does not have. That covers layout, colors, type, spacing, navigation, sidebar, buttons, icons and footers. Add no page-level CSS, theme or style overrides.
-2. **Small components may be used freely.** Choose and combine any component from the template's library, such as Think first, Common mistake, Definition, Warning, Data table, Quiz, Two versions or Three places. Change only what is inside a component, and keep to the limits in the template's `SPEC.md`.
-3. **Use the template's logo.** The header logo and the browser tab icon come from the template. Do not add another logo or redraw it.
-4. **Fit the content to the template.** If something does not fit, rewrite or split the content. If it still does not fit, stop and ask the owner.
-5. **Keep teaching activities**, and present them with the template's components.
-6. **Page order and sidebar groups come from `paths` in `econ101.catalog.json`.** Update it when you add or move a page.
-
-`python econ101.py` checks every page against the template and stops when it finds an element, class or style that the template does not have. Do not weaken that check or edit the archive in `design-system/`. The template, its library and `SPEC.md` are in that archive; design changes are made only in [econ101.net](https://github.com/ningzhanglab/econ101.net). See [the standalone build](ECON101.md).
+Run `python econ101.py` for the standalone template checks after a native build. Keep the archive in `design-system/` intact. Extract a temporary copy to read the library and `SPEC.md`. See [the standalone build](ECON101.md).
