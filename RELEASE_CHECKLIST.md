@@ -1,6 +1,6 @@
 # First-release review
 
-The curriculum is available on the [course website](https://ningzhanglab.github.io/Python-for-Beginners/). Publication is separate from a versioned release. Phase 5 is tracked in [Issue #9](https://github.com/ningzhanglab/Python-for-Beginners/issues/9). Licensing remains undecided; this checklist grants no additional reuse rights.
+The curriculum is available on the [course website](https://ningzhanglab.github.io/Python-for-Beginners/). Publication is separate from a versioned release. Phase 5 is tracked in [Issue #9](https://github.com/ningzhanglab/Python-for-Beginners/issues/9). Original material is MIT-licensed; third-party data keep their own terms.
 
 ## Technical review
 
@@ -33,7 +33,7 @@ Ask a person who has never programmed to follow the first-hour browser path with
 
 ## Owner decisions — deliberately pending
 
-- [ ] Decide whether and how to license original code, lesson text, figures and simulated data. Until then, keep the undecided notice and third-party licenses distinct.
+- [x] Original code, lesson text, figures and simulated data are MIT-licensed (2026-12-21); third-party data licenses stay distinct.
 - [ ] Approve instructional accuracy, pace, accessibility findings and remaining limitations for a named first release.
 - [ ] Only after an explicit release request: choose a version/date, move the appropriate Unreleased changelog entries, create the tag/release and verify its citation/downloads.
 

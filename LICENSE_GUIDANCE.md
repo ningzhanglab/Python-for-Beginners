@@ -1,7 +1,7 @@
-# Course licensing status
+# Course licensing
 
-On 2026-11-11, the owner explicitly chose to keep licensing undecided while Phase 1 is built and reviewed. There is no project `LICENSE` yet, and no open license is granted for the course's original code, lesson text, figures or simulated data.
+On 2026-12-21 the owner chose the MIT License. [LICENSE](LICENSE) covers this repository's original code, lesson text, figures and simulated data.
 
-The handoff suggested MIT for code and CC BY 4.0 for original lesson text and figures. This remains a proposal, not the selected terms. When the owner chooses, add the actual license text and update the README, About page and site footer consistently. Confirm ownership before licensing contributed material.
+It does not relicense third-party material. The Gapminder teaching extract and files converted or derived from it stay under CC0; the World Bank indicator snapshots stay under CC BY 4.0 with the World Bank's additional terms and must credit the original providers. See [data/README.md](data/README.md) for sources, attribution and limitations. No private, student or restricted data are included.
 
-Third-party data keep their own terms. The committed historical Gapminder teaching extract is CC0, as verified in the upstream package's license declaration. See [data/README.md](data/README.md) for source, attribution, license and limitations. No private, student or restricted data are included.
+Confirm that contributors have the right to submit their material under the MIT License.

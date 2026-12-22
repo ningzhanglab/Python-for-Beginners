@@ -124,7 +124,7 @@ website:
           - reference/errors.qmd
   page-footer:
     left: "Ning Zhang · Economics & social sciences"
-    right: "Course in development · License undecided"
+    right: "Course in development · MIT License; data keep their own terms"
 
 format:
   html:

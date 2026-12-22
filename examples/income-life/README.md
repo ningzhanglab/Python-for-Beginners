@@ -31,6 +31,6 @@ The script produces a 2007 scatter, a selected-coefficient CSV and notes with so
 
 Gapminder historical teaching extract packaged by Jennifer Bryan, commit `391b5a40d3574c3b89d889dd7d72f7f3fdb4a70c`, retrieved 2026-11-11. Original TSV: https://raw.githubusercontent.com/jennybc/gapminder/391b5a40d3574c3b89d889dd7d72f7f3fdb4a70c/inst/extdata/gapminder.tsv . SHA-256: `f74275b4a2f4a7c8e3a09a752f9d6e43d1759d78d5cbfdebaaa3e1a6efc68f78`.
 
-Source data are CC0; see https://creativecommons.org/publicdomain/zero/1.0/ and the upstream package DESCRIPTION. All 1704 source observations are retained; analysis selects one year and renames columns in memory. The course's original code, text and figures have no selected license. No open license is implied for those materials.
+Source data are CC0; see https://creativecommons.org/publicdomain/zero/1.0/ and the upstream package DESCRIPTION. All 1704 source observations are retained; analysis selects one year and renames columns in memory. The course's original code, text and figures are MIT-licensed, copyright 2026 Ning Zhang; the data are not.
 
 Before sharing research, document your own question, source rights, sample decisions, versions, limitations and the exact command. A successful rerun verifies a computation; it does not establish that the question or model is appropriate.

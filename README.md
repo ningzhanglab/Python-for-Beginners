@@ -72,7 +72,9 @@ Open [the local preview](http://127.0.0.1:8765/). Stop the server with Ctrl+C. W
 
 The 1,704-row Gapminder teaching extract is pinned to an upstream commit and checksum. It covers 142 countries at five-year intervals from 1952 to 2007; it is not current statistics. See [data/README.md](data/README.md) for its CC0 license, source, units, limitations and exact regeneration command. The Excel and Stata practice files are generated conversions of that same dataset. The country-region lookup is also derived from it. A separate fixed-seed simulation creates 120 fictional person records for missing-value and recoding practice. The dates lesson derives its time series from Canada's panel observations; it does not invent annual measurements. The guided projects add two 2019 World Bank extracts, preserving 217 economies each, raw JSON snapshots, provider attribution and CC BY 4.0 terms with World Bank additions. Six missing GDP values and 28 missing internet-use values remain in the inputs. `python scripts/prepare_projects.py --check` verifies exact transformations offline. Prepared notebooks bundle these small public snapshots so no private-repository access is needed after obtaining a notebook. Regenerate the simulated CSV with `python scripts/simulate_people.py`; verify it and the shared notebook setup with `python scripts/simulate_people.py --check`.
 
-**The course's original code, text, figures and simulated data do not yet have a selected license.** The owner explicitly left licensing undecided. No `LICENSE` has been added; the dataset retains its separate CC0 terms. See [LICENSE_GUIDANCE.md](LICENSE_GUIDANCE.md).
+## License
+
+The course's original code, text, figures and simulated data are released under the [MIT License](LICENSE), copyright 2026 Ning Zhang. Third-party datasets keep their own terms (CC0 and CC BY 4.0, above and in [data/README.md](data/README.md)); see [LICENSE_GUIDANCE.md](LICENSE_GUIDANCE.md).
 
 ## Review and publication
 
