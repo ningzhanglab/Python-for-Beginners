@@ -1,7 +1,7 @@
 """Build the standalone reader after the course's native build. Python 3.10+, Node 22."""
 import argparse, hashlib, json, re, shutil, subprocess, sys, tempfile, zipfile
 from pathlib import Path
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parent
 KIT = ROOT / 'design-system'
@@ -20,14 +20,20 @@ def revision(meta):
     return tuple(map(int,meta['version'].split('.')))
 
 
+def fetch(name):
+    request=Request(UPSTREAM+name,headers={'User-Agent':'Econ101-Course-Sync/2.4 (+https://econ101.net/)'})
+    with urlopen(request,timeout=45) as f:
+        if f.geturl()!=request.full_url:
+            raise ValueError('Unexpected release redirect')
+        return f.read(4_000_000)
+
+
 def remote():
     # Read a content-addressed package from the public site. No GitHub token.
-    with urlopen(UPSTREAM+'release.json',timeout=30) as f:
-        meta=json.load(f)
+    meta=json.loads(fetch('release.json'))
     if not re.fullmatch('[0-9a-f]{64}',meta['sha256']):
         raise ValueError('Invalid release digest')
-    with urlopen(UPSTREAM+meta['sha256']+'.zip',timeout=45) as f:
-        data=f.read(4_000_000)
+    data=fetch(meta['sha256']+'.zip')
     verify(data,meta)
     return data,meta
 

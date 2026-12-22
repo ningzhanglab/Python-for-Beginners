@@ -61,11 +61,7 @@ jobs:
       - name: Render and validate the standalone Econ101 edition
         shell: bash
         run: |
-          args=()
-          if [[ "$GITHUB_REF" == refs/heads/main && "$GITHUB_EVENT_NAME" != pull_request ]]; then
-            args+=(--latest)
-          fi
-          python3 econ101.py "${args[@]}"
+          python3 econ101.py --latest
       - name: Verify mobile and desktop exercises under a project URL
         run: |
           python3 -m pip install playwright

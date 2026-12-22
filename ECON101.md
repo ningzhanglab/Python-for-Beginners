@@ -12,4 +12,4 @@ The local snapshot lives in design-system/econ101.zip. It includes the source te
 
 Use a fresh output path for each run. `python econ101.py --latest --output review-site` verifies and renders the latest public design. `--sync` also refreshes the two snapshot files after a successful build. Commit both files together for a reproducible offline template copy. Do not edit the archive or add overrides.
 
-Pull requests test the bundled copy. Production and daily builds use the latest successful Econ101 deployment. A failed check stops publication. The build records the version and digest in design-release.json. Roll back by releasing a corrected version with a higher version number. Existing course checks still run on the native source build.
+Pull requests, production and daily builds validate the local copy and fetch the latest successful Econ101 deployment. A failed check stops publication. The build records the version and digest in design-release.json. Roll back by releasing a corrected version with a higher version number. Existing course checks still run on the native source build.
