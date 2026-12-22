@@ -120,3 +120,16 @@ body :is(a,button,summary,input,[tabindex]):focus-visible { outline: 3px solid v
   body:has(#cheat-python) main.content :is(td, th) { padding: 0.05rem 0.4rem !important; }
   body:has(#cheat-python) main.content .cell-output { display: none !important; }
 }
+
+/* Hands-on widgets */
+.try-widget { border: 1px solid #e3e5e8; border-radius: 10px; padding: 16px 18px; margin: 8px 0 24px; background: #fff; font: 15px/1.6 Inter, system-ui, sans-serif; }
+.try-widget .widget-title { font-weight: 600; color: #1f5c99; margin: 0; }
+.try-widget .widget-note { font-size: 13px; color: #505d69; margin: 0 0 10px; }
+.try-widget .widget-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 12px; }
+.try-widget input[type=number] { width: 5.5em; min-height: 40px; padding: 0 8px; }
+.try-widget select { min-height: 40px; }
+.try-widget label { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; }
+.try-widget code { white-space: pre-wrap !important; overflow-wrap: anywhere; }
+.try-widget div { min-width: 0; max-width: 100%; }
+.try-widget tr.widget-out td { color: #8a929b; text-decoration: line-through; }
+@media print { .try-widget { display: none !important; } }

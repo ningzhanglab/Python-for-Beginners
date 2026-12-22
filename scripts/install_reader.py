@@ -13,6 +13,15 @@ SCRIPTS = Path(__file__).resolve().parent
 SECTIONS = [("Learn", "lessons/index.html"), ("Topics", "topics/index.html"),
             ("Reference", "reference/index.html"), ("Examples", "projects/index.html")]
 TITLE_BLOCK = '<header id="title-block-header"'
+# Hands-on widgets, placed under a section heading of the rendered page only, so
+# notebook downloads stay plain.
+WIDGETS = {
+    "topics/missing-values.html": [["missing", "do-this"]],
+    "topics/duplicate-keys.html": [["merge", "do-this"]],
+    "lessons/02-data/02-selecting.html": [["filter", "test-each-row"]],
+    "lessons/02-data/04-missing-types.html": [["missing", "decode-two-kinds-of-absent-wage"]],
+    "lessons/02-data/06-combining.html": [["merge", "when-both-problems-happen-at-once"]],
+}
 # The cheat sheet must print on two pages: drop the reader's screen-only header
 # blocks and side notes from paper. The reader renders them in a shadow root.
 CHEAT_SHEET_PRINT = """<script>addEventListener("load", () => {
@@ -30,9 +39,10 @@ def summaries():
 
 
 def install(site):
-    for name in ["textbook.js", "search.js"]:
+    for name in ["textbook.js", "search.js", "notes.js"]:
         copyfile(SCRIPTS / name, site / name)
     described = summaries()
+    notes = json.loads((SCRIPTS / "notes.json").read_text(encoding="utf-8"))
     for page in site.rglob("*.html"):
         relative = page.relative_to(site)
         if "downloads" in relative.parts:
@@ -49,6 +59,11 @@ def install(site):
             scripts += f'<script defer src="{url("search.js")}"></script>'
         if relative.as_posix() == "reference/cheat-sheet.html":
             scripts += CHEAT_SHEET_PRINT
+        # Always present: it also removes the reader's one-size-fits-all side notes.
+        data = json.dumps({"root": url(".") + "/", "notes": notes.get(relative.as_posix(), []),
+                           "widgets": WIDGETS.get(relative.as_posix(), [])}, ensure_ascii=False).replace("<", "\\u003c")
+        scripts += (f'<script type="application/json" id="page-notes">{data}</script>'
+                    f'<script defer src="{url("notes.js")}"></script>')
         text = text.replace("</head>", scripts + "</head>", 1)
         links = "".join(f'<a href="{url(target)}">{label}</a>' for label, target in SECTIONS)
         text = text.replace(TITLE_BLOCK, f'<nav class="tool-sections" aria-label="Python course sections">{links}</nav>\n{TITLE_BLOCK}', 1)

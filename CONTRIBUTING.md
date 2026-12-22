@@ -86,5 +86,6 @@ Phase 1 was reviewed and merged; the owner authorized Phases 2–3 directly on m
 
 1. Add the source (topic pages go in `topics/`) and list it in `_quarto.yml` navigation and `topics/index.qmd` picks it up from the catalog.
 2. Add its entry to `econ101.catalog.json` with a stable ID, summary, aliases and literal commands or errors. Add a search expectation to `tests/test_catalog_search.py` if learners will look for it.
+   Add side notes for it in `scripts/notes.json`.
 3. Run `python scripts/build.py`, then regenerate the reader snapshot with the Econ101 site checkout at its committed `main`: `python <econ101.net>/lesson/build.py python _site scripts/textbook.js`, and build again.
 4. Keep published paths and section anchors. When you rename a heading, add `[]{#old-anchor}` above it.

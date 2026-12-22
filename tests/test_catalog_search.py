@@ -73,6 +73,25 @@ class CatalogAndSearch(unittest.TestCase):
             for anchor in anchors.split():
                 self.assertIn(f"{{#{anchor}}}", text, f"{source}#{anchor}")
 
+    def test_margin_notes_and_widgets_point_at_real_pages(self):
+        pages = {item["path"] for item in CATALOG["items"] if "#" not in item["path"]}
+        notes = json.loads((ROOT / "scripts/notes.json").read_text(encoding="utf-8"))
+        self.assertLessEqual(set(notes), pages)
+        for path, items in notes.items():
+            for item in items:
+                self.assertIn(item["type"], {"term", "think", "myth", "link"}, path)
+                if item["type"] == "link":
+                    self.assertIn(item["href"], pages, path)
+
+    def test_widgets_agree_with_the_worked_examples(self):
+        program = (
+            f"var module={{}};\n{(ROOT / 'scripts/notes.js').read_text(encoding='utf-8')}\n"
+            "var w=module.exports;"
+            "var output=JSON.stringify([w.missing([18,-99,24],false),w.missing([18,-99,24],true),"
+            "w.merge(true,'left').length,w.merge(false,'left').length,w.merge(false,'inner').length,w.select(2007,70).length]);"
+        )
+        self.assertEqual(json.loads(javascript(program)), [{"count": 3, "mean": -19}, {"count": 2, "mean": 21}, 4, 3, 2, 2])
+
     def test_searches_reach_their_topic(self):
         items = [{"id": i["id"], "names": [i["title"], *i["aliases"]], "literals": i["literals"],
                   "text": " ".join([*i["topics"], i["summary"]])} for i in CATALOG["items"]]

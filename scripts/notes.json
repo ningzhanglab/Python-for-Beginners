@@ -1,0 +1,766 @@
+{
+ "index.html": [
+  {
+   "type": "think",
+   "title": "A scatterplot has 142 dots. What is one dot?",
+   "text": "Here, one country in one year. Always ask what a row stands for before reading a pattern."
+  },
+  {
+   "type": "myth",
+   "title": "A clear upward pattern shows that income raises life expectancy.",
+   "text": "It shows an association in this sample. Health, schooling and history differ between countries too."
+  },
+  {
+   "type": "link",
+   "title": "Open your first notebook",
+   "href": "lessons/00-start/02-first-notebook.html",
+   "text": "Ready to run code?"
+  }
+ ],
+ "lessons/00-start/01-what-python-is-for.html": [
+  {
+   "type": "term",
+   "title": "Rerunnable analysis",
+   "text": "Code that produces the result again from the same input, so anyone can check each step."
+  },
+  {
+   "type": "think",
+   "title": "Two countries differ in income and in life expectancy. What can you say?",
+   "text": "That they differ in both. The comparison alone does not say why."
+  }
+ ],
+ "lessons/00-start/02-first-notebook.html": [
+  {
+   "type": "term",
+   "title": "Cell",
+   "text": "One block in a notebook. A code cell runs on its own and shows its output below."
+  },
+  {
+   "type": "think",
+   "title": "You change a number but the output stays the same. Why?",
+   "text": "Editing is not running. Run the cell again, then the cells that use it."
+  },
+  {
+   "type": "myth",
+   "title": "A saved notebook remembers its variables.",
+   "text": "It keeps the code and old output. After reopening, run the cells from the top."
+  }
+ ],
+ "lessons/00-start/03-how-to-learn.html": [
+  {
+   "type": "term",
+   "title": "Minimal example",
+   "text": "The shortest code and fictional data that still show your problem."
+  },
+  {
+   "type": "think",
+   "title": "Before asking for help, what should you copy?",
+   "text": "The smallest code that fails, the last line of the error, and what you expected."
+  },
+  {
+   "type": "myth",
+   "title": "If it ran once, it will run again.",
+   "text": "A notebook can depend on cells you ran earlier and later deleted. Restart and run from the top."
+  }
+ ],
+ "lessons/01-basics/01-values-variables.html": [
+  {
+   "type": "term",
+   "title": "Variable",
+   "text": "A name attached to a value. Assigning again replaces what the name refers to."
+  },
+  {
+   "type": "myth",
+   "title": "= means “is equal to”.",
+   "text": "= stores a value under a name. == asks whether two values are equal."
+  },
+  {
+   "type": "think",
+   "title": "What is \"34\" + \"1\"?",
+   "text": "The text \"341\". Quotation marks make text, and + joins text."
+  }
+ ],
+ "lessons/01-basics/02-lists-dictionaries.html": [
+  {
+   "type": "term",
+   "title": "Index",
+   "text": "The position of an item in a list, counted from 0."
+  },
+  {
+   "type": "think",
+   "title": "items = [10, 20, 30]. What is items[1:3]?",
+   "text": "[20, 30]: the slice starts at position 1 and stops before position 3."
+  },
+  {
+   "type": "myth",
+   "title": "new = items.append(4) gives a longer copy.",
+   "text": "append changes items itself and returns None."
+  }
+ ],
+ "lessons/01-basics/03-decisions-repetition.html": [
+  {
+   "type": "term",
+   "title": "Indentation",
+   "text": "The spaces that show which lines belong inside if or for."
+  },
+  {
+   "type": "think",
+   "title": "Which numbers does range(3) give?",
+   "text": "0, 1 and 2. The stop value is not included."
+  },
+  {
+   "type": "link",
+   "title": "Repeat until something changes",
+   "href": "topics/loops-while.html",
+   "text": "while loops"
+  }
+ ],
+ "lessons/01-basics/04-functions.html": [
+  {
+   "type": "term",
+   "title": "Return value",
+   "text": "The result a function hands back so you can store or reuse it."
+  },
+  {
+   "type": "myth",
+   "title": "Printing a result is the same as returning it.",
+   "text": "print shows it on screen. Without return, the function gives back None."
+  },
+  {
+   "type": "link",
+   "title": "Arguments and local names",
+   "href": "topics/arguments-scope.html",
+   "text": "See also"
+  }
+ ],
+ "lessons/01-basics/05-reading-errors.html": [
+  {
+   "type": "term",
+   "title": "Traceback",
+   "text": "Python’s report of where it stopped. Read the last line first, then find your line."
+  },
+  {
+   "type": "think",
+   "title": "A long report appears. Where do you start?",
+   "text": "At the bottom: the error name and message. Then the line in your own code."
+  },
+  {
+   "type": "link",
+   "title": "Look up an error",
+   "href": "reference/errors.html",
+   "text": "Common errors"
+  }
+ ],
+ "lessons/01-basics/06-importing-libraries.html": [
+  {
+   "type": "term",
+   "title": "Library",
+   "text": "Code other people wrote that you bring into your session with import."
+  },
+  {
+   "type": "myth",
+   "title": "Installing a package also imports it.",
+   "text": "Installing puts it on the computer. Each new session still needs import."
+  },
+  {
+   "type": "link",
+   "title": "Import your own module",
+   "href": "topics/modules.html",
+   "text": "See also"
+  }
+ ],
+ "lessons/02-data/01-loading-data.html": [
+  {
+   "type": "term",
+   "title": "Unit of observation",
+   "text": "What one row stands for, such as one country in one year."
+  },
+  {
+   "type": "think",
+   "title": "A file loads without an error. What do you check first?",
+   "text": "Rows and columns, column names, types, and what one row means."
+  },
+  {
+   "type": "link",
+   "title": "Try a table you have not seen",
+   "href": "topics/own-data.html",
+   "text": "Practise"
+  }
+ ],
+ "lessons/02-data/02-selecting.html": [
+  {
+   "type": "term",
+   "title": "Filter",
+   "text": "A condition that selects the rows you keep."
+  },
+  {
+   "type": "think",
+   "title": "Both years have 142 rows. Does the count prove you chose 2007?",
+   "text": "No. Print the years in the result and check them."
+  },
+  {
+   "type": "myth",
+   "title": "loc and iloc do the same thing.",
+   "text": "loc uses labels and includes both ends of a slice. iloc uses positions and stops before the end."
+  }
+ ],
+ "lessons/02-data/03-transforming.html": [
+  {
+   "type": "term",
+   "title": "Derived column",
+   "text": "A new column calculated from existing ones. Keep the originals."
+  },
+  {
+   "type": "think",
+   "title": "Population is in persons. What should a column named pop_millions hold?",
+   "text": "Persons divided by 1,000,000. Put the unit in the name and check one row by hand."
+  },
+  {
+   "type": "myth",
+   "title": "A logarithm works for any number.",
+   "text": "Zero gives minus infinity and negatives give a missing value. Check the range first."
+  }
+ ],
+ "lessons/02-data/04-missing-types.html": [
+  {
+   "type": "term",
+   "title": "Missing-value code",
+   "text": "A number such as -99 that stands for “no answer”. The codebook defines it."
+  },
+  {
+   "type": "myth",
+   "title": "isna() finds every missing answer.",
+   "text": "It finds NaN and pd.NA. A code such as -99 or an empty piece of text is not counted."
+  },
+  {
+   "type": "think",
+   "title": "Is NaN equal to NaN?",
+   "text": "No. Use isna() rather than ==."
+  },
+  {
+   "type": "link",
+   "title": "Quick fix: a negative average",
+   "href": "topics/missing-values.html",
+   "text": "See also"
+  }
+ ],
+ "lessons/02-data/05-group-summaries.html": [
+  {
+   "type": "term",
+   "title": "Denominator",
+   "text": "The number of observations a mean or share is based on. Report it."
+  },
+  {
+   "type": "think",
+   "title": "Why can size and count differ within a group?",
+   "text": "size counts rows. count skips missing values in that column."
+  },
+  {
+   "type": "myth",
+   "title": "The mean of group means equals the overall mean.",
+   "text": "Only when groups have the same size. Otherwise weight by the counts."
+  }
+ ],
+ "lessons/02-data/06-combining.html": [
+  {
+   "type": "term",
+   "title": "Key",
+   "text": "The column or columns that identify which rows belong together."
+  },
+  {
+   "type": "myth",
+   "title": "A left join cannot change the number of rows.",
+   "text": "It can add rows when the key repeats in the table you are adding."
+  },
+  {
+   "type": "think",
+   "title": "After a merge, what two things do you count?",
+   "text": "Rows before and after, and rows that found no match."
+  },
+  {
+   "type": "link",
+   "title": "Quick fix: added rows",
+   "href": "topics/duplicate-keys.html",
+   "text": "See also"
+  }
+ ],
+ "lessons/02-data/07-reshaping.html": [
+  {
+   "type": "term",
+   "title": "Long and wide",
+   "text": "Long: one row per unit and time. Wide: one row per unit, one column per time."
+  },
+  {
+   "type": "think",
+   "title": "pivot stops with duplicate entries. What does that tell you?",
+   "text": "Two rows claim the same cell. Find out why before combining them."
+  },
+  {
+   "type": "myth",
+   "title": "pivot_table is a safe replacement for pivot.",
+   "text": "It averages repeated rows without telling you."
+  }
+ ],
+ "lessons/02-data/08-dates-time-series.html": [
+  {
+   "type": "term",
+   "title": "Date format",
+   "text": "The stated order of year, month and day used to read a text date."
+  },
+  {
+   "type": "think",
+   "title": "Is 03/04/2020 in March or April?",
+   "text": "It depends on the source. State the format instead of letting software guess."
+  },
+  {
+   "type": "myth",
+   "title": "Change between rows is change per year.",
+   "text": "Only if the rows are one year apart. This panel has gaps of five years."
+  }
+ ],
+ "lessons/03-viz/01-first-plots.html": [
+  {
+   "type": "term",
+   "title": "Axes",
+   "text": "In Matplotlib, one plotting area with its own x and y scales, labels and title."
+  },
+  {
+   "type": "think",
+   "title": "Which chart shows the spread of one numeric variable?",
+   "text": "A histogram. A bar chart compares values across named groups."
+  },
+  {
+   "type": "link",
+   "title": "Finished examples",
+   "href": "projects/index.html",
+   "text": "See also"
+  }
+ ],
+ "lessons/03-viz/02-readable-charts.html": [
+  {
+   "type": "term",
+   "title": "Log axis",
+   "text": "Equal distances mean equal ratios: 1,000 to 10,000 is as long as 10,000 to 100,000."
+  },
+  {
+   "type": "think",
+   "title": "What does a reader need to interpret one dot?",
+   "text": "What it stands for, both units, the year and the source."
+  },
+  {
+   "type": "myth",
+   "title": "A log axis changes the data.",
+   "text": "It changes where points are drawn. The values stay the same."
+  }
+ ],
+ "lessons/03-viz/03-groups-small-multiples.html": [
+  {
+   "type": "term",
+   "title": "Small multiples",
+   "text": "The same chart repeated once per group, on shared scales."
+  },
+  {
+   "type": "myth",
+   "title": "Colour is enough to tell groups apart.",
+   "text": "Add a marker, line style or label so it also works in grey or for colour-blind readers."
+  },
+  {
+   "type": "think",
+   "title": "Why share the axes?",
+   "text": "So that a higher point means a higher value in every panel."
+  }
+ ],
+ "lessons/03-viz/04-saving-figures.html": [
+  {
+   "type": "term",
+   "title": "Resolution (dpi)",
+   "text": "Dots per inch of a PNG. PDF lines stay sharp at any size."
+  },
+  {
+   "type": "myth",
+   "title": "Saving after show() always works.",
+   "text": "It can save an empty image. Save from the figure object."
+  },
+  {
+   "type": "think",
+   "title": "What travels with a saved figure?",
+   "text": "A caption with the sample, period, units and source."
+  }
+ ],
+ "lessons/04-regression/01-descriptive-statistics.html": [
+  {
+   "type": "term",
+   "title": "Standard deviation",
+   "text": "A measure of how far values typically lie from their mean, in the same units."
+  },
+  {
+   "type": "think",
+   "title": "The mean is far above the median. What might that mean?",
+   "text": "A few large values pull the mean up. Look at the distribution."
+  },
+  {
+   "type": "myth",
+   "title": "A Table 1 needs only means.",
+   "text": "Give the number of observations behind each one, and how much is missing."
+  }
+ ],
+ "lessons/04-regression/02-correlation-ols.html": [
+  {
+   "type": "term",
+   "title": "Slope",
+   "text": "The difference in the predicted outcome for a one-unit difference in the predictor."
+  },
+  {
+   "type": "myth",
+   "title": "A small p-value shows a causal effect.",
+   "text": "It concerns sampling uncertainty under the model. It does not rule out other causes."
+  },
+  {
+   "type": "think",
+   "title": "The predictor is log GDP per person. What is one unit?",
+   "text": "A GDP about 2.7 times as large. Compare a doubling or 10% instead."
+  }
+ ],
+ "lessons/04-regression/03-multiple-regression.html": [
+  {
+   "type": "term",
+   "title": "Reference category",
+   "text": "The group left out; other group coefficients are differences from it."
+  },
+  {
+   "type": "myth",
+   "title": "Adding controls makes an estimate causal.",
+   "text": "It compares rows with the same values of those controls. Other differences remain."
+  },
+  {
+   "type": "think",
+   "title": "A country has one missing control. Is it in the model?",
+   "text": "No: statsmodels formulas drop such rows. Compare the sample sizes."
+  }
+ ],
+ "lessons/04-regression/04-robust-clustered.html": [
+  {
+   "type": "term",
+   "title": "Cluster",
+   "text": "A group of observations that may share unexplained shocks, such as one country’s years."
+  },
+  {
+   "type": "think",
+   "title": "Do robust standard errors change the slope?",
+   "text": "No. They change the uncertainty around the same estimate."
+  },
+  {
+   "type": "myth",
+   "title": "Clustering always makes standard errors larger.",
+   "text": "Often, not always. Choose it from the sampling design, not the result."
+  }
+ ],
+ "lessons/04-regression/05-fixed-effects.html": [
+  {
+   "type": "term",
+   "title": "Fixed effect",
+   "text": "A separate intercept for each unit or period that absorbs what never varies within it."
+  },
+  {
+   "type": "think",
+   "title": "Can you estimate the effect of a country’s continent with country fixed effects?",
+   "text": "No. It does not change over time, so it is absorbed."
+  },
+  {
+   "type": "myth",
+   "title": "Fixed effects remove all confounding.",
+   "text": "Only differences that are constant within a unit or period."
+  }
+ ],
+ "lessons/04-regression/06-regression-tables.html": [
+  {
+   "type": "term",
+   "title": "Table note",
+   "text": "The lines under a table that say what the numbers, parentheses and stars mean."
+  },
+  {
+   "type": "think",
+   "title": "Two columns use different samples. Can you compare them directly?",
+   "text": "Not safely. Use one sample or say why they differ."
+  },
+  {
+   "type": "myth",
+   "title": "Copying numbers by hand is fine for a small table.",
+   "text": "Generate the table from the fitted models so it updates with the data."
+  }
+ ],
+ "lessons/05-workflow/01-local-installation.html": [
+  {
+   "type": "term",
+   "title": "Kernel",
+   "text": "The Python process behind a notebook. It decides which packages you can import."
+  },
+  {
+   "type": "think",
+   "title": "A package is installed but import fails. Why?",
+   "text": "The notebook may use a different Python. Print sys.executable."
+  },
+  {
+   "type": "myth",
+   "title": "You must install Python to take this course.",
+   "text": "A browser notebook is enough. Local setup is optional."
+  }
+ ],
+ "lessons/05-workflow/02-folders-paths-scripts.html": [
+  {
+   "type": "term",
+   "title": "Relative path",
+   "text": "A file location written from a starting folder."
+  },
+  {
+   "type": "think",
+   "title": "A script works on your computer only. What is a likely cause?",
+   "text": "A full path such as /Users/you/… or a file kept outside the project."
+  },
+  {
+   "type": "link",
+   "title": "Import your own module",
+   "href": "topics/modules.html",
+   "text": "See also"
+  }
+ ],
+ "lessons/05-workflow/03-public-data.html": [
+  {
+   "type": "term",
+   "title": "Data version",
+   "text": "The dated or numbered release you used. Sources get revised."
+  },
+  {
+   "type": "myth",
+   "title": "A successful request returned the data you wanted.",
+   "text": "Check the content, the number of rows and whether totals such as “World” are mixed with countries."
+  },
+  {
+   "type": "link",
+   "title": "Stop on broken data",
+   "href": "topics/data-checks.html",
+   "text": "See also"
+  }
+ ],
+ "lessons/05-workflow/04-checking-ai.html": [
+  {
+   "type": "term",
+   "title": "Known answer",
+   "text": "A tiny input whose correct result you worked out by hand."
+  },
+  {
+   "type": "myth",
+   "title": "Code that runs is correct.",
+   "text": "It can use the wrong rows, units or definition. Test it on a known answer."
+  },
+  {
+   "type": "think",
+   "title": "What should a request to an assistant state?",
+   "text": "Column names, units, what a row is, the rule for missing values and the check you will run."
+  }
+ ],
+ "topics/index.html": [
+  {
+   "type": "link",
+   "title": "Common errors",
+   "href": "reference/errors.html",
+   "text": "Have an error message?"
+  },
+  {
+   "type": "link",
+   "title": "Cheat sheet",
+   "href": "reference/cheat-sheet.html",
+   "text": "Forgot the syntax?"
+  }
+ ],
+ "topics/missing-values.html": [
+  {
+   "type": "think",
+   "title": "Before running: what is the mean of 18, -99 and 24?",
+   "text": "-19. pandas treats the code as a real number."
+  },
+  {
+   "type": "myth",
+   "title": "fillna removes the problem.",
+   "text": "fillna only fills values already marked as missing. -99 is not."
+  },
+  {
+   "type": "link",
+   "title": "Full lesson",
+   "href": "lessons/02-data/04-missing-types.html",
+   "text": "2.4 Missing values"
+  }
+ ],
+ "topics/duplicate-keys.html": [
+  {
+   "type": "term",
+   "title": "many_to_one",
+   "text": "A check that each key appears once in the table being added."
+  },
+  {
+   "type": "think",
+   "title": "Three workers, one region listed twice. How many rows after a left join?",
+   "text": "Four: that worker is copied once."
+  },
+  {
+   "type": "link",
+   "title": "Full lesson",
+   "href": "lessons/02-data/06-combining.html",
+   "text": "2.6 Combining datasets"
+  }
+ ],
+ "topics/own-data.html": [
+  {
+   "type": "term",
+   "title": "Codebook",
+   "text": "The document that says what each column and code means."
+  },
+  {
+   "type": "think",
+   "title": "What may you not upload to an online notebook?",
+   "text": "Private or restricted data without permission."
+  },
+  {
+   "type": "link",
+   "title": "Loading files",
+   "href": "lessons/02-data/01-loading-data.html",
+   "text": "Lesson 2.1"
+  }
+ ],
+ "topics/arguments-scope.html": [
+  {
+   "type": "term",
+   "title": "Scope",
+   "text": "Where a name can be used. Names made inside a function stay inside it."
+  },
+  {
+   "type": "myth",
+   "title": "A default list starts empty on every call.",
+   "text": "It is created once and reused. Use None and make the list inside."
+  },
+  {
+   "type": "link",
+   "title": "Writing functions",
+   "href": "lessons/01-basics/04-functions.html",
+   "text": "Lesson 1.4"
+  }
+ ],
+ "topics/comprehensions-strings.html": [
+  {
+   "type": "term",
+   "title": "f-string",
+   "text": "Text starting with f that fills in values written inside braces."
+  },
+  {
+   "type": "think",
+   "title": "When is a plain for loop better?",
+   "text": "When the step needs several lines or checks."
+  },
+  {
+   "type": "link",
+   "title": "Loops",
+   "href": "lessons/01-basics/03-decisions-repetition.html",
+   "text": "Lesson 1.3"
+  }
+ ],
+ "topics/loops-while.html": [
+  {
+   "type": "term",
+   "title": "Stopping condition",
+   "text": "The test that must eventually become false."
+  },
+  {
+   "type": "think",
+   "title": "A cell never finishes. What do you do?",
+   "text": "Interrupt the kernel, then check that the tested value changes inside the loop."
+  },
+  {
+   "type": "link",
+   "title": "for loops",
+   "href": "lessons/01-basics/03-decisions-repetition.html",
+   "text": "Lesson 1.3"
+  }
+ ],
+ "topics/exceptions.html": [
+  {
+   "type": "term",
+   "title": "Exception",
+   "text": "An error raised while code runs. You can handle the ones you expect."
+  },
+  {
+   "type": "myth",
+   "title": "except: with nothing after it makes code robust.",
+   "text": "It hides mistakes you did not expect. Name the exception."
+  },
+  {
+   "type": "link",
+   "title": "Common errors",
+   "href": "reference/errors.html",
+   "text": "See also"
+  }
+ ],
+ "topics/modules.html": [
+  {
+   "type": "term",
+   "title": "Module",
+   "text": "A .py file whose functions another file can import."
+  },
+  {
+   "type": "think",
+   "title": "You edit the file but the notebook runs the old function. Why?",
+   "text": "The module was already imported. Restart the kernel."
+  },
+  {
+   "type": "link",
+   "title": "Project folders",
+   "href": "lessons/05-workflow/02-folders-paths-scripts.html",
+   "text": "Lesson 5.2"
+  }
+ ],
+ "topics/data-checks.html": [
+  {
+   "type": "term",
+   "title": "Assertion",
+   "text": "A statement that stops the run when it is false."
+  },
+  {
+   "type": "think",
+   "title": "What is worth checking before an analysis?",
+   "text": "Unique keys, allowed ranges, missing values and row counts."
+  },
+  {
+   "type": "link",
+   "title": "Checking suggested code",
+   "href": "lessons/05-workflow/04-checking-ai.html",
+   "text": "Lesson 5.4"
+  }
+ ],
+ "reference/errors.html": [
+  {
+   "type": "term",
+   "title": "Error name",
+   "text": "The word before the colon on the last line. Search for it."
+  },
+  {
+   "type": "think",
+   "title": "No error, but the number looks wrong?",
+   "text": "Check the sample, the units and missing-value codes."
+  }
+ ],
+ "reference/python-basics.html": [
+  {
+   "type": "link",
+   "title": "Cheat sheet",
+   "href": "reference/cheat-sheet.html",
+   "text": "Want one printable page?"
+  }
+ ],
+ "lessons/index.html": [
+  {
+   "type": "link",
+   "title": "Search one topic",
+   "href": "topics/index.html",
+   "text": "Already know what you need?"
+  }
+ ]
+}
