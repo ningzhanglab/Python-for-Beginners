@@ -8,6 +8,9 @@ New entries belong under Unreleased until the owner requests a release. Link the
 
 ## Unreleased
 
+- Released the original course material under the MIT License; third-party data keep their own terms. ([PR #15](https://github.com/ningzhanglab/Python-for-Beginners/pull/15))
+- Redesigned the course site around Learn, Topics, Reference and Examples; added nine topic pages, a printable cheat sheet, a syntax reference, linkable error entries, local topic search that reads commands and error messages, and a page catalog. Existing page addresses, section anchors and notebook downloads are unchanged. Lessons gained save-and-reopen, own-data, position-versus-label and duplicate-key steps; printed time estimates and strict prerequisites were removed. Each page now has its own side notes, and five pages have small try-it widgets. ([PR #15](https://github.com/ningzhanglab/Python-for-Beginners/pull/15))
+
 ### Added
 
 - [Read Python lessons in the Econ101 layout](https://github.com/ningzhanglab/Python-for-Beginners/pull/14) with a collapsible outline, local navigation, focus mode and print controls on the standalone course site.

@@ -13,6 +13,7 @@ from course_setups import check_generated_setups
 from prepare_projects import prepare as prepare_projects, verified_bytes
 from prepare_data import prepare as prepare_country_data
 from project_starters import make_starter, serialized
+from check_catalog import check_catalog
 
 ROOT = Path(__file__).resolve().parents[1]
 SECTIONS = ("You will learn", "Why it matters", "Worked example", "Try it",
@@ -106,11 +107,11 @@ def check_curriculum(root=ROOT):
     assert positions == sorted(positions), "Core lessons must appear in curriculum order in the sidebar."
     for source in (root / 'projects').glob('*/*.ipynb'):
         assert source.relative_to(root).as_posix() in navigation, f'Missing project navigation: {source}'
-    for name in ['stata-python', 'r-python', 'pandas', 'glossary', 'errors']:
+    for name in ['stata-python', 'r-python', 'pandas', 'glossary', 'errors', 'python-basics', 'cheat-sheet']:
         reference = root / 'reference' / (name + '.qmd')
         assert reference.is_file() and len(reference.read_text(encoding="utf-8")) > 1500, f'Missing reference content: {name}'
         assert f'reference/{name}.qmd' in navigation, f'Missing reference navigation: {name}'
-    print("PASS: 31 lessons, two project pairs and five reference pages are present in ordered navigation.")
+    print("PASS: 31 lessons, two project pairs and seven reference pages are present in ordered navigation.")
 
 
 def check_exports(root, notebooks=None):
@@ -186,4 +187,5 @@ def check_practice_formats(root):
 if __name__ == "__main__":
     check_sources()
     check_curriculum()
+    check_catalog()
     check_data()

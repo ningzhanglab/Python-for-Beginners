@@ -1,0 +1,54 @@
+---
+title: "Stop the run when data break a rule · Validation checks"
+---
+
+**You want** an analysis to fail loudly when its input changes, not to produce a quiet wrong number.
+
+## Quick answer {#quick-answer}
+
+Write the rules down as checks and run them before the analysis: expected columns, unique keys, allowed ranges and missing-value counts.
+
+## Write a check {#write-check}
+
+A function that raises an error works in notebooks and scripts. *These are made-up records.*
+
+```{python}
+import pandas as pd
+
+def check_people(table):
+    missing = {"id", "age"} - set(table.columns)
+    if missing:
+        raise ValueError(f"missing columns: {sorted(missing)}")
+    if table["id"].duplicated().any():
+        raise ValueError("id is not unique")
+    if not table["age"].dropna().between(0, 120).all():
+        raise ValueError("age outside 0 to 120")
+    return table
+
+good = pd.DataFrame({"id": [1, 2], "age": [34, 52]})
+print(len(check_people(good)), "rows passed")
+```
+
+## See it fail {#see-it-fail}
+
+```{python}
+bad = pd.DataFrame({"id": [1, 1], "age": [34, 52]})
+try:
+    check_people(bad)
+except ValueError as error:
+    print(f"ValueError: {error}")
+```
+
+`assert condition` is a shorter form used in tests. Python can be started with assertions turned off, so use `raise` for rules your analysis depends on.
+
+## Try it {#try-it}
+
+A `-99` age code is documented. Should this check reject it or recode it?
+
+<details><summary>Reference answer and reason</summary>
+
+Recode documented codes first, in a visible step, then check. An undocumented `-99` should stop the run so that a person looks at it.
+
+</details>
+
+**Before this page:** [Handle an error without hiding it](exceptions.qmd) · **Next:** [5.4 Checking AI coding assistance](../lessons/05-workflow/04-checking-ai.ipynb)

@@ -1,0 +1,90 @@
+---
+title: "Python cheat sheet"
+toc: false
+---
+
+Short reminders with their imports. Replace `d`, the column names and the file name with yours. Print it with your browser's print command; the printed version fits on one or two A4 pages.
+
+```{python}
+import pandas as pd
+d = pd.DataFrame({"group": ["a", "b", "b"], "year": [2007, 2007, 2002], "value": [1.0, -99.0, 3.0]})
+```
+
+## Python {#cheat-python}
+
+```{python}
+x = 3                       # store a value
+items = [1, 2, 3]           # list; items[0] is the first
+record = {"name": "a"}      # dictionary; record["name"]
+for item in items:
+    if item > 1:
+        print(f"big: {item}")
+
+def double(n=1):
+    return 2 * n
+```
+
+## Open and look {#load}
+
+`pd.read_csv("data/file.csv")`, `pd.read_excel(...)`, `pd.read_stata(...)`.
+
+```{python}
+print(d.shape, list(d.columns))
+print(d.dtypes)
+print(d.head(2))
+```
+
+## Select {#select}
+
+```{python}
+rows = d.loc[d["year"] == 2007, ["group", "value"]]   # by condition and name
+first = d.iloc[0]                                      # by position
+both = d[(d["year"] == 2007) & (d["group"] == "b")]    # use & and parentheses
+```
+
+## Clean {#clean}
+
+```{python}
+d["clean"] = d["value"].mask(d["value"] == -99)   # code -> missing
+print(d["clean"].isna().sum(), d["clean"].mean())
+```
+
+## Summarize {#summarize}
+
+```{python}
+print(d.groupby("group")["clean"].agg(["size", "count", "mean"]))
+```
+
+## Join and reshape {#join}
+
+```{python}
+labels = pd.DataFrame({"group": ["a", "b"], "label": ["A", "B"]})
+joined = d.merge(labels, on="group", how="left", validate="many_to_one", indicator=True)
+wide = d.pivot(index="group", columns="year", values="clean")
+long = wide.reset_index().melt(id_vars="group", var_name="year", value_name="clean")
+```
+
+## Chart and save {#chart}
+
+```{python}
+#| fig-show: hide
+import matplotlib.pyplot as plt
+from pathlib import Path
+Path("scratch").mkdir(exist_ok=True)
+fig, ax = plt.subplots()
+ax.scatter(d["year"], d["clean"])
+ax.set(xlabel="Year", ylabel="Value (units)")
+fig.savefig("scratch/chart.png", dpi=300)
+d.to_csv("scratch/table.csv", index=False)
+plt.close(fig)
+```
+
+## When it fails {#errors}
+
+| Error | First check |
+| --- | --- |
+| [NameError](errors.qmd#name-error) | Did the defining cell run? Spelling? |
+| [KeyError](errors.qmd#key-error) | `print(d.columns)` |
+| [FileNotFoundError](errors.qmd#file-not-found) | `Path.cwd()` and the folder layout |
+| [MergeError](errors.qmd#merge-error) | Repeated keys |
+| [No error, odd result](errors.qmd#wrong-result) | Sample, units, missing codes |

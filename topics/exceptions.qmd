@@ -1,0 +1,69 @@
+---
+title: "Handle an error without hiding it · try and except"
+---
+
+**You want** a program to continue past one expected problem and still stop on everything else.
+
+## Quick answer {#quick-answer}
+
+Put only the risky line in `try`, name the exact error in `except`, and record what you skipped.
+
+## Catch one expected error {#catch-one}
+
+These made-up answers include one that is not a number.
+
+```{python}
+answers = ["34", "unknown", "52"]
+ages, rejected = [], []
+for text in answers:
+    try:
+        ages.append(int(text))
+    except ValueError:
+        rejected.append(text)
+print("Used:", ages)
+print("Rejected:", rejected)
+```
+
+## Do not catch everything {#bare-except}
+
+A bare `except:` also hides spelling mistakes. Below, the misspelled name `itn` would make every answer look rejected if all errors were caught. Catching only `ValueError` lets the real mistake appear.
+
+```{python}
+try:
+    try:
+        itn("34")
+    except ValueError:
+        print("Rejected")
+except NameError as error:
+    print(f"The mistake surfaced: NameError: {error}")
+```
+
+The outer `try` is only there so this page can finish.
+
+## Raise your own error {#raise}
+
+`raise` stops the run with a message when an input breaks a rule.
+
+```{python}
+def share(part, total):
+    if total <= 0:
+        raise ValueError("total must be positive")
+    return part / total
+
+try:
+    share(1, 0)
+except ValueError as error:
+    print(f"ValueError: {error}")
+```
+
+## Try it {#try-it}
+
+Why is printing `"error"` and continuing a poor `except` block in a research script?
+
+<details><summary>Reference answer and reason</summary>
+
+It does not say which input failed or how many were lost, so the sample behind the result is unknown. Keep the rejected items and report their count.
+
+</details>
+
+**Before this page:** [1.5 Reading error messages](../lessons/01-basics/05-reading-errors.ipynb) · **Next:** [Stop the run when data break a rule](data-checks.qmd)

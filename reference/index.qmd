@@ -1,21 +1,29 @@
 ---
-title: Resources
+title: "Reference"
 ---
 
-**Where are you stuck?**
+Short answers first. Each entry links to the longer explanation.
+
+[]{#look-up-a-term-or-command}
+
+## Start here {#start}
+
+- [Python cheat sheet](cheat-sheet.qmd): one or two printable pages.
+- [Common errors and fixes](errors.qmd): search by the last line of your error.
+- [Python syntax reference](python-basics.qmd): assignment, `if`, `for`, `def`, collections, imports, paths.
+- [pandas quick reference](pandas.qmd): load, select, clean, summarize, join, reshape.
+- [Glossary](glossary.qmd): programming, measurement and modelling words.
+
+## Coming from another tool {#from-other-tools}
+
+- [Stata → Python](stata-python.qmd): `keep if`, `generate`, `collapse`, `merge`, `reshape`, `regress`.
+- [R → Python](r-python.qmd): data frames, `subset`, `merge`, `lm`.
+
+## Where are you stuck? {#stuck}
 
 - [My chart still shows the old year](../index.qmd#read) · [I need to run a cell](../lessons/00-start/02-first-notebook.ipynb)
+- [My average looks wrong](../topics/missing-values.qmd) · [My merge added rows](../topics/duplicate-keys.qmd)
 - [I need data and downloads](../lessons/02-data/01-loading-data.ipynb) · [I need a PDF and source notes](../lessons/03-viz/04-saving-figures.ipynb)
 - [I want to work locally](../lessons/05-workflow/01-local-installation.ipynb) · [About this course](../about.qmd)
 
-## Look up a term or command
-
-Find a reminder, then return to the worked lesson when you need its reasoning. The Python examples on these pages execute during the website build. Stata and R expressions are reading bridges; those programs are not required or tested here.
-
-- [Stata → Python](stata-python.qmd): loading, selection, grouping, safe joins, panel reshaping and regression conventions.
-- [R → Python](r-python.qmd): DataFrames, explicit sample selection, formulas and differences that need checking.
-- [pandas quick reference](pandas.qmd): inspection, missingness, transformations, group summaries, joins and reshaping.
-- [Glossary](glossary.qmd): programming, measurement, modelling and reproducibility terms.
-- [Common errors and fixes](errors.qmd): read the error, inspect the relevant contract and verify the repair.
-
-Use the [course map](../lessons/index.qmd) for the full sequence. [Part 5](../lessons/05-workflow/01-local-installation.ipynb) explains local setup and reproducible work; the [guided projects](../projects/index.qmd) provide practice on new real public-data questions.
+Search every topic on the [Topics page](../topics/index.qmd). The Python examples on reference pages execute during the website build. Stata and R expressions are reading bridges; those programs are not required or tested here.

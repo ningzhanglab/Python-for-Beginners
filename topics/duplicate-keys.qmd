@@ -1,0 +1,84 @@
+---
+title: "Why did my merge add rows? · Duplicate keys"
+---
+
+**You want** to add one regional rate to each worker without changing who is in your table.
+
+## Quick answer {#quick-answer}
+
+The key repeats in the table you are adding. Each repeat copies the worker. Find the repeated key, learn why it repeats, and ask `merge` to stop when the key is not unique with `validate="many_to_one"`.
+
+*These are made-up numbers for three fictional workers.*
+
+## Do this {#do-this}
+
+A **key** is the column used to match rows of two tables. `how="left"` keeps every worker, and `indicator=True` adds a column saying whether each row found a match.
+
+```{python}
+import pandas as pd
+workers = pd.DataFrame({"id": [1, 2, 3], "region": ["N", "S", "W"]})
+rates = pd.DataFrame({"region": ["N", "S", "S"], "rate": [10, 12, 13]})
+joined = workers.merge(rates, on="region", how="left", indicator=True)
+print(len(workers), len(joined), joined["id"].nunique())
+print((joined["_merge"] == "left_only").sum())
+joined
+```
+
+**You should see** `3 4 3` and then `1`. Rows went from 3 to 4 while there are still 3 workers. Region `S` appears twice in `rates`, so worker 2 appears twice. Worker 3 has no match. A row count alone can hide one problem behind the other.
+
+## Stop when the key is not unique {#validate}
+
+```{python}
+try:
+    workers.merge(rates, on="region", how="left", validate="many_to_one")
+except pd.errors.MergeError as error:
+    print(f"MergeError: {error}")
+```
+
+`try` and `except` are used here so this page can show the message and continue. In your notebook, run the `merge` line by itself and Python stops at it.
+
+## Find the repeated key {#find-duplicates}
+
+```{python}
+rates[rates["region"].duplicated(keep=False)]
+```
+
+**Do not** drop one of the two `S` rows until the source tells you which is correct, or why there are two. They might be two years or two sectors, and then the key needs a second column.
+
+## Change one thing {#change-one-thing}
+
+Suppose the source confirms that 13 was entered by mistake. Keep the raw table, make a corrected copy and merge again. Predict the row count first.
+
+```{python}
+corrected = rates[rates["rate"] != 13]
+checked = workers.merge(corrected, on="region", how="left", validate="many_to_one", indicator=True)
+print(len(checked), checked["id"].nunique(), (checked["_merge"] == "left_only").sum())
+```
+
+<details><summary>Reference result and reason</summary>
+
+`3 3 1`: the row count is restored, and worker 3 is still unmatched. Fixing duplicates does not fix missing matches.
+
+</details>
+
+## Left or inner join? {#left-inner}
+
+An inner join keeps only matched rows. It silently removes worker 3.
+
+```{python}
+print(len(workers.merge(corrected, on="region", how="inner")))
+```
+
+## Check the result {#check}
+
+1. Row count before and after.
+2. Number of unique IDs.
+3. `_merge` counts: `both`, `left_only`, `right_only` (an outer join shows all three).
+4. A few records checked by hand against both sources.
+
+**Next:** [2.6 Combining datasets safely](../lessons/02-data/06-combining.ipynb) · [Stop the run when data break a rule](data-checks.qmd)
+
+```{python}
+#| include: false
+assert len(joined) == 4 and len(checked) == 3
+```
