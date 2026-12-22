@@ -39,6 +39,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v7.1.0
         with:
           python-version-file: .python-version
@@ -64,6 +66,10 @@ jobs:
             args+=(--latest)
           fi
           python3 econ101.py "${args[@]}"
+      - name: Verify mobile and desktop exercises under a project URL
+        run: |
+          python3 -m pip install playwright
+          python3 check_reader.py
       - name: Upload reviewable site
         uses: actions/upload-artifact@v7.0.2
         with:

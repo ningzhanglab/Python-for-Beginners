@@ -1,11 +1,11 @@
 """Build the standalone reader after the course's native build. Python 3.10+, Node 22."""
-import argparse, hashlib, json, os, re, shutil, subprocess, sys, tempfile, zipfile
+import argparse, hashlib, json, re, shutil, subprocess, sys, tempfile, zipfile
 from pathlib import Path
 from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parent
 KIT = ROOT / 'design-system'
-UPSTREAM = 'https://raw.githubusercontent.com/ningzhanglab/econ101.net/'
+UPSTREAM = 'https://econ101.net/design-release/'
 COURSES = {'github':'.','ai':'site','markdown':'website/_site','python':'_site','latex':'site'}
 
 
@@ -21,13 +21,12 @@ def revision(meta):
 
 
 def remote():
-    # Resolve one immutable deployment for both reads, even during a rollout.
-    tip = subprocess.check_output(['git','ls-remote',UPSTREAM.replace('raw.githubusercontent.com','github.com').rstrip('/')+'.git','refs/heads/deploy'],text=True).split()[0]
-    if not re.fullmatch('[0-9a-f]{40}',tip): raise ValueError('Invalid deploy ref')
-    url=UPSTREAM+tip+'/design-release/'
-    with urlopen(url+'release.json',timeout=30) as f:
+    # Read a content-addressed package from the public site. No GitHub token.
+    with urlopen(UPSTREAM+'release.json',timeout=30) as f:
         meta=json.load(f)
-    with urlopen(url+'econ101.zip',timeout=45) as f:
+    if not re.fullmatch('[0-9a-f]{64}',meta['sha256']):
+        raise ValueError('Invalid release digest')
+    with urlopen(UPSTREAM+meta['sha256']+'.zip',timeout=45) as f:
         data=f.read(4_000_000)
     verify(data,meta)
     return data,meta
