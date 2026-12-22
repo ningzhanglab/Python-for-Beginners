@@ -61,3 +61,7 @@ When you add a `CHANGELOG.md` entry, put it under `## Unreleased` and link the P
 - Keep `CONTRIBUTING.md` oriented toward human contributors and refer to this file for additional agent constraints; avoid duplicating large policy sections.
 - Add language-specific tooling, linting, CI, or dependency policies only when appropriate for this project.
 - At completion, report: files changed, why, tests/checks with actual outcomes, remaining limitations, and the commit/PR link if one exists. Never claim a file or PR was saved unless the operation succeeded.
+
+## Published reader
+
+Econ101 owns the layout, typography, navigation, buttons, icons, scripts and component library. Fit the article to the supplied components. Keep real teaching activities in the article. Do not add page-level CSS, duplicate navigation or a footer. Correct isolated content problems at their source. Never edit the generated site or the design archive manually. See [the standalone build](ECON101.md).
