@@ -5,6 +5,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '47 7 * * *'
 
 permissions:
   contents: read
@@ -37,6 +39,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v7.1.0
         with:
           python-version-file: .python-version
@@ -51,17 +55,28 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Execute lessons, build the site and check local links
         run: python scripts/build.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Render and validate the standalone Econ101 edition
+        shell: bash
+        run: |
+          python3 econ101.py --latest
+      - name: Verify mobile and desktop exercises under a project URL
+        run: |
+          python3 -m pip install playwright
+          python3 check_reader.py
       - name: Upload reviewable site
         uses: actions/upload-artifact@v7.0.2
         with:
           name: course-site
-          path: _site/
+          path: econ101-site/
           retention-days: 14
       - name: Package Pages output
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5.0.0
         with:
-          path: _site/
+          path: econ101-site/
 
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
