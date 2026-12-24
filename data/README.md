@@ -53,6 +53,15 @@ The core path also uses the derived lookup and simulated survey documented below
 
 Lesson 2.4 keeps these raw fields and creates cleaned columns in memory. It does not overwrite the original data. Missing wage reasons are retained rather than recoded to zero. Its deliberately altered four-row country-panel copy is also labelled as practice; it is not a correction to the original Gapminder data.
 
+## `education-wages.csv`
+
+- **Source:** the simulated Education and Wages survey of the main Econ101 site, [published there](https://econ101.net/course-files/education-wages.csv) with its [data dictionary](https://econ101.net/course-files/data-dictionary.md). The main site's generator makes it with fixed seed `20261221`. Copied unchanged on 2026-12-24.
+- **Rights:** original Econ101 teaching material. Every person and number is invented; there are no real respondents.
+- **Why a copy:** the main site refuses requests from Python (error 403), so lesson code cannot read the file there. Code can read it from this repository.
+- **SHA-256:** `6fdf51393c8169d3e7e2de16bd9a8ee62b93c764fd0f462365829462650d6e21`.
+- **Check:** the course build runs `check_survey` and stops if this file changes. To compare with a local checkout of the main site, run `python scripts/check_survey.py --source PATH`. The main site owns the file: change it there first, copy it here, recheck the lesson numbers, then update the checksum.
+- **Size:** 600 rows, 6 columns; one row is one fictional person. `-99` in `hourly_wage` means not reported and a blank means not employed. Some `education` entries deliberately contain extra spaces or capitals.
+
 ## Time series used in lesson 2.8
 
 Canada's twelve observations are selected directly from `gapminder.csv`. No new time-series file is committed. January 1 timestamps are labels representing the source years, not actual measurement days. Five-year growth rates and annualized rates are labelled separately; no annual observations are interpolated. License, retrieval date and coverage are those of the country panel above.

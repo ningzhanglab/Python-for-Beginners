@@ -14,6 +14,7 @@ from prepare_projects import prepare as prepare_projects, verified_bytes
 from prepare_data import prepare as prepare_country_data
 from project_starters import make_starter, serialized
 from check_catalog import check_catalog
+from check_survey import check_survey
 
 ROOT = Path(__file__).resolve().parents[1]
 SECTIONS = ("You will learn", "Why it matters", "Worked example", "Try it",
@@ -166,11 +167,12 @@ def check_data(root=ROOT):
     pd.testing.assert_frame_equal(regions, expected_regions)
     assert not regions["country"].duplicated().any()
     assert (root / "data/simulated_people.csv").read_bytes() == generate_people()
+    check_survey((root / "data/education-wages.csv").read_bytes())
     assert prepare_country_data(verified_bytes('gapminder.tsv', root / 'data/raw')) == (root / 'data/gapminder.csv').read_bytes()
     for name, content in prepare_projects(root / 'data/raw').items():
         assert (root / 'data' / name).read_bytes() == content, f'Stale project data: {name}'
     print("PASS: country panel schema, coverage, unique country-years and complete positive measurements.")
-    print("PASS: derived region lookup and deterministic simulated survey data.")
+    print("PASS: derived region lookup, deterministic simulated survey and the main site's wage survey.")
     print("PASS: pinned raw country source and exact World Bank project transformations.")
 
 
