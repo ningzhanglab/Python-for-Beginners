@@ -11,10 +11,17 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
+from check_survey import check_survey
 from prepare_projects import prepare, verified_bytes
 
 
 class ProjectData(unittest.TestCase):
+    def test_changed_wage_survey_is_rejected(self):
+        content = (ROOT / 'data/education-wages.csv').read_bytes()
+        check_survey(content)
+        with self.assertRaisesRegex(ValueError, 'differs'):
+            check_survey(content.replace(b'-99', b'0', 1))
+
     def test_changed_raw_snapshot_is_rejected(self):
         with tempfile.TemporaryDirectory() as directory:
             target = Path(directory)
