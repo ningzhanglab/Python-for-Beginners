@@ -1,90 +1,107 @@
 ---
-title: "Python cheat sheet"
-toc: false
+title: "Python on one sheet · Cheat sheet"
 ---
 
-Short reminders with their imports. Replace `d`, the column names and the file name with yours. Print it with your browser's print command; the printed version fits on one or two A4 pages.
+*The survey is made up; the country data are real historical data.*
 
-```{python}
+**To print:** [download the PDF](../downloads/python-cheat-sheet.pdf). It is one sheet, front and back. There, the parts you may change are blue.
+
+**What you may change:** names you made up (`survey`), names and text from the data (`"wage"`, `"college"`) and numbers (`20`). Keep everything else. Text after `#` is a note. To see a result, put the line inside `print( )`.
+
+## Side 1. The basics
+
+```python
 import pandas as pd
-d = pd.DataFrame({"group": ["a", "b", "b"], "year": [2007, 2007, 2002], "value": [1.0, -99.0, 3.0]})
-```
-
-## Python {#cheat-python}
-
-```{python}
-x = 3                       # store a value
-items = [1, 2, 3]           # list; items[0] is the first
-record = {"name": "a"}      # dictionary; record["name"]
-for item in items:
-    if item > 1:
-        print(f"big: {item}")
-
-def double(n=1):
-    return 2 * n
-```
-
-## Open and look {#load}
-
-`pd.read_csv("data/file.csv")`, `pd.read_excel(...)`, `pd.read_stata(...)`.
-
-```{python}
-print(d.shape, list(d.columns))
-print(d.dtypes)
-print(d.head(2))
-```
-
-## Select {#select}
-
-```{python}
-rows = d.loc[d["year"] == 2007, ["group", "value"]]   # by condition and name
-first = d.iloc[0]                                      # by position
-both = d[(d["year"] == 2007) & (d["group"] == "b")]    # use & and parentheses
-```
-
-## Clean {#clean}
-
-```{python}
-d["clean"] = d["value"].mask(d["value"] == -99)   # code -> missing
-print(d["clean"].isna().sum(), d["clean"].mean())
-```
-
-## Summarize {#summarize}
-
-```{python}
-print(d.groupby("group")["clean"].agg(["size", "count", "mean"]))
-```
-
-## Join and reshape {#join}
-
-```{python}
-labels = pd.DataFrame({"group": ["a", "b"], "label": ["A", "B"]})
-joined = d.merge(labels, on="group", how="left", validate="many_to_one", indicator=True)
-wide = d.pivot(index="group", columns="year", values="clean")
-long = wide.reset_index().melt(id_vars="group", var_name="year", value_name="clean")
-```
-
-## Chart and save {#chart}
-
-```{python}
-#| fig-show: hide
 import matplotlib.pyplot as plt
-from pathlib import Path
-Path("scratch").mkdir(exist_ok=True)
+survey = pd.read_csv("education-wages.csv")   # same folder
+
+# LOOK
+survey.head()                              # first rows
+survey.shape                               # rows and columns
+survey.columns                             # exact column names
+survey["hourly_wage"].min()                # smallest value
+
+# CHOOSE      > more than    >= at least    == equal
+#             < less than    <= at most     != not equal
+survey["age"]                              # one column
+survey[["age", "education"]]               # several columns
+survey.loc[survey["age"] > 30]             # some rows
+workers = survey.loc[survey["employed"] == 1].copy()
+
+# CLEAN       new column = old column, changed
+workers["wage"] = workers["hourly_wage"].mask(
+    workers["hourly_wage"] == -99          # code for "missing"
+)
+workers["level"] = workers["education"].str.strip().str.lower()
+workers["weekly"] = workers["wage"] * workers["hours_per_week"]
+workers.loc[workers["level"] == "college"] # text needs quotes
+
+# COUNT AND COMPARE
+workers["wage"].isna().sum()               # how many missing
+workers["wage"].mean()                     # or median, max
+workers["level"].value_counts()            # how many of each
+workers.groupby("level")["wage"].agg(["count", "mean"])
+
+# DRAW        dots: ax.scatter(x, y)       line: ax.plot(x, y)
+means = workers.groupby("level")["wage"].mean()
 fig, ax = plt.subplots()
-ax.scatter(d["year"], d["clean"])
-ax.set(xlabel="Year", ylabel="Value (units)")
-fig.savefig("scratch/chart.png", dpi=300)
-d.to_csv("scratch/table.csv", index=False)
-plt.close(fig)
+ax.bar(means.index, means)
+ax.set_ylabel("Mean wage (dollars per hour)")
+plt.show()
 ```
 
-## When it fails {#errors}
+**If it stops, read the last line.** `NameError`: spelling, quotes, or a cell you did not run. `KeyError`: column name. `SyntaxError`: brackets, quotes, colons. `TypeError`: text mixed with numbers. `FileNotFoundError`: file name or folder.
 
-| Error | First check |
-| --- | --- |
-| [NameError](errors.qmd#name-error) | Did the defining cell run? Spelling? |
-| [KeyError](errors.qmd#key-error) | `print(d.columns)` |
-| [FileNotFoundError](errors.qmd#file-not-found) | `Path.cwd()` and the folder layout |
-| [MergeError](errors.qmd#merge-error) | Repeated keys |
-| [No error, odd result](errors.qmd#wrong-result) | Sample, units, missing codes |
+## Side 2. Research
+
+```python
+import numpy as np
+import pandas as pd
+import statsmodels.formula.api as smf
+
+base = (
+    "https://raw.githubusercontent.com/ningzhanglab/"
+    "Python-for-Beginners/main/data/"
+)
+world = pd.read_csv(base + "gapminder.csv")
+lookup = pd.read_csv(base + "country_regions.csv")
+world["log_gdp"] = np.log(world["gdp_pc"])
+
+# JOIN        the two numbers must be equal
+joined = world.drop(columns="region").merge(
+    lookup, on="country", how="left", validate="many_to_one"
+)
+print(len(world), len(joined))
+
+# FORMULA     outcome ~ variables
+simple = "life_exp ~ log_gdp"
+control = "life_exp ~ log_gdp + year"
+fixed = "life_exp ~ log_gdp + C(country) + C(year)"
+
+# FIT         separate people or firms: robust errors
+in2007 = world.loc[world["year"] == 2007]
+robust = smf.ols(simple, data=in2007).fit(cov_type="HC1")
+
+#             the same country in many rows: clustered errors
+result = smf.ols(fixed, data=world).fit(
+    cov_type="cluster", cov_kwds={"groups": world["country"]}
+)
+
+# TAKE OUT
+result.params["log_gdp"]                   # slope
+result.bse["log_gdp"]                      # standard error
+result.conf_int().loc["log_gdp"]           # 95 percent interval
+result.nobs                                # rows used
+
+# SAVE
+table = pd.DataFrame({
+    "slope": result.params, "se": result.bse
+}).loc[["log_gdp"]]
+table.round(2).to_csv("results.csv")
+```
+
+**Missing values?** Before a clustered regression, remove those rows: `world.dropna(subset=["life_exp", "log_gdp"])`.
+
+**Before you report:** the number of rows is right, the units are clear, you name the kind of standard error, and "goes with" does not become "causes".
+
+More: [How do I write it?](patterns.qmd) · [Regression](regression.qmd) · [Solving models](algorithms.qmd) · [Error messages](common-problems.qmd)

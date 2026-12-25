@@ -66,4 +66,4 @@ It does not say which input failed or how many were lost, so the sample behind t
 
 </details>
 
-**Before this page:** [1.5 Reading error messages](../lessons/01-basics/05-reading-errors.ipynb) · **Next:** [Stop the run when data break a rule](data-checks.qmd)
+**Before this page:** [1.7 My code runs. Is it right?](../lessons/01-basics/07-errors-and-checks.qmd) · **Next:** [Stop the run when data break a rule](data-checks.qmd)

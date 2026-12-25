@@ -15,8 +15,8 @@ FIRST_RESULT = {
     "merge added rows": "python.duplicate-keys",
     "KeyError": "python.key-error",
     "KeyError: 'Wage'": "python.key-error",
-    ".loc": "python.select",
-    "NaN": "python.types",
+    ".loc": "python.load-data",
+    "NaN": "python.new-variable",
     "-99": "python.missing-values",
     "average is negative": "python.missing-values",
     "loop": "python.if-for",
@@ -30,6 +30,16 @@ PUBLISHED = [
     "index.html", "about.html", "lessons/index.html", "projects/index.html",
     *[f"reference/{name}.html" for name in ["index", "errors", "glossary", "pandas", "r-python", "stata-python"]],
 ]
+
+# The 31 lessons published before the tutorial replaced them. Each address is still a page or leads to one.
+PUBLISHED_LESSONS = {
+    "00-start": "01-what-python-is-for 02-first-notebook 03-how-to-learn",
+    "01-basics": "01-values-variables 02-lists-dictionaries 03-decisions-repetition 04-functions 05-reading-errors 06-importing-libraries",
+    "02-data": "01-loading-data 02-selecting 03-transforming 04-missing-types 05-group-summaries 06-combining 07-reshaping 08-dates-time-series",
+    "03-viz": "01-first-plots 02-readable-charts 03-groups-small-multiples 04-saving-figures",
+    "04-regression": "01-descriptive-statistics 02-correlation-ols 03-multiple-regression 04-robust-clustered 05-fixed-effects 06-regression-tables",
+    "05-workflow": "01-local-installation 02-folders-paths-scripts 03-public-data 04-checking-ai",
+}
 
 
 # Section anchors that pages published before the V4 redesign exposed.
@@ -61,11 +71,11 @@ class CatalogAndSearch(unittest.TestCase):
         check_catalog(ROOT)
 
     def test_published_routes_remain(self):
-        routes = {item["path"] for item in CATALOG["items"]}
-        lessons = [p.relative_to(ROOT).with_suffix(".html").as_posix()
-                   for folder in ["lessons", "projects"] for p in (ROOT / folder).rglob("*.ipynb")]
-        self.assertEqual(len(lessons), 35)
-        self.assertEqual(set(PUBLISHED + lessons) - routes, set())
+        routes = {route for item in CATALOG["items"] for route in [item["path"], *item["legacy"]]}
+        lessons = [f"lessons/{folder}/{name}.html" for folder, names in PUBLISHED_LESSONS.items() for name in names.split()]
+        projects = [p.relative_to(ROOT).with_suffix(".html").as_posix() for p in (ROOT / "projects").rglob("*.ipynb")]
+        self.assertEqual((len(lessons), len(projects)), (31, 4))
+        self.assertEqual({*PUBLISHED, *lessons, *projects, "topics/own-data.html"} - routes, set())
 
     def test_published_section_anchors_remain(self):
         for source, anchors in PUBLISHED_ANCHORS.items():

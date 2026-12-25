@@ -2,53 +2,87 @@
 title: "Learn"
 ---
 
-Four levels in one order. A level tells you where material sits, not who may read it: open any page you need. [Look up one topic instead](../topics/index.qmd).
+Start at the top if you are new. Every lesson works on its own page, so you can also open just the one you need. [Look up one topic instead](../topics/index.qmd).
+
+Each lesson has an example, short exercises with solutions, and a notebook to run in your browser or on your own computer.
 
 []{#find-a-task}
 
 ## Quick Start {#quick}
 
-**Start:** you have never run code. **Finish:** you changed an input, reran it, saved a copy and opened it again.
+**Before:** nothing. **After:** Python runs, in your browser or on your own computer.
 
-1. [Which countries are in this chart?](../index.qmd#read) (reading only)
-2. [0.2 Your first notebook, in the browser](00-start/02-first-notebook.ipynb)
+[]{#part-0-start-here}
 
-## Beginner {#beginner}
+- [0.1 Get Python running](00-start/01-get-python-running.qmd) Run one line in the browser, then set up Python on your own computer in one folder.
 
-**Start:** you can run a cell. **Finish:** you read a new table, report a result table and a chart, and say who is in the sample.
+## Part 1. Read and check a table {#part-1}
 
-- Start: [0.1 What Python is for](00-start/01-what-python-is-for.ipynb) · [0.3 How to get unstuck](00-start/03-how-to-learn.ipynb) (optional)
-- Python: [1.1 Values](01-basics/01-values-variables.ipynb) · [1.2 Lists and dictionaries](01-basics/02-lists-dictionaries.ipynb) · [1.3 Decisions and repetition](01-basics/03-decisions-repetition.ipynb) · [1.4 Functions](01-basics/04-functions.ipynb) · [1.5 Error messages](01-basics/05-reading-errors.ipynb) · [1.6 Libraries](01-basics/06-importing-libraries.ipynb)
-- First table: [2.1 Loading data](02-data/01-loading-data.ipynb) · [2.2 Selecting](02-data/02-selecting.ipynb) · [2.3 New variables](02-data/03-transforming.ipynb) · [2.4 Missing values](02-data/04-missing-types.ipynb) · [2.5 Group summaries](02-data/05-group-summaries.ipynb)
-- First figure: [3.1 First plots](03-viz/01-first-plots.ipynb) · [3.4 Saving figures](03-viz/04-saving-figures.ipynb)
-- **Check yourself:** [a table you have not seen](../topics/own-data.qmd)
+[]{#beginner}[]{#part-1-python-basics}[]{#part-2-working-with-data}
 
-## Intermediate {#intermediate}
+**Before:** Python runs. **After:** you can read a table, clean it, compare groups, draw a chart and repair common errors, also without AI.
 
-**Start:** you can make a table and a chart. **Finish:** you join and reshape safely, rerun from files and check code an assistant suggests.
+- [1.1 What happens when I change one number?](01-basics/01-first-code.qmd) Store a number under a name, change it and run the code again.
+- [1.2 Which parts of a line can I change?](01-basics/02-read-a-line.qmd) See which parts of a line stay as they are and which parts you fill in.
+- [1.3 Who is in this survey?](01-basics/03-read-a-table.qmd) Read a survey into Python, check what one row is, then choose the columns and rows you need.
+- [1.4 Why is the average wage so low?](01-basics/04-missing-values.qmd) Turn a code such as -99 into a missing value, count the gaps and calculate the mean again.
+- [1.5 Do people with more education earn more?](01-basics/05-groups-and-charts.qmd) Compare groups with a mean and a count, then draw a clear bar chart.
+- [1.6 How do I avoid writing the same code three times?](01-basics/06-loops-and-functions.qmd) Let the code decide with if, repeat with for and give a few lines a name with def.
+- [1.7 My code runs. Is it right?](01-basics/07-errors-and-checks.qmd) Read an error message, find a mistake that gives no message and add checks to your code.
+- [1.8 Can you work with a table you have not seen? · Basic skills check](01-basics/08-basic-skills-check.qmd) Six short tasks on a new table show whether you can now work on your own data.
 
-- Join, reshape, dates: [2.6 Combining](02-data/06-combining.ipynb) · [2.7 Wide and long](02-data/07-reshaping.ipynb) · [2.8 Dates](02-data/08-dates-time-series.ipynb)
-- Figures: [3.2 Readable charts](03-viz/02-readable-charts.ipynb) · [3.3 Small multiples](03-viz/03-groups-small-multiples.ipynb)
-- First statistics: [4.1 Descriptive statistics](04-regression/01-descriptive-statistics.ipynb) · [4.2 Correlation and OLS](04-regression/02-correlation-ols.ipynb)
-- Workflow: [5.1 Local installation](05-workflow/01-local-installation.ipynb) (optional) · [5.2 Paths and scripts](05-workflow/02-folders-paths-scripts.ipynb) · [5.4 Checking AI assistance](05-workflow/04-checking-ai.ipynb)
+## Part 2. From data to evidence {#part-2}
 
-## Advanced: research track {#advanced-research}
+[]{#intermediate}[]{#part-3-visualization}[]{#part-4-statistics-and-regression}
 
-**Start:** simple OLS. **Finish:** a reproducible analysis that states its inference assumptions.
+**Before:** Part 1, or a pass on the basic skills check. **After:** you can do the data work of an empirical paper. Many people can stop here.
 
-- [4.3 Multiple regression](04-regression/03-multiple-regression.ipynb) · [4.4 Robust and clustered errors](04-regression/04-robust-clustered.ipynb) · [4.5 Fixed effects](04-regression/05-fixed-effects.ipynb) · [4.6 Regression tables](04-regression/06-regression-tables.ipynb)
-- [5.3 Public data by code](05-workflow/03-public-data.ipynb)
-- Projects: [fertility and income](../projects/01-fertility-income/01-starter.ipynb) · [internet and urbanization](../projects/02-internet-urban/01-starter.ipynb)
+- [2.1 Why did my table get longer?](02-research/01-combine-tables.qmd) Join two tables, check that no rows were lost or doubled, and turn long tables into wide ones.
+- [2.2 What belongs in Table 1?](02-research/02-table-1.qmd) Show how you got from all rows to your sample, and describe that sample in a small table.
+- [2.3 How much more do people earn with one more year of education?](02-research/03-regression.qmd) Fit a line, read its slope, add a control variable and write a careful sentence.
+- [2.4 Is 1.87 the true effect?](02-research/04-simulate.qmd) Make data in which you know the right answer, then see what a missing variable does.
+- [2.5 Do 12 rows for one country count as 12 pieces of evidence?](02-research/05-standard-errors.qmd) Learn what a standard error measures and choose between ordinary, robust and clustered ones.
+- [2.6 How do I compare a country only with itself?](02-research/06-fixed-effects.qmd) Compare a country only with itself, and say which comparison is left in the data.
+- [2.7 Can someone else make my table again?](02-research/07-tables-and-replication.qmd) Build a regression table with code, write its notes and redo a published result step by step.
 
-## Advanced: programming track {#advanced-programming}
+## Part 3. Solve a model {#part-3}
 
-**Start:** the Python lessons above. **Finish:** you organise, test and reuse your own code.
+[]{#advanced-programming}
 
-- [Arguments and scope](../topics/arguments-scope.qmd) · [Comprehensions and f-strings](../topics/comprehensions-strings.qmd) · [while loops](../topics/loops-while.qmd)
-- [try and except](../topics/exceptions.qmd) · [Your own modules](../topics/modules.qmd) · [Data checks](../topics/data-checks.qmd) · [Duplicate keys](../topics/duplicate-keys.qmd)
+**Before:** Part 1. One example in 3.1 also uses the regression from 2.3; you do not need the rest of Part 2. **After:** you can solve small economic models with your own code.
 
-[]{#part-0-start-here}[]{#part-1-python-basics}[]{#part-2-working-with-data}[]{#part-3-visualization}[]{#part-4-statistics-and-regression}[]{#part-5-a-workflow-others-can-rerun}[]{#part-6-guided-projects}[]{#reference}
+- [3.1 How does a computer calculate many rows at once?](03-models/01-arrays.qmd) Calculate with whole columns of numbers at once and read the shape of an array.
+- [3.2 Which price makes supply equal demand?](03-models/02-equilibrium.qmd) Turn supply equals demand into a gap that must be zero, and find the price in two ways.
+- [3.3 How much should I spend today?](03-models/03-two-periods.qmd) Choose how much to spend today and how much to save, and find the best choice in three ways.
+- [3.4 When can I stop calculating?](03-models/04-iterate.qmd) Repeat a rule until nothing changes, with a stopping rule and a limit.
 
-## All lessons by part {#all-lessons}
+## Choices over time, Lessons 3.5 to 3.8 {#part-4}
 
-The numbered parts keep their original order: Part 0 Start, Part 1 Python, Part 2 Data, Part 3 Visualization, Part 4 Statistics, Part 5 Workflow, Part 6 [Guided projects](../projects/index.qmd). The outline button on every page lists them.
+[]{#advanced-research}
+
+The second half of Part 3, and the hardest lessons here.
+
+**Before:** Lessons 3.1 to 3.4. **After:** you can solve and check a model of saving with risk, and simulate many households.
+
+- [3.5 How much of the cake should I eat today?](04-dynamic/01-cake.qmd) Solve a problem with many days by starting from the last day and working back.
+- [3.6 What if there is no last day?](04-dynamic/02-saving.qmd) Solve a saving problem that never ends, and read the rule it gives.
+- [3.7 Why do people save when their job is not safe?](04-dynamic/03-risk.qmd) Add a job that can be lost and found again, and measure how much people save because of risk.
+- [3.8 Why do equal households end up with unequal savings?](04-dynamic/04-wealth.qmd) Follow thousands of equal households and see how unequal their savings become.
+
+## Work with AI {#work-with-ai}
+
+**Before:** Part 1, so that you can judge what comes back. **After:** you can ask for code, let AI run it safely and check the result.
+
+- [4.1 How do I ask AI for Python code?](../work-with-ai/01-ask-for-code.qmd) Ask AI for code in five parts: the data, the goal, the rules, the output and your own check.
+- [4.2 How do I let AI run Python for me?](../work-with-ai/02-let-ai-run-python.qmd) Choose between running the code yourself, a chat tool and a coding agent, and keep your files safe.
+- [4.3 Can I trust the result?](../work-with-ai/03-trust-the-result.qmd) Check code and numbers from AI before you use them, even when they look finished.
+
+## Whole projects {#all-lessons}
+
+[]{#part-5-a-workflow-others-can-rerun}[]{#part-6-guided-projects}
+
+Practice on a complete analysis with public data: [Examples](../projects/index.qmd).
+
+## Look something up {#reference}
+
+[Cheat sheet](../reference/cheat-sheet.qmd) · [How do I write it?](../reference/patterns.qmd) · [Error messages](../reference/common-problems.qmd) · [All reference pages](../reference/index.qmd)

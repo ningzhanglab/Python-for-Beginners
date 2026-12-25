@@ -15,17 +15,17 @@ Tables can be scrolled sideways on a narrow screen.
 
 | Term | Meaning | Learn it |
 | --- | --- | --- |
-| Notebook | A document combining explanatory text and runnable code cells | [First notebook](../lessons/00-start/02-first-notebook.ipynb) |
+| Notebook | A document combining explanatory text and runnable code cells | [First notebook](../lessons/00-start/01-get-python-running.qmd) |
 | Cell | One block of text or code in a notebook | First notebook |
-| Kernel | The live process that executes notebook code and remembers its variables | [Local setup](../lessons/05-workflow/01-local-installation.ipynb) |
+| Kernel | The live process that executes notebook code and remembers its variables | [Local setup](../lessons/00-start/01-get-python-running.qmd) |
 | Interpreter | The program that runs Python code | Local setup |
-| Variable | A name referring to a value | [Values and variables](../lessons/01-basics/01-values-variables.ipynb) |
+| Variable | A name referring to a value | [Values and variables](../lessons/01-basics/01-first-code.qmd) |
 | Assignment | Binding a name or field to a value using `=` | Values and variables |
 | Type | The kind of value, such as a number, text or Boolean | Values and variables |
-| Boolean | A True/False value, often produced by a comparison | [Decisions](../lessons/01-basics/03-decisions-repetition.ipynb) |
-| List | An ordered collection of values | [Collections](../lessons/01-basics/02-lists-dictionaries.ipynb) |
+| Boolean | A True/False value, often produced by a comparison | [Decisions](../lessons/01-basics/06-loops-and-functions.qmd) |
+| List | An ordered collection of values | [Collections](../lessons/01-basics/06-loops-and-functions.qmd) |
 | Dictionary | A collection mapping named keys to values | Collections |
-| Function | A named operation that receives inputs and may return a result | [Functions](../lessons/01-basics/04-functions.ipynb) |
+| Function | A named operation that receives inputs and may return a result | [Functions](../lessons/01-basics/06-loops-and-functions.qmd) |
 | Argument | An input supplied to a function call | Functions |
 | Return value | The result a function hands back to its caller | Functions |
 | Library/package | Reusable code installed and imported for a task | [Libraries](../lessons/01-basics/06-importing-libraries.ipynb) |
@@ -57,19 +57,19 @@ The variable growth holds 50.0. A definition, arguments and return value are sep
 
 | Term | Meaning | Learn it |
 | --- | --- | --- |
-| DataFrame | A table with named columns and a row index | [Loading data](../lessons/02-data/01-loading-data.ipynb) |
+| DataFrame | A table with named columns and a row index | [Loading data](../lessons/01-basics/03-read-a-table.qmd) |
 | Series | A labelled sequence, often one DataFrame column | Loading data |
 | Row/observation | One recorded unit at the dataset's stated level | Loading data |
-| Unit of observation | What one row represents, such as a person or country-year | [Panels](../lessons/02-data/07-reshaping.ipynb) |
-| Measurement unit | The scale of a field, such as years, people, dollars or percent | [Descriptive statistics](../lessons/04-regression/01-descriptive-statistics.ipynb) |
-| Index | Labels attached to rows for selecting and aligning data | [Selecting](../lessons/02-data/02-selecting.ipynb) |
-| Key | One field or combination of fields intended to identify a record | [Merges](../lessons/02-data/06-combining.ipynb) |
+| Unit of observation | What one row represents, such as a person or country-year | [Panels](../lessons/02-research/01-combine-tables.qmd) |
+| Measurement unit | The scale of a field, such as years, people, dollars or percent | [Descriptive statistics](../lessons/02-research/02-table-1.qmd) |
+| Index | Labels attached to rows for selecting and aligning data | [Selecting](../lessons/01-basics/03-read-a-table.qmd) |
+| Key | One field or combination of fields intended to identify a record | [Merges](../lessons/02-research/01-combine-tables.qmd) |
 | Duplicate key | More than one record with the same intended identifier | Merges |
-| Missing value | An unavailable measurement; its reason requires the codebook | [Missing values](../lessons/02-data/04-missing-types.ipynb) |
+| Missing value | An unavailable measurement; its reason requires the codebook | [Missing values](../lessons/01-basics/04-missing-values.qmd) |
 | Sentinel code | A special recorded value such as -99 used to represent a condition | Missing values |
 | dtype | A column's storage/value type in pandas | Missing values |
 | Mask | A True/False selection aligned with observations | Selecting |
-| Group summary | A statistic computed separately for each specified group | [Grouping](../lessons/02-data/05-group-summaries.ipynb) |
+| Group summary | A statistic computed separately for each specified group | [Grouping](../lessons/01-basics/05-groups-and-charts.qmd) |
 | Denominator | The number or quantity a rate/mean is relative to | Descriptive statistics |
 | Join/merge | Matching records across tables using specified keys | Merges |
 | Reshape | Rearranging the same measurements between table layouts | Panels |
@@ -122,7 +122,7 @@ The unique key is economy plus year, not life expectancy. Two complete country r
 :::
 
 
-Start with [simple OLS](../lessons/04-regression/02-correlation-ols.ipynb), then [uncertainty](../lessons/04-regression/04-robust-clustered.ipynb) and [fixed effects](../lessons/04-regression/05-fixed-effects.ipynb). A robust standard error does not repair an omitted cause, and a fitted coefficient is not automatically an intervention effect.
+Start with [simple OLS](../lessons/02-research/03-regression.qmd), then [uncertainty](../lessons/02-research/05-standard-errors.qmd) and [fixed effects](../lessons/02-research/06-fixed-effects.qmd). A robust standard error does not repair an omitted cause, and a fitted coefficient is not automatically an intervention effect.
 
 ## Reproducible work
 

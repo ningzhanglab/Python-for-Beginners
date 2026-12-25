@@ -1,39 +1,33 @@
 # Reading Python for Research
 
-Read a research chart and check which observations Python used, even if you have never written code.
+A free Python tutorial for economics students who have never written code. Learn the basics well enough to solve common problems without AI, then go on to empirical work and economic models. It is also a reference that you can open at any page.
 
-**[Read a data example](#getting-started)** · No installation or sign-in needed. To run and save in Colab, sign in with Google. You can also [open the notebook source](lessons/00-start/02-first-notebook.ipynb) and download the raw file.
-
-One dot represents one country. In this historical sample of 142 equally weighted countries, higher GDP per person tended to go with longer life expectancy. A country comparison cannot establish causation.
+**[Start learning](https://econ101.net/python/lessons/00-start/01-get-python-running.html)** · [All lessons](https://econ101.net/python/lessons/index.html) · [Cheat sheet](https://econ101.net/python/reference/cheat-sheet.html) · [Browse topics](https://econ101.net/python/topics/index.html)
 
 ![Life expectancy generally rises with GDP per person in 2007, with variation at similar incomes.](lessons/income-life.svg)
 
-[Gapminder via Jennifer Bryan](data/README.md) · Inflation-adjusted US dollars on a log scale and life expectancy at birth in years.
+One dot is one country in 2007. You draw this chart yourself in Lesson 2.2. [Gapminder via Jennifer Bryan](data/README.md) · Inflation-adjusted US dollars on a log scale and life expectancy at birth in years.
 
-## Getting Started
+## What is in it
 
-Can a chart have the right number of dots but the wrong year? Yes. Both 2002 and 2007 have 142 countries. Look inside the brackets in `year_2007 = countries[countries["year"] == 2007]`. The condition selects the rows. The name only labels the result. The notebook loads the table first.
+| Part | After it you can |
+| --- | --- |
+| Quick Start | Run Python in your browser or on your own computer |
+| Part 1. Read and check a table | Read, clean and compare data, draw a chart and repair common errors |
+| Part 2. From data to evidence | Join files, describe a sample, run regressions and make tables others can redo |
+| Part 3. Solve a model | Find an equilibrium, a best choice or a steady state |
+| Part 3, second half. Choices over time | Solve and check a model of saving with risk |
+| Work with AI | Ask for code, let AI run it safely and check the result |
 
-For example, Afghanistan contributes 43.828 years of life expectancy in 2007 and 42.129 in 2002. If an AI suggests changing the condition to `== 2002`, reject that change for a 2007 chart. Check the plotted year, title, caption and exported filenames together. [Follow the analysis in lesson 0.2](lessons/00-start/02-first-notebook.ipynb).
+There are also two guided projects with full solutions, topic pages that each answer one question, and a reference section with patterns, error messages, and bridges from Stata and R.
 
-[Read the chart and filter online](https://ningzhanglab.github.io/Python-for-Beginners/#read). You can follow the example without running a notebook.
-
-## Find your way
-
-The website has four entry points. **Start learning** follows the course in order, **Browse topics** searches by task or error message, the **Cheat sheet** prints on a page or two, and Examples lists finished products.
-
-- [Learn](https://ningzhanglab.github.io/Python-for-Beginners/lessons/index.html): Quick Start, Beginner, Intermediate and two Advanced tracks. Includes all 31 lessons and two guided projects.
-- [Topics](https://ningzhanglab.github.io/Python-for-Beginners/topics/index.html): for example, why an average became negative or why a merge added rows.
-- [Reference](https://ningzhanglab.github.io/Python-for-Beginners/reference/index.html): errors, syntax, pandas, glossary and Stata/R bridges.
-- [Examples](https://ningzhanglab.github.io/Python-for-Beginners/projects/index.html)
-
-These links describe the site after this change is merged and deployed.
+Every lesson has a notebook in [`notebooks/`](notebooks) that you can open in Google Colab or download. Most people can stop after Part 2.
 
 ## Course maintenance
 
-**Status: full curriculum available; first-release review in progress.** There are 31 lessons in Parts 0–5, two guided projects with separate starters and complete solutions, nine topic pages and seven reference pages. Phase 1 was reviewed and merged in [PR #4](https://github.com/ningzhanglab/Python-for-Beginners/pull/4); Phases 2–3 were authorized directly on main ([Issue #5](https://github.com/ningzhanglab/Python-for-Beginners/issues/5), [Issue #6](https://github.com/ningzhanglab/Python-for-Beginners/issues/6)). Phase 4 was merged in [PR #8](https://github.com/ningzhanglab/Python-for-Beginners/pull/8). [Phase 5](https://github.com/ningzhanglab/Python-for-Beginners/pull/10) addressed usability, accessibility and release readiness ([Issue #9](https://github.com/ningzhanglab/Python-for-Beginners/issues/9)); see the [first-release checklist](RELEASE_CHECKLIST.md) for remaining human review.
+The tutorial pages are the sources. Their notebooks are made with `python scripts/make_notebooks.py --sync`. Addresses of the earlier 31 lessons still work: the catalog lists each one under the page that replaced it, and the build adds a page that sends readers on. See the [first-release checklist](RELEASE_CHECKLIST.md) for the remaining human review.
 
-Regenerate the introductory chart with `python scripts/reading_chart.py` after changing the teaching extract. The source data and full research exports remain documented separately.
+Regenerate the introductory chart with `python scripts/reading_chart.py` after changing the teaching extract.
 
 ## Build and preview locally
 
@@ -50,13 +44,16 @@ python -m http.server 8765 --directory _site --bind 127.0.0.1
 
 Open [the local preview](http://127.0.0.1:8765/). Stop the server with Ctrl+C. Windows setup notes and details of the checks are in [CONTRIBUTING.md](CONTRIBUTING.md). This is contributor setup; learners can start with Colab.
 
-`requirements.txt` pins the Python environment for CI and local builds. The build checks sources and datasets, executes lesson/project code and solutions plus the Python reference examples, renders the website, and checks internal links, fragment targets, assets, downloads and image alt text. Execution is isolated so notebook sources stay unchanged. It uses committed data without downloading anything; installation needs internet access. Lesson-specific outcome checks verify samples, transformations, model results and generated figure/table exports without adding validation cells to learner notebooks. The standalone regression notebooks include prepared package setup generated from this same dependency file; contributors synchronize it with `python scripts/notebook_packages.py --sync` after changing pins.
+`requirements.txt` pins the Python environment for CI and local builds. The build checks sources and datasets, executes lesson/project code and solutions plus the Python reference examples, renders the website, and checks internal links, fragment targets, assets, downloads and image alt text. Execution is isolated so notebook sources stay unchanged. The tutorial pages read the published teaching data from GitHub, and Lesson 2.7 reads one public dataset from Rdatasets, so the build needs internet access; installation needs internet access. Lesson-specific outcome checks verify samples, transformations, model results and generated figure/table exports without adding validation cells to learner notebooks. The standalone regression notebooks include prepared package setup generated from this same dependency file; contributors synchronize it with `python scripts/notebook_packages.py --sync` after changing pins.
 
 ## Sources and generated files
 
 | Location | Purpose |
 | --- | --- |
-| `lessons/**/*.ipynb`, `projects/*/02-solution.ipynb` | Authoritative, output-free lesson/project sources; also runnable in Colab |
+| `lessons/00-start` to `lessons/04-dynamic` (`.qmd`), `work-with-ai/` | Tutorial pages; all their code runs in the build |
+| `notebooks/` | Notebook of each tutorial page, made by `scripts/make_notebooks.py`; do not edit by hand |
+| `lessons/**/*.ipynb`, `projects/*/02-solution.ipynb` | Look-up pages and project solutions kept as output-free notebooks; also runnable in Colab |
+| `handouts/` | The printable cheat sheet and the Stata comparison file |
 | `index.qmd`, `about.qmd`, `lessons/index.qmd`, `projects/`, `topics/`, `reference/` | Website pages, derived project starters and executable reference pages |
 | `_quarto.yml`, `styles.css` | Built-in light/dark themes, navigation, search and small style adjustments |
 | `econ101.catalog.json` | Stable page IDs, search aliases, literal commands/errors and learning paths; also supplies page summaries |

@@ -15,6 +15,7 @@ from prepare_data import prepare as prepare_country_data
 from project_starters import make_starter, serialized
 from check_catalog import check_catalog
 from check_survey import check_survey
+from make_notebooks import check_notebooks, lesson_pages, notebook_name
 
 ROOT = Path(__file__).resolve().parents[1]
 SECTIONS = ("You will learn", "Why it matters", "Worked example", "Try it",
@@ -86,6 +87,30 @@ def check_sources(root=ROOT):
     print(f"PASS: {len(notebooks)} source notebooks, template, downloads and execution policy.")
 
 
+def check_tutorial(root=ROOT):
+    """The tutorial pages: Lesson 0, Parts 1 to 4 and Work with AI."""
+    lessons = lesson_pages(root)
+    pages = lessons + sorted((root / "work-with-ai").glob("*.qmd"))
+    for page in pages:
+        text = page.read_text(encoding="utf-8")
+        if "skills-check" not in page.name:
+            assert "before this page:**" in text.lower(), f"Say what comes first: {page}"
+            goals = text.split("## You will learn", 1)[1].split("\n## ", 1)[0]
+            assert 2 <= len(re.findall(r"^- ", goals, re.MULTILINE)) <= 5, f"Learning goal count: {page}"
+            assert text.count("<summary>Solution") >= 3, f"Exercise count: {page}"
+        assert text.count("<details>") == text.count("</details>") - text.count('<details class="'), f"Unclosed solution: {page}"
+        assert "Draft for review" not in text and "Before publishing" not in text, f"Draft note left: {page}"
+        if page in lessons:
+            for link in ["https://colab.research.google.com/github/ningzhanglab/Python-for-Beginners/blob/main/notebooks/",
+                         "https://ningzhanglab.github.io/Python-for-Beginners/downloads/"]:
+                assert link + notebook_name(page) in text, f"Missing notebook link: {page}"
+        for code in re.findall(r"^```\{python\}\n(.*?)^```", text, re.MULTILINE | re.DOTALL):
+            assert not re.search(r"#\|\s*(eval:\s*false|error:\s*true)", code), f"All code must run: {page}"
+            if "plt.show()" in code:
+                assert "#| fig-alt:" in code and "#| output: true" in code, f"Figure needs alt text: {page}"
+    print(f"PASS: {len(pages)} tutorial pages: goals, exercises, notebook links and figure descriptions.")
+
+
 def outcome_cell(notebook):
     """A temporary, non-displayed check cell; never saved in learner sources."""
     checks = notebook.metadata.get("course", {}).get("checks", [])
@@ -97,10 +122,10 @@ def check_curriculum(root=ROOT):
     navigation = str(config["website"]["sidebar"]["contents"])
     course_map = (root / "lessons/index.qmd").read_text(encoding="utf-8")
     positions = []
-    for part, expected in {"00-start": 3, "01-basics": 6, "02-data": 8, "03-viz": 4, "04-regression": 6, "05-workflow": 4}.items():
-        notebooks = sorted((root / "lessons" / part).glob("*.ipynb"))
-        assert len(notebooks) == expected, f"Incomplete {part}: expected {expected} lessons."
-        for notebook in notebooks:
+    for part, expected in {"00-start": 1, "01-basics": 8, "02-research": 7, "03-models": 4, "04-dynamic": 4}.items():
+        pages = sorted((root / "lessons" / part).glob("*.qmd"))
+        assert len(pages) == expected, f"Incomplete {part}: expected {expected} pages."
+        for notebook in pages:
             relative = notebook.relative_to(root).as_posix()
             assert relative in navigation, f"Missing from sidebar: {relative}"
             positions.append(navigation.index(relative))
@@ -108,11 +133,14 @@ def check_curriculum(root=ROOT):
     assert positions == sorted(positions), "Core lessons must appear in curriculum order in the sidebar."
     for source in (root / 'projects').glob('*/*.ipynb'):
         assert source.relative_to(root).as_posix() in navigation, f'Missing project navigation: {source}'
-    for name in ['stata-python', 'r-python', 'pandas', 'glossary', 'errors', 'python-basics', 'cheat-sheet']:
+    for source in [*(root / 'lessons').rglob('*.ipynb'), *(root / 'work-with-ai').glob('*.qmd')]:
+        assert source.relative_to(root).as_posix() in navigation, f'Missing from sidebar: {source}'
+    for name in ['stata-python', 'r-python', 'pandas', 'glossary', 'errors', 'python-basics', 'cheat-sheet',
+                 'patterns', 'regression', 'algorithms', 'common-problems']:
         reference = root / 'reference' / (name + '.qmd')
         assert reference.is_file() and len(reference.read_text(encoding="utf-8")) > 1500, f'Missing reference content: {name}'
         assert f'reference/{name}.qmd' in navigation, f'Missing reference navigation: {name}'
-    print("PASS: 31 lessons, two project pairs and seven reference pages are present in ordered navigation.")
+    print("PASS: 24 tutorial pages, two project pairs and eleven reference pages are present in ordered navigation.")
 
 
 def check_exports(root, notebooks=None):
@@ -178,6 +206,8 @@ def check_data(root=ROOT):
 
 def check_practice_formats(root):
     """Check generated format conversions outside the learner-facing notebooks."""
+    if not (root / "scratch/countries.xlsx").exists():
+        return
     original = pd.read_csv(root / "data/gapminder.csv")
     excel = pd.read_excel(root / "scratch/countries.xlsx", sheet_name="countries", engine="openpyxl")
     stata = pd.read_stata(root / "scratch/countries.dta", convert_categoricals=False)
@@ -188,6 +218,8 @@ def check_practice_formats(root):
 
 if __name__ == "__main__":
     check_sources()
+    check_tutorial()
+    check_notebooks()
     check_curriculum()
     check_catalog()
     check_data()

@@ -11,7 +11,8 @@ LEVELS = {"beginner", "intermediate", "advanced", "all"}
 def page_sources(root=ROOT):
     """Every source that becomes a page, mapped to its built path."""
     sources = [root / "index.qmd", root / "about.qmd", *(root / "lessons").glob("index.qmd"),
-               *(root / "lessons").rglob("*.ipynb"), root / "projects/index.qmd", *(root / "projects").rglob("*.ipynb"),
+               *(root / "lessons").rglob("*.ipynb"), *(root / "lessons").glob("*/*.qmd"),
+               *(root / "work-with-ai").glob("*.qmd"), root / "projects/index.qmd", *(root / "projects").rglob("*.ipynb"),
                *(root / "reference").glob("*.qmd"), *(root / "topics").glob("*.qmd")]
     return {source.relative_to(root).with_suffix(".html").as_posix(): source for source in sources}
 
@@ -47,9 +48,16 @@ def check_catalog(root=ROOT):
 
     for key in items:
         visit(key, set())
-    for name in ["quick", "beginner", "intermediate", "advanced"]:
+    listed = []
+    for name in ["quick", "beginner", "intermediate", "advanced", "work-with-ai", "examples", "reference"]:
         steps = data["paths"][name]
         assert steps and all(step in items for step in steps), f"Learning path: {name}"
+        listed += steps
+    assert len(listed) == len(set(listed)), "A page belongs to one chapter only."
+    whole_pages = {key for key, item in items.items() if "#" not in item["path"]}
+    assert whole_pages - set(listed) == {"python.overview"}, f"Pages without a chapter: {sorted(whole_pages - set(listed))}"
+    old = [route for item in items.values() for route in item["legacy"]]
+    assert len(old) == len(set(old)) and not set(old) & set(pages), "An old address must lead to exactly one page."
     print(f"PASS: catalog of {len(items)} items covers {len(pages)} pages; anchors and learning paths resolve.")
 
 

@@ -9,6 +9,7 @@ import json
 import nbformat
 
 from check_course import check_exports, notebook_sources, notebook_download
+from check_catalog import page_sources
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "_site"
@@ -89,6 +90,17 @@ def main():
         download = SITE / notebook_download(source, ROOT)
         if not download.exists() or download.read_bytes() != source.read_bytes():
             failures.append(f"Missing or stale notebook download: {source.name}")
+    for source in [*(ROOT / 'notebooks').glob('*.ipynb'), *(ROOT / 'handouts').iterdir()]:
+        download = SITE / 'downloads' / source.name
+        if not download.exists() or download.read_bytes() != source.read_bytes():
+            failures.append(f'Missing or stale download: {source.name}')
+    for item in json.loads((ROOT / 'econ101.catalog.json').read_text(encoding='utf-8'))['items']:
+        for old in item['legacy']:
+            if not (SITE / old).is_file() or 'http-equiv="refresh"' not in (SITE / old).read_text(encoding='utf-8'):
+                failures.append(f'Old address does not lead on: {old}')
+    for route in page_sources(ROOT):
+        if not (SITE / route).is_file():
+            failures.append(f'Page was not built: {route}')
     declared_exports = {exported for source in notebook_sources(ROOT)
                         for exported in nbformat.read(source, as_version=4).metadata.get('course', {}).get('exports', [])}
     for page in (SITE / 'downloads').rglob('*.html'):

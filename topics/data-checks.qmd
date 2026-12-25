@@ -51,4 +51,4 @@ Recode documented codes first, in a visible step, then check. An undocumented `-
 
 </details>
 
-**Before this page:** [Handle an error without hiding it](exceptions.qmd) · **Next:** [5.4 Checking AI coding assistance](../lessons/05-workflow/04-checking-ai.ipynb)
+**Before this page:** [Handle an error without hiding it](exceptions.qmd) · **Next:** [4.3 Can I trust the result?](../work-with-ai/03-trust-the-result.qmd)

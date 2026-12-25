@@ -18,9 +18,6 @@ TITLE_BLOCK = '<header id="title-block-header"'
 WIDGETS = {
     "topics/missing-values.html": [["missing", "do-this"]],
     "topics/duplicate-keys.html": [["merge", "do-this"]],
-    "lessons/02-data/02-selecting.html": [["filter", "test-each-row"]],
-    "lessons/02-data/04-missing-types.html": [["missing", "decode-two-kinds-of-absent-wage"]],
-    "lessons/02-data/06-combining.html": [["merge", "when-both-problems-happen-at-once"]],
 }
 # The cheat sheet must print on two pages: drop the reader's screen-only header
 # blocks and side notes from paper. The reader renders them in a shadow root.
@@ -33,9 +30,27 @@ CHEAT_SHEET_PRINT = """<script>addEventListener("load", () => {
 });</script>"""
 
 
+def catalog_items():
+    return json.loads((SCRIPTS.parent / "econ101.catalog.json").read_text(encoding="utf-8"))["items"]
+
+
 def summaries():
-    catalog = json.loads((SCRIPTS.parent / "econ101.catalog.json").read_text(encoding="utf-8"))
-    return {item["path"]: item["summary"] for item in catalog["items"] if "#" not in item["path"]}
+    return {item["path"]: item["summary"] for item in catalog_items() if "#" not in item["path"]}
+
+
+def forward_old_addresses(site):
+    """Keep every address in a catalog item's "legacy" list: it sends readers to that item's page."""
+    for item in catalog_items():
+        for old in item["legacy"]:
+            page = site / old
+            assert not page.exists(), f"Old address is still a page: {old}"
+            page.parent.mkdir(parents=True, exist_ok=True)
+            target = Path(os.path.relpath(site / item["path"], page.parent)).as_posix()
+            title = html.escape(item["title"], quote=False)
+            page.write_text(
+                f'<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>{title}</title>'
+                f'<meta http-equiv="refresh" content="0; url={target}"><link rel="canonical" href="{target}"></head>'
+                f'<body><p>This page has moved: <a href="{target}">{title}</a>.</p></body></html>\n', encoding="utf-8")
 
 
 def install(site):
@@ -76,4 +91,6 @@ def install(site):
 
 
 if __name__ == "__main__":
-    install(Path(os.environ.get("QUARTO_PROJECT_OUTPUT_DIR") or "_site"))
+    output = Path(os.environ.get("QUARTO_PROJECT_OUTPUT_DIR") or "_site")
+    install(output)
+    forward_old_addresses(output)
