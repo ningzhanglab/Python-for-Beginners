@@ -234,12 +234,12 @@ Then do the test that counts: **restart, run everything from the top, and compar
 **Warm up.** Put the check of the colleague's result back together. `pd` and `smf` are already loaded, and `world` already has the column `log_gdp`.
 
 <div data-econ-kit>
-<div class="play" data-build>
+<div class="play" data-build data-tool="Python">
 <div class="hd"><p class="kind">Build</p><b>Redo the robust standard error for 2007</b><p>Four lines, in the right order. One line below is a trap.</p></div>
 <div class="bd"><ol class="slots needjs"></ol><p class="poolh needjs"></p><ul class="pool needjs"></ul><div class="btns needjs"><button type="button" class="btn main">Check</button><button type="button" class="btn quiet">Show the plan</button><button type="button" class="btn quiet">Start again</button></div><div class="fb" aria-live="polite"></div><pre class="nojs">in2007 = world.loc[world["year"] == 2007]
 model = smf.ols("life_exp ~ log_gdp", data=in2007)
 result = model.fit(cov_type="HC1")
-print(round(result.bse["log_gdp"], 2))</pre><script type="application/json">{"start": ["D", "B", "E", "A", "C"], "plan": ["Keep one year", "Describe the regression", "Fit it, with robust standard errors", "Show the standard error"], "prints": "0.33", "yes": "The result agrees with the colleague's 0.33.", "lines": {"A": {"code": "in2007 = world.loc[world[\"year\"] == 2007]", "makes": "in2007"}, "B": {"code": "result = model.fit(cov_type=\"HC1\")", "needs": "model", "makes": "result"}, "C": {"code": "model = smf.ols(\"life_exp ~ log_gdp\", data=in2007)", "needs": "in2007", "makes": "model"}, "D": {"code": "print(round(result.bse[\"log_gdp\"], 2))", "needs": "result"}, "E": {"code": "result = model.fit()", "needs": "model", "makes": "result", "flaw": "It prints `0.44`. The slope is the same, but this is the ordinary standard error. The colleague used a robust one."}}}</script></div>
+print(round(result.bse["log_gdp"], 2))</pre><script type="application/json">{"message": "NameError: name '{name}' is not defined", "first": "What does Python need before anything else?", "done": "Right. This program prints:", "start": ["D", "B", "E", "A", "C"], "plan": ["Keep one year", "Describe the regression", "Fit it, with robust standard errors", "Show the standard error"], "prints": "0.33", "yes": "The result agrees with the colleague's 0.33.", "lines": {"A": {"code": "in2007 = world.loc[world[\"year\"] == 2007]", "makes": "in2007"}, "B": {"code": "result = model.fit(cov_type=\"HC1\")", "needs": "model", "makes": "result"}, "C": {"code": "model = smf.ols(\"life_exp ~ log_gdp\", data=in2007)", "needs": "in2007", "makes": "model"}, "D": {"code": "print(round(result.bse[\"log_gdp\"], 2))", "needs": "result"}, "E": {"code": "result = model.fit()", "needs": "model", "makes": "result", "flaw": "It prints `0.44`. The slope is the same, but this is the ordinary standard error. The colleague used a robust one."}}}</script></div>
 </div>
 </div>
 

@@ -33,7 +33,7 @@ people
 Before you run the next line, make a guess:
 
 <div data-econ-kit>
-<div class="play" data-guess>
+<div class="play" data-guess data-tool="Python">
 <div class="hd"><p class="kind">Guess</p><b>What will Python print?</b><p>The wages are 18, −99 and 24.</p></div>
 <div class="bd"><div class="codeb"><span>print(people["wage"].mean())</span></div>
 <div class="needjs"><small class="t">My guess</small><b class="gv">?</b><input type="range" min="-60" max="60" value="0" aria-label="My guess"><div class="axis" aria-hidden="true"><span style="left:0.00%">−60</span><span style="left:25.00%">−30</span><span style="left:50.00%">0</span><span style="left:75.00%">30</span><span style="left:100.00%">60</span></div><div class="cmp" hidden aria-hidden="true"></div><div class="btns"><button type="button" class="btn main" disabled>Compare with Python</button><button type="button" class="btn quiet">I have no idea</button></div></div><div class="fb" aria-live="polite"></div>

@@ -49,12 +49,12 @@ Path("homes.csv").write_text(
 Put a small program together before you write your own. You do not have to type anything.
 
 <div data-econ-kit>
-<div class="play" data-build>
+<div class="play" data-build data-tool="Python">
 <div class="hd"><p class="kind">Build</p><b>Print the mean income of the households in a city</b><p>Four lines, in the right order. One line below is a trap.</p></div>
 <div class="bd"><ol class="slots needjs"></ol><p class="poolh needjs"></p><ul class="pool needjs"></ul><div class="btns needjs"><button type="button" class="btn main">Check</button><button type="button" class="btn quiet">Show the plan</button><button type="button" class="btn quiet">Start again</button></div><div class="fb" aria-live="polite"></div><pre class="nojs">import pandas as pd
 homes = pd.read_csv("homes.csv")
 in_city = homes.loc[homes["city"] == "yes"]
-print(in_city["income"].mean())</pre><script type="application/json">{"start": ["C", "E", "A", "D", "B"], "plan": ["Get the tools", "Read the file", "Keep the households in a city", "Calculate and show the mean"], "prints": "3250.0", "yes": "Each line uses something that a line above it made.", "lines": {"A": {"code": "import pandas as pd", "makes": "pd"}, "B": {"code": "homes = pd.read_csv(\"homes.csv\")", "needs": "pd", "makes": "homes"}, "C": {"code": "print(in_city[\"income\"].mean())", "needs": "in_city"}, "D": {"code": "in_city = homes.loc[homes[\"city\"] == \"yes\"]", "needs": "homes", "makes": "in_city"}, "E": {"code": "in_city = homes.loc[homes[\"city\"] == \"Yes\"]", "needs": "homes", "makes": "in_city", "flaw": "It prints `nan`. The file says `yes` in small letters, so `\"Yes\"` keeps nobody, and there is nothing to average."}}}</script></div>
+print(in_city["income"].mean())</pre><script type="application/json">{"message": "NameError: name '{name}' is not defined", "first": "What does Python need before anything else?", "done": "Right. This program prints:", "start": ["C", "E", "A", "D", "B"], "plan": ["Get the tools", "Read the file", "Keep the households in a city", "Calculate and show the mean"], "prints": "3250.0", "yes": "Each line uses something that a line above it made.", "lines": {"A": {"code": "import pandas as pd", "makes": "pd"}, "B": {"code": "homes = pd.read_csv(\"homes.csv\")", "needs": "pd", "makes": "homes"}, "C": {"code": "print(in_city[\"income\"].mean())", "needs": "in_city"}, "D": {"code": "in_city = homes.loc[homes[\"city\"] == \"yes\"]", "needs": "homes", "makes": "in_city"}, "E": {"code": "in_city = homes.loc[homes[\"city\"] == \"Yes\"]", "needs": "homes", "makes": "in_city", "flaw": "It prints `nan`. The file says `yes` in small letters, so `\"Yes\"` keeps nobody, and there is nothing to average."}}}</script></div>
 </div>
 </div>
 
