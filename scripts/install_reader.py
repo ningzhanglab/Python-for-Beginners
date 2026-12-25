@@ -53,6 +53,16 @@ def forward_old_addresses(site):
                 f'<body><p>This page has moved: <a href="{target}">{title}</a>.</p></body></html>\n', encoding="utf-8")
 
 
+def plain_side_notes(text):
+    """Quarto adds its own layout classes around an <aside>. The Econ101 components do not use them."""
+    def clean(match):
+        names = [name for name in match[1].split() if name not in {"page-columns", "page-full"}]
+        return f' class="{" ".join(names)}"' if names else ""
+
+    return re.sub(r"<div data-econ-kit.*?</aside>",
+                  lambda block: re.sub(r' class="([^"]*)"', clean, block[0]), text, flags=re.S)
+
+
 def install(site):
     for name in ["textbook.js", "search.js", "notes.js"]:
         copyfile(SCRIPTS / name, site / name)
@@ -87,7 +97,7 @@ def install(site):
         if summary and relative.as_posix() != "index.html":
             text = re.sub(r'(<h1 class="title">.*?</h1>)',
                           lambda match: f"{match[1]}\n<p>{html.escape(summary, quote=False)}</p>", text, count=1, flags=re.S)
-        page.write_text(text, encoding="utf-8")
+        page.write_text(plain_side_notes(text), encoding="utf-8")
 
 
 if __name__ == "__main__":
