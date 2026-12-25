@@ -115,7 +115,7 @@
       status.textContent =
         "No matches. Try the error name alone (such as KeyError), a method (such as merge) or one of these:";
       show([
-        { href: "../reference/errors.html", title: "Common errors and fixes" },
+        { href: "../reference/common-problems.html", title: "What does this message mean?" },
         { href: "../reference/cheat-sheet.html", title: "Python cheat sheet" },
         { href: "../lessons/index.html", title: "Learn" },
       ]);

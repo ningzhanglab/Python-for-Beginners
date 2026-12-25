@@ -11,7 +11,7 @@ execute:
 
 *The survey is made up. The country data are real historical data.*
 
-**Before this page:** you can clean and group data (Part 1).
+**Before this page:** you can clean and group data (the Beginner lessons).
 
 ## You will learn
 

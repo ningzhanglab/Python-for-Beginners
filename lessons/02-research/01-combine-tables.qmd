@@ -11,7 +11,7 @@ execute:
 
 *The first tables are made up. The country data are real historical data.*
 
-**Before this page:** Part 1, or a pass on the [basic skills check](../01-basics/08-basic-skills-check.qmd).
+**Before this page:** the Beginner lessons, or a pass on the [basic skills check](../01-basics/08-basic-skills-check.qmd).
 
 ## You will learn
 

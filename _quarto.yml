@@ -51,7 +51,7 @@ website:
       - section: "Quick Start"
         contents:
           - lessons/00-start/01-get-python-running.qmd
-      - section: "Part 1 · Read and check a table"
+      - section: "Beginner"
         contents:
           - lessons/01-basics/01-first-code.qmd
           - lessons/01-basics/02-read-a-line.qmd
@@ -61,7 +61,7 @@ website:
           - lessons/01-basics/06-loops-and-functions.qmd
           - lessons/01-basics/07-errors-and-checks.qmd
           - lessons/01-basics/08-basic-skills-check.qmd
-      - section: "Part 2 · From data to evidence"
+      - section: "Intermediate"
         contents:
           - lessons/02-research/01-combine-tables.qmd
           - lessons/02-research/02-table-1.qmd
@@ -70,13 +70,13 @@ website:
           - lessons/02-research/05-standard-errors.qmd
           - lessons/02-research/06-fixed-effects.qmd
           - lessons/02-research/07-tables-and-replication.qmd
-      - section: "Part 3 · Solve a model"
+      - section: "Advanced · Solve a model"
         contents:
           - lessons/03-models/01-arrays.qmd
           - lessons/03-models/02-equilibrium.qmd
           - lessons/03-models/03-two-periods.qmd
           - lessons/03-models/04-iterate.qmd
-      - section: "Part 3 · Choices over time"
+      - section: "Advanced · Choices over time"
         contents:
           - lessons/04-dynamic/01-cake.qmd
           - lessons/04-dynamic/02-saving.qmd
@@ -119,11 +119,10 @@ website:
           - topics/modules.qmd
       - section: "Reference"
         contents:
-          - reference/index.qmd
           - reference/cheat-sheet.qmd
+          - reference/index.qmd
           - reference/patterns.qmd
           - reference/common-problems.qmd
-          - reference/errors.qmd
           - reference/regression.qmd
           - reference/algorithms.qmd
           - lessons/02-data/08-dates-time-series.ipynb

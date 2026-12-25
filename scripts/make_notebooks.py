@@ -1,4 +1,4 @@
-"""Make the Colab and download notebook of every tutorial page (Lesson 0 and Parts 1 to 3).
+"""Make the Colab and download notebook of every tutorial page (Quick Start to Advanced).
 
 The .qmd page is the source. A notebook keeps its text and code. Interactive parts
 stay on the web page, and solutions stay folded, so "Run all" never runs a solution.
@@ -27,7 +27,7 @@ def lesson_pages(root=ROOT):
 def notebook_name(page):
     """lessons/01-basics/02-read-a-line.qmd -> 1.2-read-a-line.ipynb"""
     part, number, name = int(page.parent.name[:2]), int(page.stem[:2]), page.stem[3:]
-    if part == 4:  # Two folders make up Part 3, so its second half goes on from 3.5.
+    if part == 4:  # Two folders make up Advanced, so its second half goes on from 3.5.
         part, number = 3, number + 4
     return f"{part}.{number}-{name}.ipynb"
 

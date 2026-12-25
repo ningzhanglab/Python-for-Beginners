@@ -1,10 +1,10 @@
 ---
-title: "Python on one sheet · Cheat sheet"
+title: "Cheat sheet (PDF)"
 ---
 
-*The survey is made up; the country data are real historical data.*
+**[Download the PDF](../downloads/python-cheat-sheet.pdf)** It is one sheet, front and back. There, the parts you may change are blue.
 
-**To print:** [download the PDF](../downloads/python-cheat-sheet.pdf). It is one sheet, front and back. There, the parts you may change are blue.
+*The survey is made up; the country data are real historical data.*
 
 **What you may change:** names you made up (`survey`), names and text from the data (`"wage"`, `"college"`) and numbers (`20`). Keep everything else. Text after `#` is a note. To see a result, put the line inside `print( )`.
 

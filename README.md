@@ -13,15 +13,15 @@ One dot is one country in 2007. You draw this chart yourself in Lesson 2.2. [Gap
 | Part | After it you can |
 | --- | --- |
 | Quick Start | Run Python in your browser or on your own computer |
-| Part 1. Read and check a table | Read, clean and compare data, draw a chart and repair common errors |
-| Part 2. From data to evidence | Join files, describe a sample, run regressions and make tables others can redo |
-| Part 3. Solve a model | Find an equilibrium, a best choice or a steady state |
-| Part 3, second half. Choices over time | Solve and check a model of saving with risk |
+| Beginner. Read and check a table | Read, clean and compare data, draw a chart and repair common errors |
+| Intermediate. From data to evidence | Join files, describe a sample, run regressions and make tables others can redo |
+| Advanced. Solve a model | Find an equilibrium, a best choice or a steady state |
+| Advanced, second half. Choices over time | Solve and check a model of saving with risk |
 | Work with AI | Ask for code, let AI run it safely and check the result |
 
 There are also two guided projects with full solutions, topic pages that each answer one question, and a reference section with patterns, error messages, and bridges from Stata and R.
 
-Every lesson has a notebook in [`notebooks/`](notebooks) that you can open in Google Colab or download. Most people can stop after Part 2.
+Every lesson has a notebook in [`notebooks/`](notebooks) that you can open in Google Colab or download. Most people can stop after Intermediate.
 
 ## Course maintenance
 

@@ -174,7 +174,7 @@ plt.show()
 <fieldset class="quiz"><legend>Which of these sentences could you also write?</legend>
 <div><label><input type="radio" name="claim"> Education raises wages by about 11 dollars an hour.</label><p><b>Not quite.</b> “Raises” says that education is the cause. The groups may differ in other ways too, such as ability or age.</p></div>
 <div><label><input type="radio" name="claim"> Everyone with a postgraduate degree earns more than everyone with secondary education.</label><p><b>Not quite.</b> Means say nothing about each person. Some people in the lower group earn more than some in the higher one.</p></div>
-<div><label><input type="radio" name="claim"> In this survey, the mean wage is about 11 dollars higher for postgraduates than for people with secondary education.</label><p class="ok"><b>Yes.</b> It describes these people and does not say why they differ. Part 2 returns to the why.</p></div></fieldset>
+<div><label><input type="radio" name="claim"> In this survey, the mean wage is about 11 dollars higher for postgraduates than for people with secondary education.</label><p class="ok"><b>Yes.</b> It describes these people and does not say why they differ. The Intermediate lessons return to the why.</p></div></fieldset>
 </div>
 ```
 

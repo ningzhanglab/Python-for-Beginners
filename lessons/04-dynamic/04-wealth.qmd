@@ -295,7 +295,7 @@ You should see `0.546 0.056`, close to the results after 500 periods.
 
 ## Now use your own question
 
-You have finished Part 3. Change **one** thing in the savings model, for example the interest rate, the patience or the income without a job.
+You have finished the Advanced lessons. Change **one** thing in the savings model, for example the interest rate, the patience or the income without a job.
 
 1. Before you run it, write down what you expect and why.
 2. Run it, and draw the old and the new result in one chart.

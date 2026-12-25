@@ -6,7 +6,7 @@ execute:
 
 *All people and numbers are made up.*
 
-**Before this page:** Part 1 and the [basic skills check](../lessons/01-basics/08-basic-skills-check.qmd). You need to be able to read the code that comes back.
+**Before this page:** the Beginner lessons and the [basic skills check](../lessons/01-basics/08-basic-skills-check.qmd). You need to be able to read the code that comes back.
 
 You can skip this group of pages. Nothing else on this site needs AI.
 
@@ -80,7 +80,7 @@ and anything you had to assume.
 My check: THERE SHOULD BE 4 GROUPS AND 492 PEOPLE.
 ```
 
-Here it is filled in for the survey from Part 1:
+Here it is filled in for the survey from the Beginner lessons:
 
 ```{.text}
 Data: a pandas table called survey. One row is one person.
@@ -99,7 +99,7 @@ known wages in each group, and anything you had to assume.
 My check: there should be 4 groups and 492 employed people.
 ```
 
-A good answer looks close to this. You know every line of it from Part 1.
+A good answer looks close to this. You know every line of it from the Beginner lessons.
 
 ```{python}
 import pandas as pd

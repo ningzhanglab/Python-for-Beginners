@@ -18,9 +18,13 @@ Start here:
 4. Change **one** thing and run it again.
 5. Still wrong? Restart and run everything from the top.
 
+[]{#find-the-right-kind-of-problem}[]{#names-types-and-keys}
+
 ## By message
 
-### NameError: name '...' is not defined
+[]{#nameerror-name-is-not-defined}
+
+### NameError: name '...' is not defined {#name-error}
 
 Python does not know this word.
 
@@ -33,7 +37,9 @@ Python does not know this word.
 
 → Lessons [1.1](../lessons/01-basics/01-first-code.qmd) and [1.2](../lessons/01-basics/02-read-a-line.qmd)
 
-### KeyError: '...'
+[]{#keyerror}
+
+### KeyError: '...' {#key-error}
 
 There is no column or label with this name.
 
@@ -45,6 +51,8 @@ There is no column or label with this name.
 | Two tables in `merge` | The shared column must exist in both |
 
 → Lessons [1.2](../lessons/01-basics/02-read-a-line.qmd) and [1.3](../lessons/01-basics/03-read-a-table.qmd)
+
+[]{#structure-and-join-contracts}
 
 ### SyntaxError
 
@@ -61,17 +69,21 @@ Python cannot read the line, so nothing has run yet.
 
 → Lessons [1.1](../lessons/01-basics/01-first-code.qmd), [1.2](../lessons/01-basics/02-read-a-line.qmd) and [1.6](../lessons/01-basics/06-loops-and-functions.qmd)
 
-### IndentationError
+[]{#indentationerror}
+
+### IndentationError {#indentation-error}
 
 The spaces at the start of a line are wrong. Lines that belong to `if`, `for` or `def` start with four spaces, all the same. Other lines start with none. → [Lesson 1.6](../lessons/01-basics/06-loops-and-functions.qmd)
 
-### TypeError
+[]{#typeerror}
+
+### TypeError {#type-error}
 
 The right idea, but the wrong kind of thing.
 
 | The message says | Do this |
 | --- | --- |
-| `can only concatenate str` | You are adding text and a number. Remove the quotes from the number |
+| `can only concatenate str`, `unsupported operand` | You are adding text and a number. Remove the quotes from the number |
 | `Invalid comparison between dtype=... and str` | You are comparing numbers with text. Write `20`, not `"20"` |
 | `'DataFrame' object is not callable` | Use square brackets for a column: `people["wage"]` |
 | `Cannot perform reduction 'mean'` or `Could not convert` | The column is text. See [Numbers are treated as text](#numbers-are-treated-as-text) |
@@ -80,12 +92,15 @@ The right idea, but the wrong kind of thing.
 
 → Lessons [1.1](../lessons/01-basics/01-first-code.qmd), [1.2](../lessons/01-basics/02-read-a-line.qmd) and [1.6](../lessons/01-basics/06-loops-and-functions.qmd)
 
-### ValueError
+[]{#valueerror}[]{#positions-and-invalid-values}
+
+### ValueError {#value-error}
 
 The kind is right, but the value does not fit.
 
 | The message says | Do this |
 | --- | --- |
+| `invalid literal`, `could not convert string` | A value such as `unknown` is not a number. Use `pd.to_numeric(..., errors="coerce")`, keep the raw column and count the new gaps. See [missing values](../topics/missing-values.qmd) |
 | `The truth value of a Series is ambiguous` | Use `&` instead of `and`, and put each condition in round brackets |
 | `Index contains duplicate entries` | The same key appears twice. Find it before you use `pivot` |
 | `The weights and list don't have the same length` | The model dropped rows with missing values. Remove them yourself first |
@@ -94,17 +109,72 @@ The kind is right, but the value does not fit.
 
 → Lessons [1.3](../lessons/01-basics/03-read-a-table.qmd), [2.1](../lessons/02-research/01-combine-tables.qmd), [2.5](../lessons/02-research/05-standard-errors.qmd), [3.1](../lessons/03-models/01-arrays.qmd) and [3.2](../lessons/03-models/02-equilibrium.qmd)
 
+### IndexError: out of range {#index-error}
+
+You asked for a position that does not exist.
+
+| Check | Do this |
+| --- | --- |
+| Did you count from 1? | Counting starts at 0. The last item is `[-1]` |
+| Is the list or table empty? | Print `len(...)`. An earlier filter may have kept nothing |
+
+→ Lesson [1.6](../lessons/01-basics/06-loops-and-functions.qmd)
+
+[]{#files-and-packages}
+
+### FileNotFoundError: No such file or directory {#file-not-found}
+
+The file is not where Python looks.
+
+| Check | Do this |
+| --- | --- |
+| Which folder does Python use? | Run `from pathlib import Path`, then `print(Path.cwd())` |
+| Is the name exact? | `data.csv` may really be `data.csv.txt` |
+| Is the file somewhere else? | Move it next to the notebook. Do not create an empty file with that name |
+
+→ Lesson [1.3](../lessons/01-basics/03-read-a-table.qmd) and [Python cannot find your file](../topics/installation-errors.qmd#python-cannot-find-your-file)
+
+### ModuleNotFoundError: No module named '...' {#module-not-found}
+
+This Python does not have the package.
+
+| Check | Do this |
+| --- | --- |
+| Is the name spelled right? | Compare it with the lesson |
+| Is it installed in another Python? | Choose the right kernel. `import sys` and `print(sys.executable)` show which Python you use |
+
+→ [Python cannot find a package](../topics/installation-errors.qmd#python-cannot-find-a-package)
+
+### MergeError: Merge keys are not unique {#merge-error}
+
+A key appears more than once in a table where you said it would appear once.
+
+| Check | Do this |
+| --- | --- |
+| Which keys are repeated? | `regions[regions["country"].duplicated(keep=False)]` |
+| Does one row need two columns to be named? | Join on both, for example country and year |
+| Is it a real duplicate? | Look at the source before you delete a row |
+
+→ Lesson [2.1](../lessons/02-research/01-combine-tables.qmd) and [duplicate keys](../topics/duplicate-keys.qmd)
+
+### AttributeError: ... has no attribute '...' {#attribute-error}
+
+This tool does not exist for this kind of thing, or its name is misspelled. AI tools sometimes invent one.
+
+| Check | Do this |
+| --- | --- |
+| Spelling | `.mean()`, not `.average()` |
+| What kind of thing is it? | Run `print(type(...))`. A list has no `.mean()` |
+| Does the tool exist? | Look it up in the official documentation |
+
+→ Lesson [1.2](../lessons/01-basics/02-read-a-line.qmd)
+
 ### Other messages
 
 | Last line | Means | Do this | Lesson |
 | --- | --- | --- | --- |
-| `FileNotFoundError` | The file is not where Python looks | Put it next to the notebook and check the exact name | 1.3 |
 | `UnicodeDecodeError` | The file uses another set of characters | For Chinese text, try `encoding="gb18030"` | [Your own data](../topics/read-my-data.qmd) |
-| `ModuleNotFoundError` | The package is not in this Python | Choose the right kernel | [Installation](../topics/installation-errors.qmd) |
-| `AttributeError: ... has no attribute` | This tool does not exist here, or is misspelled | Check the spelling, for example `.mean()` and not `.average()` | 1.2 |
-| `IndexError` | The position does not exist | Counting starts at 0. The last item is `[-1]` | 1.6 |
 | `AssertionError` | A check you wrote has failed | Good: look at the data before you go on | 1.7 |
-| `MergeError` | A key appears more than once | Find the repeated key in the second table | 2.1 |
 | `PatsyError` | A name in the formula is wrong | Compare it with `.columns` | 2.3 |
 | `HTTPError`, `URLError` | A file could not be read from the internet | Check the connection, or download it in the browser | 1.3 |
 
@@ -118,9 +188,11 @@ A warning is not an error. The code went on, but read it.
 | `RuntimeWarning: divide by zero` or `invalid value` | You took the logarithm of zero or a negative number | 3.3 |
 | `SingularMatrixWarning` | Two variables in the regression say the same thing | 2.6 |
 
+[]{#code-that-runs-can-still-be-wrong}[]{#wrong-result}
+
 ## No error, but something is wrong
 
-These are more dangerous, because nothing warns you.
+These are more dangerous, because nothing warns you. Always check which rows were used, how many, in what units, and one value by hand.
 
 ### The mean is far too low or too high
 
@@ -185,6 +257,8 @@ Set a seed once, before the loop: `rng = np.random.default_rng(42)`. → [Lesson
 ### The code never stops
 
 Press the stop button. Print something in each round to see whether it gets closer to the end, and add a limit on the number of rounds. → [Why does my calculation never settle?](../topics/not-converging.qmd)
+
+[]{#asking-for-help}
 
 ## Nothing helped?
 

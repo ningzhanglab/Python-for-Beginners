@@ -88,7 +88,7 @@ def check_sources(root=ROOT):
 
 
 def check_tutorial(root=ROOT):
-    """The tutorial pages: Lesson 0, Parts 1 to 4 and Work with AI."""
+    """The tutorial pages: Quick Start, Beginner, Intermediate, Advanced and Work with AI."""
     lessons = lesson_pages(root)
     pages = lessons + sorted((root / "work-with-ai").glob("*.qmd"))
     for page in pages:
@@ -135,12 +135,12 @@ def check_curriculum(root=ROOT):
         assert source.relative_to(root).as_posix() in navigation, f'Missing project navigation: {source}'
     for source in [*(root / 'lessons').rglob('*.ipynb'), *(root / 'work-with-ai').glob('*.qmd')]:
         assert source.relative_to(root).as_posix() in navigation, f'Missing from sidebar: {source}'
-    for name in ['stata-python', 'r-python', 'pandas', 'glossary', 'errors', 'python-basics', 'cheat-sheet',
+    for name in ['stata-python', 'r-python', 'pandas', 'glossary', 'python-basics', 'cheat-sheet',
                  'patterns', 'regression', 'algorithms', 'common-problems']:
         reference = root / 'reference' / (name + '.qmd')
         assert reference.is_file() and len(reference.read_text(encoding="utf-8")) > 1500, f'Missing reference content: {name}'
         assert f'reference/{name}.qmd' in navigation, f'Missing reference navigation: {name}'
-    print("PASS: 24 tutorial pages, two project pairs and eleven reference pages are present in ordered navigation.")
+    print("PASS: 24 tutorial pages, two project pairs and ten reference pages are present in ordered navigation.")
 
 
 def check_exports(root, notebooks=None):
