@@ -6,6 +6,7 @@
 
 ## You will learn
 
+- Say why Python is still worth learning when AI can write it.
 - Run one line of Python in your browser.
 - Set up Python on your own computer, in one folder.
 - Check that Python, pandas and your files all work.
@@ -16,6 +17,41 @@
 You can start in the browser today. You will want Python on your own computer later: files stay where you put them, and restricted data often may not be uploaded to an online service.
 
 **If installation fails, do not stop here.** Go on with Lesson 1.1 in the browser and come back to this page later.
+
+## Why learn Python when AI can write it?
+
+**Because AI can write the code, but you have to know whether the answer is right.**
+
+Here is an example you will meet in Lesson 1.7. A survey stores "did not answer" as `-99`. Someone asks for the mean wage, and the code turns every `-99` into 0. It runs without an error and gives 19.14 dollars an hour. That looks normal. The right answer is **21.02**. Only a person who can read the line and knows the data will notice.
+
+| AI can help you | You still have to |
+| --- | --- |
+| Write a line of code | Say exactly what you want to know |
+| Explain an error message | Check that the repair did not change the result |
+| Try several methods quickly | Choose the one that fits your question and data |
+| Write a sentence about the result | Decide whether the data support it. It is your name on the paper |
+
+You do not have to memorize everything. You need enough to **ask clearly, read what comes back, and check it**. That is what Part 1 teaches, and you can do all of it without AI.
+
+### Why Python?
+
+| Reason | What it means for you |
+| --- | --- |
+| AI tools can run it, not only write it | ChatGPT, Claude and Gemini can all run Python for some tasks. They can see an error and try again |
+| AI models know it well | They have seen a great deal of Python, and they often choose it themselves |
+| It is free | You, your co-author and an AI tool can run the same code without a license |
+| One language does many jobs | Clean data, run a regression, draw a chart, and solve a model in Part 4 |
+| It is written in steps | You can run and check one line at a time |
+
+<details><summary>Is Python always the best choice? What about Stata and R?</summary>
+
+No. Stata and R are excellent for statistics, and AI can write both. If your co-authors use Stata, keep using it. Python is a good **second** language: you can redo a result in it and see whether the two agree. See [Why is my result different from Stata?](topic-stata-differences.md)
+
+"AI often chooses Python" does not mean "Python is always right". A [2025 study of eight AI models](https://arxiv.org/abs/2503.17181) found that all of them preferred Python, sometimes even for tasks where another language fits better.
+
+**Where the facts come from** (checked on December 24, 2026): the official pages of [ChatGPT](https://help.openai.com/en/articles/8437071-data-analysis-with-chatgpt), [Claude](https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool) and [Gemini](https://ai.google.dev/gemini-api/docs/code-execution) say that these tools can run Python. The pages for Claude and Gemini are written for developers. What you can use depends on your account and may change.
+
+</details>
 
 ## Part A. Run one line in the browser
 
