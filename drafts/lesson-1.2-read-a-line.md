@@ -105,7 +105,7 @@ print(people.loc[people["full_time"] == "yes"])
 Now fill in the card yourself. Choose a piece or type it. A wrong try shows you what Python would say.
 
 <div data-econ-kit>
-<div class="play" data-fill>
+<div class="play" data-fill data-tool="Python">
 <div class="hd"><p class="kind">Fill in</p><b>Keep the people who earn at least 24</b></div>
 <div class="bd"><table><thead><tr><th>name</th><th>full_time</th><th>wage</th></tr></thead><tbody><tr><td>A</td><td>yes</td><td>18</td></tr><tr><td>B</td><td>no</td><td>30</td></tr><tr><td>C</td><td>yes</td><td>24</td></tr></tbody></table>
 <form autocomplete="off" class="needjs"><div class="fill"><span>people.loc[people[</span><label class="slot"><small>column</small><input type="text" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"></label><span>]</span><label class="slot s"><small>sign</small><input type="text" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"></label><label class="slot s"><small>value</small><input type="text" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"></label><span>]</span></div><div class="chips"></div>
