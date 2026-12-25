@@ -8,7 +8,7 @@ Short answers first. Each entry links to the longer explanation.
 
 ## Start here {#start}
 
-- [Python on one sheet](cheat-sheet.qmd): the lines you use most, also as a PDF to print.
+- [Cheat sheet (PDF)](cheat-sheet.qmd): the lines you use most, also as a PDF to print.
 - [How do I write it?](patterns.qmd): find a task, copy the pattern and change the parts that are yours.
 - [What does this message mean?](common-problems.qmd): the message, what it means and the first thing to try.
 - [Regression](regression.qmd): formulas and settings for controls, groups, logs, fixed effects and clusters.

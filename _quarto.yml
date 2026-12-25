@@ -119,8 +119,8 @@ website:
           - topics/modules.qmd
       - section: "Reference"
         contents:
-          - reference/index.qmd
           - reference/cheat-sheet.qmd
+          - reference/index.qmd
           - reference/patterns.qmd
           - reference/common-problems.qmd
           - reference/regression.qmd
