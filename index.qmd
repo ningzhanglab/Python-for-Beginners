@@ -30,12 +30,12 @@ Each dot is one country in 2007. You will draw this chart yourself in [Lesson 2.
 
 | You want to | Learn | You can then |
 |:--|:--|:--|
-| Follow and check code, also from AI | [Part 1](lessons/index.qmd#part-1) | Read a table, clean it, compare groups, draw a chart and repair errors |
-| Write a data paper | [Part 2](lessons/index.qmd#part-2) | Join files, describe a sample, run regressions and make tables others can redo |
+| Follow and check code, also from AI | [Beginner](lessons/index.qmd#part-1) | Read a table, clean it, compare groups, draw a chart and repair errors |
+| Write a data paper | [Intermediate](lessons/index.qmd#part-2) | Join files, describe a sample, run regressions and make tables others can redo |
 | Solve economic models | [Lessons 3.1 to 3.4](lessons/index.qmd#part-3) | Find an equilibrium, a best choice or a steady state |
 | Work on saving and wealth | [Lessons 3.5 to 3.8](lessons/index.qmd#part-4) | Solve choices over many years, with and without risk |
 
-Most people can stop after Part 2. After Part 1, the [basic skills check](lessons/01-basics/08-basic-skills-check.qmd) shows whether you can work on your own data.
+Most people can stop after Intermediate. At the end of Beginner, the [basic skills check](lessons/01-basics/08-basic-skills-check.qmd) shows whether you can work on your own data.
 
 ## Read one line first {#read}
 

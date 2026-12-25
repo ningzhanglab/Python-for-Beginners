@@ -13,7 +13,7 @@ execute:
 
 **Before this page:** you can write a loop and a function ([Lesson 1.6](../01-basics/06-loops-and-functions.qmd)) and read a regression ([Lesson 2.3](../02-research/03-regression.qmd)).
 
-**Do you need Part 3?** Not for a course paper with data. Read it if you want to solve economic models with a computer.
+**Do you need the Advanced lessons?** Not for a course paper with data. Read them if you want to solve economic models with a computer.
 
 ## You will learn
 
@@ -149,7 +149,7 @@ print(b.round(2))
 
 *The next cell reads the survey from [Lesson 1.3](../01-basics/03-read-a-table.qmd).*
 
-Now do it with the 246 people from Part 2:
+Now do it with the 246 people from the Intermediate lessons:
 
 ```{python}
 import pandas as pd

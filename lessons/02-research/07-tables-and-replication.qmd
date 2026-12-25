@@ -333,7 +333,7 @@ You should see `8.73 (0.85)` for 1957 and `7.20 (0.33)` for 2007.
 
 ## Now use your own data
 
-You have finished Part 2. Take one question of your own:
+You have finished the Intermediate lessons. Take one question of your own:
 
 1. Write down **who you compare with whom**.
 2. Draw a chart and guess the direction before you run a regression.
@@ -343,4 +343,4 @@ You have finished Part 2. Take one question of your own:
 
 **You will have** a table that someone else can make again, and a short paragraph that does not claim too much.
 
-**Want to go deeper?** Part 3 shows how to solve economic models with a computer. You do not need it for a course paper.
+**Want to go deeper?** The Advanced lessons show how to solve economic models with a computer. You do not need them for a course paper.

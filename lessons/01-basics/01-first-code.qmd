@@ -11,7 +11,7 @@ execute:
 
 *All people and numbers are made up.*
 
-**Before this page:** you can run one line of Python, in the browser or on your computer ([Lesson 0](../00-start/01-get-python-running.qmd)).
+**Before this page:** you can run one line of Python, in the browser or on your computer ([Lesson 0.1](../00-start/01-get-python-running.qmd)).
 
 ## You will learn
 

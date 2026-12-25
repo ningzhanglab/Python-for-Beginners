@@ -216,7 +216,7 @@ print(round(limited, 2))
 print(round(tomorrow(limited, 40, 60), 2))
 ```
 
-**You should see** `40.0` and `60.0`. You spend everything you have. The best choice is now at the **edge** of what is possible: you would like to move further, but you cannot. This is called a **borrowing constraint**, and it returns in Part 4.
+**You should see** `40.0` and `60.0`. You spend everything you have. The best choice is now at the **edge** of what is possible: you would like to move further, but you cannot. This is called a **borrowing constraint**, and it returns in [Lesson 3.6](../04-dynamic/02-saving.qmd).
 
 ```{=html}
 <div data-econ-kit>

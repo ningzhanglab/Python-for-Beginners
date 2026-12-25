@@ -4,7 +4,7 @@ execute:
   output: false
 ---
 
-**You want** Python to run on your computer, and something in [Lesson 0](../lessons/00-start/01-get-python-running.qmd) failed.
+**You want** Python to run on your computer, and something in [Lesson 0.1](../lessons/00-start/01-get-python-running.qmd) failed.
 
 ## Quick answer
 
@@ -63,7 +63,7 @@ This uses the Python in the `.venv` folder of `python-work`.
 
 **Means:** Windows stopped a file named `Activate.ps1`. VS Code may try to run it when you open a terminal.
 
-**You can ignore this message here.** The commands in [Lesson 0](../lessons/00-start/01-get-python-running.qmd) find `.venv` on their own, so nothing needs to be activated. Some websites tell you to change the Windows execution policy. You do not need to change that security setting for this tutorial.
+**You can ignore this message here.** The commands in [Lesson 0.1](../lessons/00-start/01-get-python-running.qmd) find `.venv` on their own, so nothing needs to be activated. Some websites tell you to change the Windows execution policy. You do not need to change that security setting for this tutorial.
 
 ## Messages about the virtual environment
 
@@ -100,7 +100,7 @@ print(sys.executable)
 ```
 
 - **The location does not contain `python-work` and `.venv`:** click the kernel name at the top right and choose the `.venv` entry.
-- **It does contain them:** the installation did not finish. Run the install lines from Step 4 of [Lesson 0](../lessons/00-start/01-get-python-running.qmd) again, then restart the kernel.
+- **It does contain them:** the installation did not finish. Run the install lines from Step 4 of [Lesson 0.1](../lessons/00-start/01-get-python-running.qmd) again, then restart the kernel.
 
 ### Add one more package
 
@@ -134,7 +134,7 @@ Check these in order:
 1. `python-work` is the open folder, not a single file.
 2. The **Python** and **Jupyter** extensions are installed.
 3. VS Code does not show **Restricted Mode** at the bottom or top. If it does, and the folder is your own, choose **Manage** and trust it.
-4. The install lines from Step 4 of [Lesson 0](../lessons/00-start/01-get-python-running.qmd) have finished without an error.
+4. The install lines from Step 4 of [Lesson 0.1](../lessons/00-start/01-get-python-running.qmd) have finished without an error.
 5. Quit VS Code, open it again and choose **Select Kernel → Python Environments**.
 
 If VS Code says that a cell needs the `ipykernel` package, you have probably chosen a different Python. Choose `.venv`, which already includes it.
@@ -160,10 +160,46 @@ University, company and public networks sometimes block downloads.
 2. Try another network, such as a phone hotspot.
 3. On a managed computer, ask your IT support which method is allowed. Do not turn off security software.
 
+## What is a virtual environment?
+
+A **virtual environment** is a folder with its own Python setup and its own packages, for one project. In this tutorial it is the hidden folder `.venv` inside `python-work`.
+
+| | One Python for everything | A virtual environment |
+| --- | --- | --- |
+| Where packages go | One shared place | The `.venv` folder of this project |
+| You update pandas for a new project | An old project may stop working | Other projects do not change |
+| Something breaks | Hard to tell what to repair | Delete `.venv` and make it again |
+| A co-author wants the same setup | You have to remember what you installed | You can give them a list of this project's packages |
+| What you must remember | Nothing at first | Open the right folder and choose `.venv` as the kernel |
+
+**An example.** Your thesis uses an older version of pandas. A new course needs the newest one. With one shared Python, you can have only one of the two. With two folders, each project keeps its own.
+
+**What uv does.** `uv venv` makes the folder. If your computer does not have Python 3.12, uv downloads it too. `uv pip install` then puts packages into the `.venv` of the folder you have open.
+
+**Do I have to activate it?** Many websites tell you to "activate" the environment first. With uv and VS Code you do not need to: uv finds `.venv` in the open folder, and you choose it as the kernel in VS Code.
+
+**For your next project,** make a new folder, open it in VS Code and repeat Step 4 of [Lesson 0.1](../lessons/00-start/01-get-python-running.qmd). Do not copy or move a `.venv` folder, because it may stop working. Make a new one instead.
+
+**And in Colab?** You do not need any of this. Colab gives you a fresh Python each time.
+
+## Use Jupyter in the browser instead of VS Code
+
+This is optional. It needs one more package. In the terminal, with `python-work` open, run these two lines, one at a time:
+
+```{.sh label="Terminal"}
+uv pip install jupyterlab
+```
+
+```{.sh label="Terminal"}
+uv run jupyter lab
+```
+
+Jupyter opens in your browser. Keep the terminal open while you work. To stop, press **Ctrl+C** in the terminal.
+
 ## Ask for help
 
 Copy this and fill in the gaps. Remove passwords, private file names and data.
 
-> I am setting up Python with uv and VS Code on **[Mac or Windows]**. I was on step **[number]** of [Lesson 0](../lessons/00-start/01-get-python-running.qmd). I ran **[the exact line]** and saw **[the full message]**. I have already restarted VS Code, checked the open folder and checked the kernel. Explain the cause in plain words, then give me one step to try. Do not suggest changing security settings.
+> I am setting up Python with uv and VS Code on **[Mac or Windows]**. I was on step **[number]** of [Lesson 0.1](../lessons/00-start/01-get-python-running.qmd). I ran **[the exact line]** and saw **[the full message]**. I have already restarted VS Code, checked the open folder and checked the kernel. Explain the cause in plain words, then give me one step to try. Do not suggest changing security settings.
 
 Read any command before you run it. Do not run one that deletes files or asks for your password unless you understand why.

@@ -107,8 +107,8 @@
  "topics/index.html": [
   {
    "type": "link",
-   "title": "Common errors",
-   "href": "reference/errors.html",
+   "title": "What does this message mean?",
+   "href": "reference/common-problems.html",
    "text": "Have an error message?"
   },
   {
@@ -221,8 +221,8 @@
   },
   {
    "type": "link",
-   "title": "Common errors",
-   "href": "reference/errors.html",
+   "title": "What does this message mean?",
+   "href": "reference/common-problems.html",
    "text": "See also"
   }
  ],
@@ -262,7 +262,7 @@
    "text": "Lesson 4.3"
   }
  ],
- "reference/errors.html": [
+ "reference/common-problems.html": [
   {
    "type": "term",
    "title": "Error name",

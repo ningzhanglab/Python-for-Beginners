@@ -11,8 +11,8 @@ execute:
 
 Use this page in two ways:
 
-- **You have finished Part 1:** see whether you can now work on your own.
-- **You already know some Python:** if you can do all six tasks, skip Part 1.
+- **You have finished the Beginner lessons:** see whether you can now work on your own.
+- **You already know some Python:** if you can do all six tasks, skip them.
 
 This is not an exam. Nothing is graded or recorded.
 
@@ -213,9 +213,9 @@ Tick a task if you solved it **before** opening its solution. A hint is fine.
 | 5 | Repair code and spot a wrong result | [Lesson 1.7](07-errors-and-checks.qmd). Errors and checks |
 | 6 | Run a whole notebook | [Lesson 1.1](01-first-code.qmd). Run your first code |
 
-- **All six:** you have the basics. Go on to [your own data](#now-use-your-own-data), then to Part 2. You can also look up any single page: its first lines say what you need to know before it.
+- **All six:** you have the basics. Go on to [your own data](#now-use-your-own-data), then to Intermediate. You can also look up any single page: its first lines say what you need to know before it.
 - **Four or five:** return to the lessons for the tasks you missed, then try the second table.
-- **Three or fewer:** work through Part 1 again. That is what this page is for.
+- **Three or fewer:** work through the Beginner lessons again. That is what this page is for.
 
 ## Try again with a second table
 

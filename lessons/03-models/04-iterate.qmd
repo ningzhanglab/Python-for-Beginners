@@ -276,7 +276,7 @@ You should see `RuntimeError: No stable value after 50 rounds`. That is the limi
 
 ## Now use your own problem
 
-You have finished the first half of Part 3. Choose a small model from a course you have taken, such as a labour market or a firm that sets a price. Write down:
+You have finished the first half of Advanced. Choose a small model from a course you have taken, such as a labour market or a firm that sets a price. Write down:
 
 1. What is unknown?
 2. What must be true at the solution: a gap of zero, a best choice, or a value that stays the same?

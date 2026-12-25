@@ -49,8 +49,9 @@ PUBLISHED_ANCHORS = {
                          "part-4-statistics-and-regression part-5-a-workflow-others-can-rerun part-6-guided-projects reference",
     "projects/index.qmd": "part-6-put-the-workflow-together",
     "reference/index.qmd": "look-up-a-term-or-command",
-    "reference/errors.qmd": "find-the-right-kind-of-problem names-types-and-keys positions-and-invalid-values "
-                            "files-and-packages structure-and-join-contracts code-that-runs-can-still-be-wrong",
+    "reference/common-problems.qmd": "find-the-right-kind-of-problem names-types-and-keys positions-and-invalid-values "
+                                     "files-and-packages structure-and-join-contracts code-that-runs-can-still-be-wrong "
+                                     "wrong-result asking-for-help",
 }
 
 

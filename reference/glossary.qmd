@@ -30,7 +30,7 @@ Tables can be scrolled sideways on a narrow screen.
 | Return value | The result a function hands back to its caller | Functions |
 | Library/package | Reusable code installed and imported for a task | [Libraries](../lessons/01-basics/06-importing-libraries.ipynb) |
 | Method | A function accessed through an object, such as a table's `.head()` | Libraries |
-| Exception | A named error condition that stops execution unless handled | [Errors](errors.qmd) |
+| Exception | A named error condition that stops execution unless handled | [What does this message mean?](common-problems.qmd) |
 | Traceback | The error report showing where execution failed | Errors |
 
 :::

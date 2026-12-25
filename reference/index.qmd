@@ -11,7 +11,6 @@ Short answers first. Each entry links to the longer explanation.
 - [Python on one sheet](cheat-sheet.qmd): the lines you use most, also as a PDF to print.
 - [How do I write it?](patterns.qmd): find a task, copy the pattern and change the parts that are yours.
 - [What does this message mean?](common-problems.qmd): the message, what it means and the first thing to try.
-- [Errors, one by one](errors.qmd): longer explanations of each error, with a check and a fix.
 - [Regression](regression.qmd): formulas and settings for controls, groups, logs, fixed effects and clusters.
 - [Solving models](algorithms.qmd): which method fits your model, and how to check the answer.
 - [Python syntax reference](python-basics.qmd): assignment, `if`, `for`, `def`, collections, imports, paths.

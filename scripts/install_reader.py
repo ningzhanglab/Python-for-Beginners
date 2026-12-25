@@ -49,7 +49,8 @@ def forward_old_addresses(site):
             title = html.escape(item["title"], quote=False)
             page.write_text(
                 f'<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>{title}</title>'
-                f'<meta http-equiv="refresh" content="0; url={target}"><link rel="canonical" href="{target}"></head>'
+                f'<meta http-equiv="refresh" content="0; url={target}"><link rel="canonical" href="{target}">'
+                f'<script>location.replace({json.dumps(target)} + location.hash)</script></head>'
                 f'<body><p>This page has moved: <a href="{target}">{title}</a>.</p></body></html>\n', encoding="utf-8")
 
 

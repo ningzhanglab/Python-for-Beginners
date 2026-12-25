@@ -16,7 +16,7 @@ Each lesson has an example, short exercises with solutions, and a notebook to ru
 
 - [0.1 Get Python running](00-start/01-get-python-running.qmd) Run one line in the browser, then set up Python on your own computer in one folder.
 
-## Part 1. Read and check a table {#part-1}
+## Beginner: read and check a table {#part-1}
 
 []{#beginner}[]{#part-1-python-basics}[]{#part-2-working-with-data}
 
@@ -31,11 +31,11 @@ Each lesson has an example, short exercises with solutions, and a notebook to ru
 - [1.7 My code runs. Is it right?](01-basics/07-errors-and-checks.qmd) Read an error message, find a mistake that gives no message and add checks to your code.
 - [1.8 Can you work with a table you have not seen? · Basic skills check](01-basics/08-basic-skills-check.qmd) Six short tasks on a new table show whether you can now work on your own data.
 
-## Part 2. From data to evidence {#part-2}
+## Intermediate: from data to evidence {#part-2}
 
 []{#intermediate}[]{#part-3-visualization}[]{#part-4-statistics-and-regression}
 
-**Before:** Part 1, or a pass on the basic skills check. **After:** you can do the data work of an empirical paper. Many people can stop here.
+**Before:** Beginner, or a pass on the basic skills check. **After:** you can do the data work of an empirical paper. Many people can stop here.
 
 - [2.1 Why did my table get longer?](02-research/01-combine-tables.qmd) Join two tables, check that no rows were lost or doubled, and turn long tables into wide ones.
 - [2.2 What belongs in Table 1?](02-research/02-table-1.qmd) Show how you got from all rows to your sample, and describe that sample in a small table.
@@ -45,11 +45,11 @@ Each lesson has an example, short exercises with solutions, and a notebook to ru
 - [2.6 How do I compare a country only with itself?](02-research/06-fixed-effects.qmd) Compare a country only with itself, and say which comparison is left in the data.
 - [2.7 Can someone else make my table again?](02-research/07-tables-and-replication.qmd) Build a regression table with code, write its notes and redo a published result step by step.
 
-## Part 3. Solve a model {#part-3}
+## Advanced: solve a model {#part-3}
 
 []{#advanced-programming}
 
-**Before:** Part 1. One example in 3.1 also uses the regression from 2.3; you do not need the rest of Part 2. **After:** you can solve small economic models with your own code.
+**Before:** Beginner. One example in 3.1 also uses the regression from 2.3; you do not need the rest of Intermediate. **After:** you can solve small economic models with your own code.
 
 - [3.1 How does a computer calculate many rows at once?](03-models/01-arrays.qmd) Calculate with whole columns of numbers at once and read the shape of an array.
 - [3.2 Which price makes supply equal demand?](03-models/02-equilibrium.qmd) Turn supply equals demand into a gap that must be zero, and find the price in two ways.
@@ -60,7 +60,7 @@ Each lesson has an example, short exercises with solutions, and a notebook to ru
 
 []{#advanced-research}
 
-The second half of Part 3, and the hardest lessons here.
+The second half of Advanced, and the hardest lessons here.
 
 **Before:** Lessons 3.1 to 3.4. **After:** you can solve and check a model of saving with risk, and simulate many households.
 
@@ -71,7 +71,7 @@ The second half of Part 3, and the hardest lessons here.
 
 ## Work with AI {#work-with-ai}
 
-**Before:** Part 1, so that you can judge what comes back. **After:** you can ask for code, let AI run it safely and check the result.
+**Before:** Beginner, so that you can judge what comes back. **After:** you can ask for code, let AI run it safely and check the result.
 
 - [4.1 How do I ask AI for Python code?](../work-with-ai/01-ask-for-code.qmd) Ask AI for code in five parts: the data, the goal, the rules, the output and your own check.
 - [4.2 How do I let AI run Python for me?](../work-with-ai/02-let-ai-run-python.qmd) Choose between running the code yourself, a chat tool and a coding agent, and keep your files safe.

@@ -7,13 +7,13 @@ sidebar: false
 
 Reading Python for Research (Python for Beginners: Economics & Social Sciences) is a free, self-paced course by Ning Zhang for students and researchers in economics, sociology, political science, public policy and related fields. You can start with no programming experience.
 
-Part 1 is enough to work on a table of your own and to repair common errors without AI. Part 2 covers the data work of an empirical paper. Parts 3 and 4 solve economic models. You can stop after any part, and use the pages later to look something up.
+The Beginner lessons are enough to work on a table of your own and to repair common errors without AI. Intermediate covers the data work of an empirical paper. Advanced solves economic models. You can stop after any chapter, and use the pages later to look something up.
 
 Reading needs no account. You can run the lessons in Google Colab, a service that runs Python notebooks in your browser, or install Python on your own computer. The regression lessons cover ordinary least squares (OLS) and fixed effects. Neither method by itself shows that one thing causes another.
 
 ## Status and scope
 
-The tutorial has one page to get started, three parts, three pages on working with AI, two guided projects with full solutions, and a reference section. The [course map](lessons/index.qmd) lists the sequence. This is a course in development.
+The tutorial has one page to get started, three chapters of lessons (Beginner, Intermediate and Advanced), three pages on working with AI, two guided projects with full solutions, and a reference section. The [course map](lessons/index.qmd) lists the sequence. This is a course in development.
 
 ## Data and rights
 
