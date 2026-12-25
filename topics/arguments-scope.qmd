@@ -71,4 +71,4 @@ Write `to_thousands(amount, digits=1)` that divides by 1000 and rounds. What doe
 
 </details>
 
-**Before this page:** [1.4 Functions](../lessons/01-basics/04-functions.ipynb) · **Next:** [Reuse your own code from a file](modules.qmd)
+**Before this page:** [1.6 How do I avoid writing the same code three times?](../lessons/01-basics/06-loops-and-functions.qmd) · **Next:** [Reuse your own code from a file](modules.qmd)

@@ -51,4 +51,4 @@ Importing executes the file. Put reusable functions at the top level and put the
 
 </details>
 
-**Before this page:** [1.6 Importing libraries](../lessons/01-basics/06-importing-libraries.ipynb) · **Next:** [Folders, paths and scripts](../lessons/05-workflow/02-folders-paths-scripts.ipynb)
+**Before this page:** [Importing libraries](../lessons/01-basics/06-importing-libraries.ipynb) · **Next:** [Folders, paths and scripts](../lessons/05-workflow/02-folders-paths-scripts.ipynb)

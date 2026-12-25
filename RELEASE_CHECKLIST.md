@@ -19,7 +19,7 @@ Before approving the final commit, verify:
 
 Ask a person who has never programmed to follow the first-hour browser path without coaching. Record consent to use anonymized feedback, the notebook/commit, elapsed active time, where they hesitated, errors encountered and whether they could explain the result. Do not publish their account details or personal data.
 
-- [ ] They can start lesson 0.2, run a cell, change a value, explain the changed output, save their own copy and recover from a name error.
+- [ ] They can start Lesson 0, run a cell, change a value, explain the changed output, save their own copy and recover from a name error.
 - [ ] They can complete exercises before opening solutions and rerun from a restarted session.
 - [ ] A later learner can describe the country-year sample, units, missingness and association/causation limit, then complete one project starter before reading its solution.
 - [ ] Adjust wording or timing based on observed difficulty; have the learner retry affected steps.

@@ -76,7 +76,7 @@ print(len(workers.merge(corrected, on="region", how="inner")))
 3. `_merge` counts: `both`, `left_only`, `right_only` (an outer join shows all three).
 4. A few records checked by hand against both sources.
 
-**Next:** [2.6 Combining datasets safely](../lessons/02-data/06-combining.ipynb) · [Stop the run when data break a rule](data-checks.qmd)
+**Next:** [2.1 Why did my table get longer?](../lessons/02-research/01-combine-tables.qmd) · [Stop the run when data break a rule](data-checks.qmd)
 
 ```{python}
 #| include: false

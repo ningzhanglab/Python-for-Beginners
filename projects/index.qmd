@@ -12,7 +12,7 @@ Each row says what you get, what to change and where the data come from. Fiction
 | [Recode a missing-value code](../topics/missing-values.qmd) | A mean with its denominator | One wage value | Made-up, in the page |
 | [Catch duplicate keys](../topics/duplicate-keys.qmd) | A merge that stops on repeats | The repeated rate | Made-up, in the page |
 | [Export a chart as PDF and PNG](../lessons/03-viz/04-saving-figures.ipynb) | Figure files and source notes | The labelled country or year | Historical Gapminder extract |
-| [Export a regression table](../lessons/04-regression/06-regression-tables.ipynb) | CSV and HTML tables | The predictors | Historical Gapminder extract |
+| [Make a regression table](../lessons/02-research/07-tables-and-replication.qmd) | A table saved as a CSV file | The predictors | Historical Gapminder extract |
 | [Run a portable project](../lessons/05-workflow/02-folders-paths-scripts.ipynb) | A script, results and a ZIP | The analysis year | Frozen public snapshot |
 
 Every notebook can be opened in Colab or downloaded from its page. The first project below is the full worked product.
@@ -21,23 +21,23 @@ Every notebook can be opened in Colab or downloaded from its page. The first pro
 
 ## Guided projects {#projects}
 
-Two projects take a new public-data question from inputs to a figure, a regression table and interpretation notes. For independent work, finish Parts 0–5 first. To read a finished example, open a solution now. The starter gives you inputs and hints, so running it alone leaves the analysis unfinished. Plan for 60–90 minutes per project, split across sessions as needed. The second gives less step-by-step guidance.
+Two projects take a new public-data question from inputs to a figure, a regression table and interpretation notes. For independent work, finish Parts 1 and 2 first. To read a finished example, open a solution now. The starter gives you inputs and hints, so running it alone leaves the analysis unfinished. Plan for 60–90 minutes per project, split across sessions as needed. The second gives less step-by-step guidance.
 
-### 6.1 Fertility and income
+### Fertility and income
 
 In 2019, did higher-income economies have lower total fertility rates? The World Bank snapshot retains 217 economies, with 211 complete income/fertility pairs. This first project provides more explicit steps.
 
 ::: {.lesson-tools}
-[Start project 6.1](01-fertility-income/01-starter.ipynb){.btn .btn-primary}
+[Start this project](01-fertility-income/01-starter.ipynb){.btn .btn-primary}
 [Compare with solution 6.1](01-fertility-income/02-solution.ipynb){.btn .btn-outline-secondary}
 :::
 
-### 6.2 Internet use and urbanization
+### Internet use and urbanization
 
 Were more urbanized economies also more connected in 2019? The World Bank snapshot retains 217 economies, with 189 complete internet-use/urban-share pairs. This second project asks you to plan more of the analysis yourself.
 
 ::: {.lesson-tools}
-[Start project 6.2](02-internet-urban/01-starter.ipynb){.btn .btn-primary}
+[Start this project](02-internet-urban/01-starter.ipynb){.btn .btn-primary}
 [Compare with solution 6.2](02-internet-urban/02-solution.ipynb){.btn .btn-outline-secondary}
 :::
 
@@ -57,4 +57,4 @@ The indicator metadata explicitly identifies CC BY 4.0 with the World Bank's add
 
 Both projects use OLS with explicit HC1 uncertainty and compare the same sample across specifications. They do not identify causal effects of income or urbanization. Missingness, different national definitions, source-estimate uncertainty and cross-economy dependence remain limitations. The complete solution is a transparent teaching analysis, not a policy recommendation.
 
-Use [regression interpretation](../lessons/04-regression/02-correlation-ols.ipynb), [uncertainty choices](../lessons/04-regression/04-robust-clustered.ipynb), [reproducible folders](../lessons/05-workflow/02-folders-paths-scripts.ipynb) and the [reference pages](../reference/index.qmd) when you need a reminder.
+Use [regression interpretation](../lessons/02-research/03-regression.qmd), [uncertainty choices](../lessons/02-research/05-standard-errors.qmd), [reproducible folders](../lessons/05-workflow/02-folders-paths-scripts.ipynb) and the [reference pages](../reference/index.qmd) when you need a reminder.

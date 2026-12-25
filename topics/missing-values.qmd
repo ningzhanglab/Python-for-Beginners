@@ -90,7 +90,7 @@ print(people["wage"].fillna(0).mean())
 
 **Check:** 3 rows, 2 reported wages, mean 21.
 
-**Next:** [Why did my merge add rows?](duplicate-keys.qmd) · Longer lesson with cleaning steps: [2.4 Missing values and data types](../lessons/02-data/04-missing-types.ipynb)
+**Next:** [Why did my merge add rows?](duplicate-keys.qmd) · Longer lesson with cleaning steps: [1.4 Why is the average wage so low?](../lessons/01-basics/04-missing-values.qmd)
 
 ```{python}
 #| include: false

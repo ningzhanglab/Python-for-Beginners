@@ -48,7 +48,7 @@ with sync_playwright() as pw:
             p.fill('#source','# Seminar note')
             p.wait_for_function("document.querySelector('#preview').textContent.includes('Seminar note')")
         elif key=='python':
-            p.goto(base+'lessons/02-data/04-missing-types.html')
+            p.goto(base+'topics/missing-values.html')
             assert p.locator('.codebar button').count()
             activity=p.locator('[data-widget=missing]')
             activity.locator('input[type=checkbox]').check()

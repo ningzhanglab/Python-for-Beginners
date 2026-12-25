@@ -21,7 +21,7 @@ import html
 import json
 
 catalog = json.load(open("econ101.catalog.json", encoding="utf-8"))["items"]
-groups = [("Language", "language"), ("Data", "data"), ("Plots", "plots"), ("Statistics", "statistics"),
+groups = [("Language", "language"), ("Data", "data"), ("Plots", "plots"), ("Statistics", "statistics"), ("Models", "models"),
           ("Project and workflow", "project"), ("Errors", "errors"), ("Reference", "reference"), ("Start", "start")]
 
 

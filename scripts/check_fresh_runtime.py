@@ -20,9 +20,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("notebooks", nargs="*", type=Path, help="Optional source notebook paths; default: all lessons.")
     args = parser.parse_args()
-    sources = sorted({path.resolve() for path in args.notebooks}) if args.notebooks else notebook_sources(ROOT)
+    sources = sorted({path.resolve() for path in args.notebooks}) if args.notebooks else notebook_sources(ROOT) + sorted((ROOT / 'notebooks').glob('*.ipynb'))
     for source in sources:
-        if not any(source.is_relative_to(ROOT / folder) for folder in ['lessons', 'projects']) or source.suffix != ".ipynb" or not source.is_file():
+        if not any(source.is_relative_to(ROOT / folder) for folder in ['lessons', 'projects', 'notebooks']) or source.suffix != ".ipynb" or not source.is_file():
             parser.error(f"Not a source lesson notebook: {source}")
         with tempfile.TemporaryDirectory(prefix="course-fresh-runtime-") as temporary:
             workspace = Path(temporary)

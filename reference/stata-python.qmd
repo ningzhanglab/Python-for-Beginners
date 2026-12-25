@@ -9,7 +9,7 @@ Tables can be scrolled sideways on a narrow screen.
 
 ## Common operations
 
-Here `d` is a pandas DataFrame, a table of rows and named columns. Methods return results that you usually assign to a name. See [loading data](../lessons/02-data/01-loading-data.ipynb), [grouping](../lessons/02-data/05-group-summaries.ipynb) and [merging](../lessons/02-data/06-combining.ipynb) for the full explanations.
+Here `d` is a pandas DataFrame, a table of rows and named columns. Methods return results that you usually assign to a name. See [loading data](../lessons/01-basics/03-read-a-table.qmd), [grouping](../lessons/01-basics/05-groups-and-charts.qmd) and [merging](../lessons/02-research/01-combine-tables.qmd) for the full explanations.
 
 ::: {.table-responsive tabindex="0" role="region" aria-label="Common operations reference table"}
 
@@ -80,7 +80,7 @@ print("N:", int(model.nobs))
 print(model.params.round(3))
 ```
 
-Expect 142 by 12 and a 2007 log-income coefficient near 7.203 years per natural-log unit. The formula includes an intercept. Package-specific small-sample and degrees-of-freedom conventions must be checked before comparing standard errors across programs; a command labelled robust is not one universal calculation. See [robust/clustered uncertainty](../lessons/04-regression/04-robust-clustered.ipynb) and [fixed effects](../lessons/04-regression/05-fixed-effects.ipynb).
+Expect 142 by 12 and a 2007 log-income coefficient near 7.203 years per natural-log unit. The formula includes an intercept. Package-specific small-sample and degrees-of-freedom conventions must be checked before comparing standard errors across programs; a command labelled robust is not one universal calculation. See [robust/clustered uncertainty](../lessons/02-research/05-standard-errors.qmd) and [fixed effects](../lessons/02-research/06-fixed-effects.qmd).
 
 ## Missing values and interpretation
 
@@ -97,4 +97,4 @@ assert abs(model.params["log_gdp_pc"] - 7.202801571) < 1e-6
 ```
 
 
-[See a filter in context](../index.qmd#read) · [Work through selection](../lessons/02-data/02-selecting.ipynb)
+[See a filter in context](../index.qmd#read) · [Work through selection](../lessons/01-basics/03-read-a-table.qmd)

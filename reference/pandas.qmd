@@ -20,7 +20,7 @@ print(d.dtypes)
 print(d.head(2))
 ```
 
-A 1704 by 6 shape counts rows and columns. A successful read does not establish what a column measures. CSV does not store the same type metadata as Excel or Stata; see [loading data](../lessons/02-data/01-loading-data.ipynb) for those formats.
+A 1704 by 6 shape counts rows and columns. A successful read does not establish what a column measures. CSV does not store the same type metadata as Excel or Stata; see [loading data](../lessons/01-basics/03-read-a-table.qmd) for those formats.
 
 ::: {.table-responsive tabindex="0" role="region" aria-label="Load, inspect and select reference table"}
 
@@ -104,7 +104,7 @@ pd.testing.assert_frame_equal(original, roundtrip)
 print("Reshape preserved:", len(roundtrip), "measurements")
 ```
 
-The wide table has 142 rows and twelve measurement columns; long has 1704 observations again. A reshape rearranges measurements, while a group summary reduces them. See [wide/long panels](../lessons/02-data/07-reshaping.ipynb) for the full explanation and [dates](../lessons/02-data/08-dates-time-series.ipynb) before resampling time data.
+The wide table has 142 rows and twelve measurement columns; long has 1704 observations again. A reshape rearranges measurements, while a group summary reduces them. See [wide/long panels](../lessons/02-research/01-combine-tables.qmd) for the full explanation and [dates](../lessons/02-data/08-dates-time-series.ipynb) before resampling time data.
 
 ```{python}
 #| include: false
@@ -115,4 +115,4 @@ assert summary["n"].sum() == 142
 ```
 
 
-[See a filter in context](../index.qmd#read) · [Work through selection](../lessons/02-data/02-selecting.ipynb)
+[See a filter in context](../index.qmd#read) · [Work through selection](../lessons/01-basics/03-read-a-table.qmd)

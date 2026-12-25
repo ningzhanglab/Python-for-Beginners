@@ -8,6 +8,7 @@ New entries belong under Unreleased until the owner requests a release. Link the
 
 ## Unreleased
 
+- **New tutorial.** 24 lessons replace the earlier 31: Get Python running, Part 1 Read and check a table, Part 2 From data to evidence, and Part 3 Solve a model, which ends with choices over time. Three pages explain how to work with AI. New look-up pages cover installation errors, your own data, standard errors, paper tables, differences from Stata, code patterns, regression and solution methods, with a one-sheet cheat sheet to print. Old lesson addresses lead to the page that replaced them. ([PR #21](https://github.com/ningzhanglab/Python-for-Beginners/pull/21))
 - Released the original course material under the MIT License; third-party data keep their own terms. ([PR #15](https://github.com/ningzhanglab/Python-for-Beginners/pull/15))
 - Redesigned the course site around Learn, Topics, Reference and Examples; added nine topic pages, a printable cheat sheet, a syntax reference, linkable error entries, local topic search that reads commands and error messages, and a page catalog. Existing page addresses, section anchors and notebook downloads are unchanged. Lessons gained save-and-reopen, own-data, position-versus-label and duplicate-key steps; printed time estimates and strict prerequisites were removed. Each page now has its own side notes, and five pages have small try-it widgets. ([PR #15](https://github.com/ningzhanglab/Python-for-Beginners/pull/15))
 

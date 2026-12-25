@@ -10,143 +10,86 @@ page-layout: full
 
 :::: {.reading-grid}
 ::: {.intro}
-**Ning Zhang Lab · Research Tools**
+Python for economics students who have never written code. Learn the basics well enough to work without AI, then go as deep as your research needs. Come back whenever you want to look something up.
 
-Open a notebook, follow a few lines of code and check which observations reach your result.
+[Start learning](lessons/00-start/01-get-python-running.qmd){.btn .btn-primary}
 
-[Start learning](lessons/index.qmd){.btn .btn-primary}
+[All lessons](lessons/index.qmd) · [Browse topics](topics/index.qmd) · [Cheat sheet](reference/cheat-sheet.qmd)
 
-[Quick start](lessons/00-start/02-first-notebook.ipynb) · [Browse topics](topics/index.qmd) · [Cheat sheet](reference/cheat-sheet.qmd)
-
-**Do people live longer in richer countries?** Each dot represents one country. As you look from left to right, where do the dots tend to sit? [Read a data example](#read)
-
-Read here without an account. Only running and saving in Google Colab requires Google sign-in. You can also [download the notebook](downloads/00-start/02-first-notebook.ipynb).
+Reading needs no account. To run code in your browser you need a Google account, or you can install Python on your own computer.
 :::
 
 ::: {.paper}
 ![](lessons/income-life.svg){fig-alt="Across 142 countries in 2007, life expectancy generally rose with GDP per person but varied even among countries with similar incomes." width="100%"}
 
-Gapminder via Jennifer Bryan · 2007 historical extract. Each country counts equally. Equal horizontal distances mean equal ratios of inflation-adjusted GDP per person. The pattern shows an association.
+Each dot is one country in 2007. You will draw this chart yourself in [Lesson 2.2](lessons/02-research/02-table-1.qmd). Data: Gapminder via Jennifer Bryan, a historical extract.
 :::
 ::::
 
-## Getting Started {#read}
+## How much do I need? {#how-much}
 
-### Which year did we actually plot?
+| You want to | Learn | You can then |
+|:--|:--|:--|
+| Follow and check code, also from AI | [Part 1](lessons/index.qmd#part-1) | Read a table, clean it, compare groups, draw a chart and repair errors |
+| Write a data paper | [Part 2](lessons/index.qmd#part-2) | Join files, describe a sample, run regressions and make tables others can redo |
+| Solve economic models | [Lessons 3.1 to 3.4](lessons/index.qmd#part-3) | Find an equilibrium, a best choice or a steady state |
+| Work on saving and wealth | [Lessons 3.5 to 3.8](lessons/index.qmd#part-4) | Solve choices over many years, with and without risk |
 
-Your seminar note asks for **2007**. The chart above shows 142 countries. Before trusting its title, check the rows behind it. Python lets you repeat a selection rule across the whole table, much like filtering a column in Excel.
+Most people can stop after Part 2. After Part 1, the [basic skills check](lessons/01-basics/08-basic-skills-check.qmd) shows whether you can work on your own data.
 
-| Country | Year | Life expectancy at birth | Include? |
-|:--|--:|--:|:--|
-| Afghanistan | 2002 | 42.129 years | No |
-| Afghanistan | 2007 | 43.828 years | Yes |
+## Read one line first {#read}
 
-These are real rows in the [historical teaching table](data/gapminder.csv). One row represents a country in one year. The table spans 1952–2007. It cannot tell us about current conditions.
-
-### Read the filter
-
-After the notebook has loaded the table, this line keeps the rows we want. In an empty notebook the name `countries` would be missing.
+Does this chart really show 2007? One line of Python decides:
 
 ```python
 year_2007 = countries[countries["year"] == 2007]
 ```
 
-:::: {.reading-grid}
-::: {.paper}
-**Read from the inside out**
-
 1. `countries` is the table.
-2. `countries["year"]` reads its year column.
-3. `== 2007` asks whether each year equals 2007.
-4. The outer brackets keep rows where the answer is yes.
-5. `year_2007 =` names the new table. A name alone cannot select a year.
+2. `countries["year"]` is its year column.
+3. `== 2007` asks, for each row, whether the year equals 2007.
+4. The outer brackets keep the rows where the answer is yes.
+5. `year_2007 =` gives the new table a name.
 
-If copying fails, select the original line by hand.
-:::
+Now imagine that an AI tool changes the line to `== 2002` and keeps the name:
 
-::: {.paper}
-**Check an AI edit · teaching simulation**
+| Country | Year | Life expectancy at birth |
+|:--|--:|--:|
+| Afghanistan | 2002 | 42.129 years |
+| Afghanistan | 2007 | 43.828 years |
 
-Imagine an assistant changes the condition to `== 2002` while keeping the name and chart title. Compare the edited line with your saved version, just as you would in GitHub. No account or prior file is needed.
-
-**Both years have 142 rows.** Afghanistan now contributes 42.129 years instead of 43.828. A correct count can hide the wrong sample.
-
-Keep 2007 for the original question. To investigate 2002, use a separate copy and name the selection `year_2002`. Check the actual years, plotting input, title, caption and filenames together. Protect the original exports.
-:::
-::::
-
-### Decide what you can say
-
-**Original:** “Higher GDP per person is associated with longer life expectancy in this sample.”
-
-**Simulated suggestion:** “Higher income causes people to live longer.”
-
-This drops the sample boundary, changes countries to individuals and claims causation. Selecting rows only defines the sample. The scatter shows a pattern across countries, with considerable variation at similar incomes.
-
-**Keep:** “In this 2007 sample, countries with higher GDP per person tended to have longer life expectancy.”
-
-### Read an assistant’s analysis in seven steps
-
-Imagine you asked for one dot per country in 2007. These are pieces of the worked example. Read them in order. You can leave the editor closed.
-
-1. **[The request](lessons/05-workflow/04-checking-ai.ipynb)** — Ask the assistant to explain its inputs and output. Did it describe the file or actually read it?
-
-2. **[Names and values](lessons/01-basics/01-values-variables.ipynb)** — In `year = 2007`, one equals sign stores a number. In `"year"`, quotes mark text.
-
-3. **[Loading](lessons/02-data/01-loading-data.ipynb)** — `countries = pd.read_csv(data_file)` reads a table. Check where the name `data_file` points.
-
-4. **[Selection](lessons/02-data/02-selecting.ipynb)** — `==` compares values. Read the condition before trusting the name of a table.
-
-5. **[Summary](lessons/02-data/05-group-summaries.ipynb)** — `year_2007["life_exp"].mean()` averages available values with equal weight. One mean cannot tell you how two variables move together.
-
-6. **[Plot](lessons/03-viz/01-first-plots.ipynb)** — In `ax.scatter(x, y)`, the first input goes across and the second goes up. Here they are GDP per person and life expectancy.
-
-7. **[Review](lessons/03-viz/04-saving-figures.ipynb)** — Match the year and axes to the exported figure and caption. A plausible title can hide a different selection.
-
-**If you get lost**, ask: “Explain this one line in plain English. What table goes in, what comes out and which assumption should I check?” Use public examples. Compare the reply with the rows above.
-
-### Try it yourself · optional
-
-A notebook combines explanations with cells, blocks of instructions you can run. Running asks the computer to carry out those instructions. In [lesson 0.2](lessons/00-start/02-first-notebook.ipynb), save a copy in Drive before editing. Press **Shift + Enter** on `73.5 - 68.0`. These fictional numbers give **5.5 years**. Change only 73.5 to 74.0 and rerun to see **6.0**.
-
-**Still seeing 5.5?** Run the edited cell again. For a `NameError`, run the earlier cell defining the missing name. Before the real chart, look for **Course data ready**. If Colab cannot open the link, download the notebook above and choose **File → Upload notebook** in Colab. Without Colab, everything above remains readable.
-
-### You can stop here
-
-You can check the year behind a figure and defend a sentence about it. To place a figure in a LaTeX paper, first find the example figure in a copy of the Paper template. Keep its original caption if you use the template image. To use the chart from this course, [take the figure and notes together](lessons/03-viz/04-saving-figures.ipynb).
-
-[Put your PDF into a LaTeX paper](https://github.com/ningzhanglab/LaTeX-for-Beginners/blob/main/docs/insert-a-figure.md). No export yet? Follow the template example there first.
+There is no error, and **both years have 142 rows**. The chart title would still say 2007, and it would be wrong. You can only see this if you can read the line. That is the first thing this course teaches.
 
 ## Common questions {#questions}
 
+- [Python will not install or start](topics/installation-errors.qmd)
+- [What does this error message mean?](reference/common-problems.qmd)
+- [How do I read my own data?](topics/read-my-data.qmd)
 - [Why did the average become negative?](topics/missing-values.qmd)
 - [Why did my merge add rows?](topics/duplicate-keys.qmd)
-- [KeyError: a column is not found](reference/errors.qmd#key-error)
-- [FileNotFoundError: a file is not found](reference/errors.qmd#file-not-found)
-- [Coming from Stata: keep if](reference/stata-python.qmd)
+- [Which standard error should I use?](topics/which-standard-error.qmd)
+- [I know Stata. How do I write this in Python?](reference/stata-python.qmd)
 
 ## Finished examples {#examples}
 
-A chart exported as PDF, a regression table, a portable project and two real-data projects, each with its data source and what to change: [Examples](projects/index.qmd).
+Two projects go from public data to a figure, a regression table and notes. Each has a version for you to complete and a full solution: [Examples](projects/index.qmd).
 
 ## Is Python for me? {#is-this-for-me}
 
-**One use:** turn a data file into a table or figure that someone else can rerun.
+**Yes, if** you want to clean data, run regressions, draw charts or solve models, and want someone else to be able to run it again.
 
-**What AI can help with:** explaining a line, drafting a filter or chart, reading an error.
+**Not yet, if** you only need one mean from one small table. A spreadsheet is enough.
 
-**What you must still check:** which observations are in the sample, units, file paths, variable definitions and the result itself.
+**What about AI?** It can write the code. You still have to say what you want and check the answer. [Work with AI](work-with-ai/01-ask-for-code.qmd) shows how, after you know the basics.
 
-**What you can skip:** installing anything (start in the browser), statistics until you need it, and every exercise.
-
-**Words used here:** a *script* is a file of Python commands; a *notebook* mixes text with *cells* of code; the *kernel* is the running Python that remembers your values; *output* is what a cell shows. A notebook can run online (Colab, needs a Google account to run) or on your computer ([local setup](lessons/05-workflow/01-local-installation.ipynb)).
+**You do not need** any programming experience, a paid program or every exercise.
 
 ## Go Deeper {#go-deeper}
 
-[Learn: four levels, 31 lessons and two projects](lessons/index.qmd). Jump to [selecting rows](lessons/02-data/02-selecting.ipynb) or [checking AI suggestions](lessons/05-workflow/04-checking-ai.ipynb). Exercises are optional.
+[All lessons in order](lessons/index.qmd) · [How do I write it?](reference/patterns.qmd) · [Which method solves my model?](reference/algorithms.qmd)
 
 ## Resources {#resources}
 
-[Reference: find a command, term or fix](reference/index.qmd) · [About the course](about.qmd)
+[Reference: find a command, word or fix](reference/index.qmd) · [About the course](about.qmd)
 
-To report a problem, share the lesson title and a small anonymous example in [GitHub Issues](https://github.com/ningzhanglab/Python-for-Beginners/issues). Leave out private data.
+Is something wrong or unclear? Tell us in [GitHub Issues](https://github.com/ningzhanglab/Python-for-Beginners/issues). Add the lesson title and a small made-up example. Leave out private data.

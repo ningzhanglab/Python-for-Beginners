@@ -43,4 +43,4 @@ Change the rate to `0.20` in the first example. Predict the number of years, the
 
 </details>
 
-**Before this page:** [1.3 Decisions and repetition](../lessons/01-basics/03-decisions-repetition.ipynb) · **Next:** [Handle an error without hiding it](exceptions.qmd)
+**Before this page:** [1.6 How do I avoid writing the same code three times?](../lessons/01-basics/06-loops-and-functions.qmd) · **Next:** [Handle an error without hiding it](exceptions.qmd)

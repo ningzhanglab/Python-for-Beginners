@@ -81,9 +81,9 @@ Missing table entries here mean a term was absent from that model; they are not 
 - `.loc` aligns by labels; `.iloc` selects positions. A Series combined with another Series can align on its index, so separately sorting only one input may change a calculation.
 - R's NA and pandas' missing values are not ordinary zero values. pandas nullable dtypes and floating NaN also have distinct behaviours; use explicit missingness checks and the codebook.
 - A Python function argument such as `how="left"` has a specific default if omitted. Do not assume a similarly named R and Python function share sorting, joining or missing-action defaults.
-- A package's covariance or fixed-effects result object has its own field names and conventions. See [regression tables](../lessons/04-regression/06-regression-tables.ipynb) for extraction without retyping results.
+- A package's covariance or fixed-effects result object has its own field names and conventions. See [regression tables](../lessons/02-research/07-tables-and-replication.qmd) for extraction without retyping results.
 
-The 2007 simple coefficient is about 7.203 years per natural-log unit. Neither porting a formula nor matching its coefficient establishes a causal effect of income. The [sample](../lessons/04-regression/02-correlation-ols.ipynb), units and assumptions remain part of the analysis.
+The 2007 simple coefficient is about 7.203 years per natural-log unit. Neither porting a formula nor matching its coefficient establishes a causal effect of income. The [sample](../lessons/02-research/03-regression.qmd), units and assumptions remain part of the analysis.
 
 ```{python}
 #| include: false
@@ -94,4 +94,4 @@ assert abs(adjusted.params["log_gdp_pc"] - 4.630775270) < 1e-6
 ```
 
 
-[See a filter in context](../index.qmd#read) · [Work through selection](../lessons/02-data/02-selecting.ipynb)
+[See a filter in context](../index.qmd#read) · [Work through selection](../lessons/01-basics/03-read-a-table.qmd)

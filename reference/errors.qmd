@@ -87,7 +87,7 @@ except FileNotFoundError as error:
 
 ## ModuleNotFoundError: No module named {#module-not-found}
 
-**Means:** this Python cannot find that module. **Likely causes:** a misspelled name, or the package is installed in a different environment. **Check first:** spelling and `sys.executable`. **Fix:** install the course requirements into the environment your notebook uses. **Verify:** import it again after a restart. See [local setup](../lessons/05-workflow/01-local-installation.ipynb).
+**Means:** this Python cannot find that module. **Likely causes:** a misspelled name, or the package is installed in a different environment. **Check first:** spelling and `sys.executable`. **Fix:** install the course requirements into the environment your notebook uses. **Verify:** import it again after a restart. See [local setup](../lessons/00-start/01-get-python-running.qmd).
 
 ```{python}
 try:
@@ -138,7 +138,7 @@ except AttributeError as error:
 
 ## No error, but a surprising result {#wrong-result}
 
-Code can run with the wrong year, wrong denominator, wrong unit or an unhandled missing code. **Check:** which rows entered, how many, in what units, and one value by hand. See [the sample example](../index.qmd#read), [missing-value codes](../topics/missing-values.qmd) and [checking AI assistance](../lessons/05-workflow/04-checking-ai.ipynb).
+Code can run with the wrong year, wrong denominator, wrong unit or an unhandled missing code. **Check:** which rows entered, how many, in what units, and one value by hand. See [the sample example](../index.qmd#read), [missing-value codes](../topics/missing-values.qmd) and [checking AI assistance](../work-with-ai/03-trust-the-result.qmd).
 
 ## Asking for help {#asking-for-help}
 

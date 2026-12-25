@@ -8,22 +8,34 @@ Short answers first. Each entry links to the longer explanation.
 
 ## Start here {#start}
 
-- [Python cheat sheet](cheat-sheet.qmd): one or two printable pages.
-- [Common errors and fixes](errors.qmd): search by the last line of your error.
+- [Python on one sheet](cheat-sheet.qmd): the lines you use most, also as a PDF to print.
+- [How do I write it?](patterns.qmd): find a task, copy the pattern and change the parts that are yours.
+- [What does this message mean?](common-problems.qmd): the message, what it means and the first thing to try.
+- [Errors, one by one](errors.qmd): longer explanations of each error, with a check and a fix.
+- [Regression](regression.qmd): formulas and settings for controls, groups, logs, fixed effects and clusters.
+- [Solving models](algorithms.qmd): which method fits your model, and how to check the answer.
 - [Python syntax reference](python-basics.qmd): assignment, `if`, `for`, `def`, collections, imports, paths.
 - [pandas quick reference](pandas.qmd): load, select, clean, summarize, join, reshape.
-- [Glossary](glossary.qmd): programming, measurement and modelling words.
+- [Glossary](glossary.qmd): programming, measurement and modeling words.
 
 ## Coming from another tool {#from-other-tools}
 
 - [Stata → Python](stata-python.qmd): `keep if`, `generate`, `collapse`, `merge`, `reshape`, `regress`.
 - [R → Python](r-python.qmd): data frames, `subset`, `merge`, `lm`.
 
+## Pages for one job {#one-job}
+
+- [Dates and time series](../lessons/02-data/08-dates-time-series.ipynb) · [Charts for several groups](../lessons/03-viz/03-groups-small-multiples.ipynb) · [Save a figure for a paper](../lessons/03-viz/04-saving-figures.ipynb)
+- [Folders, paths and scripts](../lessons/05-workflow/02-folders-paths-scripts.ipynb) · [Get public data by code](../lessons/05-workflow/03-public-data.ipynb) · [Import a library](../lessons/01-basics/06-importing-libraries.ipynb)
+
 ## Where are you stuck? {#stuck}
 
-- [My chart still shows the old year](../index.qmd#read) · [I need to run a cell](../lessons/00-start/02-first-notebook.ipynb)
+- [Python will not install or start](../topics/installation-errors.qmd) · [My own file will not open](../topics/read-my-data.qmd)
+- [My result differs from Stata](../topics/stata-differences.qmd) · [A variable disappeared from my regression](../topics/variable-disappears.qmd)
+- [My calculation never settles](../topics/not-converging.qmd) · [I need a table for a paper](../topics/paper-tables.qmd)
+- [My chart still shows the old year](../index.qmd#read) · [I need to run a cell](../lessons/00-start/01-get-python-running.qmd)
 - [My average looks wrong](../topics/missing-values.qmd) · [My merge added rows](../topics/duplicate-keys.qmd)
-- [I need data and downloads](../lessons/02-data/01-loading-data.ipynb) · [I need a PDF and source notes](../lessons/03-viz/04-saving-figures.ipynb)
-- [I want to work locally](../lessons/05-workflow/01-local-installation.ipynb) · [About this course](../about.qmd)
+- [I need data and downloads](../lessons/01-basics/03-read-a-table.qmd) · [I need a PDF and source notes](../lessons/03-viz/04-saving-figures.ipynb)
+- [I want to work locally](../lessons/00-start/01-get-python-running.qmd) · [About this course](../about.qmd)
 
-Search every topic on the [Topics page](../topics/index.qmd). The Python examples on reference pages execute during the website build. Stata and R expressions are reading bridges; those programs are not required or tested here.
+Search every topic on the [Topics page](../topics/index.qmd). The Python examples on these pages run each time the website is built. You do not need Stata or R. The numbers on [Why is my result different from Stata?](../topics/stata-differences.qmd) were checked with Stata; the other Stata and R lines were not run.
