@@ -285,3 +285,5 @@ Then make three things: one small table, one chart, and one sentence with the nu
 Your file does not open, or looks wrong? See [How do I read my own data?](topic-own-data.md)
 
 Never change the original file. Do not upload private or restricted data to an online service.
+
+*Optional: [How do I ask AI for Python code?](ai-1-ask-for-code.md) You now know enough to check what it gives you.*
